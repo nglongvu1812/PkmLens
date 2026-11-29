@@ -1,0 +1,767 @@
+{
+  "fixture": "data/evaluation/camera-motion-60fps.y4m",
+  "frames": [
+    {
+      "sequence": 51,
+      "timing_ms": {
+        "detect_track": 99.62,
+        "crop_rectify": 30.03,
+        "total": 141.4,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "ff573a715634",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 524.54,
+            "brightness": 145.22,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.41645943323771156,
+            0.16863248613145615,
+            0.7476126988728841,
+            0.7623211330837674
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 52,
+      "timing_ms": {
+        "detect_track": 62.89,
+        "crop_rectify": 33.5,
+        "total": 104.21,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "e8ab3b4ac79a",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 542.89,
+            "brightness": 144.19,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.41046501795450846,
+            0.18050687577989366,
+            0.7460874557495117,
+            0.7814820183648004
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 53,
+      "timing_ms": {
+        "detect_track": 67.94,
+        "crop_rectify": 37.76,
+        "total": 113.51,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "8427fd11dbc4",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 541.13,
+            "brightness": 144.96,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.38038590749104817,
+            0.21108858320448134,
+            0.7138522466023763,
+            0.8083934360080295
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 54,
+      "timing_ms": {
+        "detect_track": 72.08,
+        "crop_rectify": 29.26,
+        "total": 112.78,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "ee3c7c8d6095",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 521.5,
+            "brightness": 145.77,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.3330498695373535,
+            0.22199156019422744,
+            0.6631003697713216,
+            0.8136282179090711
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 55,
+      "timing_ms": {
+        "detect_track": 67.1,
+        "crop_rectify": 22.22,
+        "total": 98,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "030f3cb7425e",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 557.54,
+            "brightness": 144.86,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.2812410036722819,
+            0.19192428588867189,
+            0.6177069981892903,
+            0.794325934516059
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 56,
+      "timing_ms": {
+        "detect_track": 243.02,
+        "crop_rectify": 35.1,
+        "total": 288.59,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "7ecf4e09481c",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 1254.79,
+            "brightness": 143.94,
+            "glare": 0.003,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.2572998364766439,
+            0.17143388324313694,
+            0.5878955205281575,
+            0.7638215806749132
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 57,
+      "timing_ms": {
+        "detect_track": 73,
+        "crop_rectify": 24.99,
+        "total": 111.19,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "ceab1f5a3de3",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 562,
+            "brightness": 144.22,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.2845759391784668,
+            0.2032732433742947,
+            0.6174381891886394,
+            0.8000900268554687
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 58,
+      "timing_ms": {
+        "detect_track": 64.89,
+        "crop_rectify": 37.24,
+        "total": 113.01,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "77b0a230daee",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 540.74,
+            "brightness": 144.65,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.32403732935587565,
+            0.22022683885362412,
+            0.6553534189860026,
+            0.8141219245062934
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 59,
+      "timing_ms": {
+        "detect_track": 50.89,
+        "crop_rectify": 28.05,
+        "total": 91.04,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "f5ccd013ee92",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 577.34,
+            "brightness": 144.66,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.3642528533935547,
+            0.20729974110921223,
+            0.6986716588338217,
+            0.8060625712076823
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 60,
+      "timing_ms": {
+        "detect_track": 68.16,
+        "crop_rectify": 25.98,
+        "total": 101.73,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "600e2dca43aa",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 45.6,
+            "brightness": 145.58,
+            "glare": 0,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.40163145065307615,
+            0.17719655566745335,
+            0.7358559926350912,
+            0.7759596930609809
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 61,
+      "timing_ms": {
+        "detect_track": 74.33,
+        "crop_rectify": 34.55,
+        "total": 116.93,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "7b441e9440ef",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 552.01,
+            "brightness": 145.01,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.4177668253580729,
+            0.1666703224182129,
+            0.7524666468302409,
+            0.7667976379394531
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 62,
+      "timing_ms": {
+        "detect_track": 203.56,
+        "crop_rectify": 27.86,
+        "total": 245.73,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "8c4a1e40c9b0",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 547.57,
+            "brightness": 144.26,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.40355720520019533,
+            0.1867356194390191,
+            0.7406464258829752,
+            0.7904603746202257
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 63,
+      "timing_ms": {
+        "detect_track": 66.58,
+        "crop_rectify": 31.66,
+        "total": 106.21,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "c5adbcac90a6",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 513.77,
+            "brightness": 144.57,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.34215574264526366,
+            0.2127121607462565,
+            0.6736085891723633,
+            0.8068010118272569
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 64,
+      "timing_ms": {
+        "detect_track": 132.33,
+        "crop_rectify": 33.35,
+        "total": 183.56,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "78be6d5fc480",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 45.75,
+            "brightness": 144.79,
+            "glare": 0,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.28889277776082356,
+            0.1943870120578342,
+            0.6255428314208984,
+            0.7973420037163629
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 65,
+      "timing_ms": {
+        "detect_track": 102.11,
+        "crop_rectify": 25.27,
+        "total": 135.36,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "07f4c3560589",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 553.29,
+            "brightness": 144.13,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.26169325510660807,
+            0.17291980319552952,
+            0.5932643254597981,
+            0.7672956678602431
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 66,
+      "timing_ms": {
+        "detect_track": 66.98,
+        "crop_rectify": 33.36,
+        "total": 110.92,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "a4aca6513afc",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 562.26,
+            "brightness": 144.34,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.2670535405476888,
+            0.18499942355685764,
+            0.6018349329630533,
+            0.7839026557074653
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 67,
+      "timing_ms": {
+        "detect_track": 128.4,
+        "crop_rectify": 35.6,
+        "total": 183.92,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "fea2c1ca6014",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 551.96,
+            "brightness": 145.26,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.2967776616414388,
+            0.21281661987304687,
+            0.6287276585896809,
+            0.8071175469292535
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 68,
+      "timing_ms": {
+        "detect_track": 73.87,
+        "crop_rectify": 27.46,
+        "total": 108.04,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "d67b18d71630",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 551.71,
+            "brightness": 144.82,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.3491159756978353,
+            0.2097085952758789,
+            0.6826939900716146,
+            0.8067442152235244
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 69,
+      "timing_ms": {
+        "detect_track": 213.41,
+        "crop_rectify": 37.3,
+        "total": 257.95,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "cf0d21a31e20",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 581.56,
+            "brightness": 145.83,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.3997211456298828,
+            0.17683004803127714,
+            0.7313955307006836,
+            0.771232181125217
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "sequence": 70,
+      "timing_ms": {
+        "detect_track": 134.68,
+        "crop_rectify": 38.1,
+        "total": 178.31,
+        "queue": 0
+      },
+      "tracks": [
+        {
+          "track_id": "1",
+          "generation": "64e872269c6c",
+          "status": "reading",
+          "votes": 0,
+          "quality": {
+            "highlight_regions": [],
+            "sharpness": 549.39,
+            "brightness": 143.68,
+            "glare": 0.002,
+            "usable": true,
+            "reasons": []
+          },
+          "box": [
+            0.3971498171488444,
+            0.19065255059136285,
+            0.7331879933675131,
+            0.7922200520833333
+          ],
+          "corner_sources": [
+            "detected",
+            "detected",
+            "detected",
+            "detected"
+          ],
+          "candidates": []
+        }
+      ]
+    }
+  ],
+  "identities": [],
+  "errors": []
+}

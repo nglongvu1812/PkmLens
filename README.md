@@ -4,9 +4,9 @@ Website đồ án Học Máy: **FastAPI + React 18.3.1 + Vite**, camera live dù
 
 ## Mở trên máy hiện tại
 
-- **Website toàn diện (Local + Cloudflare Tunnel)**: chạy `start-all.bat`. Script tự động khởi động Backend (`:8100`), AI Service (`:8101`), Frontend Vite (`:5173`) và tự động bật **Cloudflare Tunnel** trỏ ra ngoài Internet (`https://xxxx.trycloudflare.com`) để kết nối với Vercel hoặc truy cập từ điện thoại/máy tính khác.
-- **Website local riêng**: chạy `start-pkmlens.bat`, mở **http://127.0.0.1:5173**.
-- **Dừng hệ thống**: chạy `stop-pkmlens.bat` (tự động dọn dẹp các tiến trình backend và đóng cửa sổ Cloudflare Tunnel).
+- **Website HTTPS trong LAN**: chạy `start-pkmlens.bat` hoặc `start-all.bat`. Cả hai tự lấy IP LAN lúc khởi động, chuẩn bị chứng chỉ cho IP đó, in và mở `https://<IP-hiện-tại>:5443`. Camera ở `/scan`; khi đổi mạng/IP, chạy lại file BAT để cập nhật URL và chứng chỉ. Nếu không tìm được IPv4 LAN, URL dùng `127.0.0.1` và chỉ truy cập trên máy hiện tại.
+- **Chứng chỉ trên thiết bị**: tải CA công khai từ `http://<IP-hiện-tại>:5173/pkmlens-local-ca.cer`, cài và bật tin cậy một lần để dùng camera HTTPS. Xem `reports/lan-https-guide.md`. Launcher vẫn phục vụ HTTP `:5173`, chỉ mở web trong LAN và không tự bật tunnel Internet.
+- **Dừng hệ thống**: chạy `stop-pkmlens.bat` để dọn các tiến trình PkmLens trên cổng `5173`, `5443`, `8100`, `8101`.
 - **Công cụ train**: chạy `start-trainer.bat`.
 - Script ưu tiên `.venv` trong PkmLens; khi chưa tạo, dùng môi trường CUDA đã có ở `D:\Project\CardLens\.venv-yolo`.
 - Backend PkmLens chạy cổng **8100**, AI **8101**. Database riêng: `data/pkmlens.db`; cookie riêng `pkmlens_session`. Không dùng tài khoản/database của CardLens.
@@ -17,7 +17,7 @@ Website đồ án Học Máy: **FastAPI + React 18.3.1 + Vite**, camera live dù
 Frontend hỗ trợ deploy trực tiếp lên Vercel dưới dạng Static Site (SPA):
 1. **Repository**: Đẩy source code lên GitHub và Import vào Vercel (chọn Framework Preset là **Vite**).
 2. **Biến môi trường trên Vercel** (`Settings` -> `Environment Variables`):
-   - Thêm `VITE_API_URL`: gán bằng URL tunnel public trỏ tới Backend Python (ví dụ URL `https://xxxx.trycloudflare.com` do `start-all.bat` tạo ra, không có dấu `/` ở cuối).
+   - Thêm `VITE_API_URL`: gán bằng URL public trỏ tới Backend Python khi triển khai được cho phép, không có dấu `/` ở cuối. Các file `start` hiện chỉ khởi động HTTPS trong LAN, không tạo URL tunnel public.
    - *(Tùy chọn)* `VITE_WS_URL`: WebSocket URL (mặc định frontend tự chuyển `http(s)` của `VITE_API_URL` sang `ws(s)` và gắn path `/api/v1/ws/scan`).
 3. **Redeploy**: Sau khi đổi biến môi trường, vào tab Deployments chọn **Redeploy** để Vite build lại bundle.
 4. **CORS & Tunnel Bypass**: Backend FastAPI đã tích hợp sẵn CORS cho các domain `*.vercel.app`, đồng thời frontend tự động đính kèm header bypass tunnel để tương thích hoàn toàn với Cloudflare Tunnel, localtunnel, ngrok.

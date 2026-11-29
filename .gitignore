@@ -25,6 +25,7 @@ htmlcov/
 # Data, Models & Heavy Weights (Store in cloud storage or pull via scripts)
 data/
 runs/
+pkmlens-deploy-data.zip
 *.pt
 *.pth
 *.onnx

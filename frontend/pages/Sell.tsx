@@ -85,7 +85,7 @@ export default function Sell() {
     {!me?.registered ? <div className="empty-state"><Storefront size={44} /><h2>Mở góc sưu tập của bạn.</h2>
       <p>Đăng nhập để tạo và quản lý các tin bán thẻ.</p><Link className="button primary" to="/account">Đăng nhập hoặc đăng ký<ArrowRight /></Link>
     </div> : <div className="seller-layout">
-      <form className="seller-form panel" onSubmit={submit}>
+      <form className="seller-form panel" onSubmit={submit} aria-busy={busy}>
         <h2>Đăng bán thẻ</h2>
         <Link className="scan-assist" to="/scan"><Camera size={23} /><span>Không nhớ chính xác bản in?<small>Để camera AI tìm giúp bạn.</small></span><ArrowRight size={20} /></Link>
         <label>Tìm thẻ trong catalog<input placeholder="Nhập tên Pokémon hoặc số thẻ…" value={query} onChange={e => setQuery(e.target.value)} /></label>
@@ -103,10 +103,10 @@ export default function Sell() {
           </select></div>
         </div>
         <label>Giá mong muốn (VND)<input required type="number" min={1} max={2000000000} value={asking} onChange={e => setAsking(e.target.value)} placeholder="Ví dụ: 250000" /></label>
-        <div className="photo-grid">{(['front', 'back'] as const).map(side => <label className="photo-picker" key={side}>
+        <div className="photo-grid">{(['front', 'back'] as const).map(side => <label className={'photo-picker' + ((side === 'front' ? front : back) ? ' has-photo' : '')} key={side}>
           <UploadSimple size={27} /><strong>{side === 'front' ? 'Ảnh mặt trước' : 'Ảnh mặt sau'}</strong>
           <span>{(side === 'front' ? front : back)?.name || 'JPG, PNG hoặc WebP · Tối đa 8 MB'}</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" required onChange={e => (side === 'front' ? setFront : setBack)(e.target.files?.[0] || null)} />
+          <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} required onChange={e => (side === 'front' ? setFront : setBack)(e.target.files?.[0] || null)} />
         </label>)}</div>
         <p className="form-hint">Ảnh tin đăng không được dùng để train model nếu chưa có sự đồng ý riêng.</p>
         {error && <p role="alert" className="form-error">{error}</p>}

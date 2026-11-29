@@ -1,0 +1,18 @@
+{
+  "origin": "https://192.168.1.119:5443",
+  "caVerified": true,
+  "ipSanVerified": true,
+  "publicCertificateDownload": true,
+  "privateFilesDenied": true,
+  "unexpectedOriginDenied": true,
+  "secureHttpOnlyCookie": true,
+  "secureContext": true,
+  "wss": true,
+  "confirmed": true,
+  "sessionSaved": true,
+  "mediaReleased": true,
+  "source": "Real YOLO through HTTPS/WSS with synthetic Chrome camera; temporary leaf SPKI pin for test only",
+  "physicalPhoneTested": false,
+  "systemRootStoreChanged": false,
+  "errors": []
+}

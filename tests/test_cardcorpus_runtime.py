@@ -16,14 +16,21 @@ class PairedGallery:
     model_versions = {'kind': 'external_pretrained_matcher', 'gallery': 'test-paired',
                       'identity_fingerprint': 'paired-only'}
 
-    def search(self, image, top_k):
-        assert image.size == (504, 704) and top_k == 50
-        return {'candidates': [
+    def embed(self, images):
+        assert all(image.size == (504,704) for image in images)
+        return np.ones((len(images),512), dtype=np.float32)
+
+    def ocr_candidates(self, vector, ocr):
+        return []
+
+    def candidates(self, vector, top_k):
+        assert top_k == 50
+        return [
             {'card_id': 'local:007:ja', 'number': '007', 'number_is_printed': True,
              'language': 'ja', 'variant': None, 'reference_variant': 'holo', 'similarity': .95},
             {'card_id': 'local:008:ja', 'number': '008', 'number_is_printed': True,
              'language': 'ja', 'variant': None, 'similarity': .81},
-        ], 'timing_ms': {'embedding': 2, 'retrieval': 3}, 'model_versions': self.model_versions}
+        ]
 
 
 @pytest.mark.parametrize('observed,expected', [('007', 'needs_confirmation'), ('006', 'unknown')])
@@ -38,7 +45,7 @@ def test_paired_matcher_preserves_ocr_gate_and_never_verifies_reference_variant(
     assert trace['candidates'][0]['card_id'] == 'local:007:ja'
     assert trace['candidates'][0]['variant'] is None
     assert not trace['candidates'][0]['evidence']['variant_verified']
-    assert trace['timing_ms']['retrieval'] == 3
+    assert trace['timing_ms']['retrieval'] >= 0
 
 
 def test_absent_printed_number_is_not_supplied_by_catalog_id():
@@ -87,3 +94,68 @@ def test_live_and_http_use_same_configured_gallery(monkeypatch):
     response = client.post('/v1/identify', files={'image': ('scan.jpg', encoded.getvalue(), 'image/jpeg')})
     assert response.status_code == 200
     assert response.json()['model_versions']['gallery'] == 'test-paired'
+
+
+def test_live_batches_both_views_while_reading_one_footer(monkeypatch):
+    from threading import Event
+    started, embedded = Event(), Event()
+    calls = []
+    class Gallery(PairedGallery):
+        def embed(self, images):
+            assert started.wait(3)
+            calls.append(len(images))
+            assert np.array_equal(np.asarray(images[0])[::-1,::-1], np.asarray(images[1]))
+            embedded.set()
+            return super().embed(images)
+    def read(image):
+        calls.append('ocr')
+        started.set()
+        assert embedded.wait(3)
+        return {'number':'007','roi_mode':'fixture'}
+    monkeypatch.setattr(pipeline,'read_number',read)
+    monkeypatch.setattr(pipeline,'active_cardcorpus_gallery',lambda: Gallery())
+    assert live.recognize(sharp_image())['status'] == 'needs_confirmation'
+    assert calls == ['ocr',2]
+
+
+@pytest.mark.parametrize('number,searches,ocr_calls', [('007', 1, 1), (None, 2, 1), ('006', 2, 2)])
+def test_rotation_search_is_lazy_without_bypassing_ocr_conflicts(monkeypatch, number, searches, ocr_calls):
+    calls = {'search': 0, 'ocr': 0}
+
+    class Gallery(PairedGallery):
+        def candidates(self, vector, top_k):
+            calls['search'] += 1
+            return super().candidates(vector, top_k)
+
+    def read(image):
+        calls['ocr'] += 1
+        return {'number': number, 'number_confidence': .99, 'roi_mode': 'fixture'}
+
+    monkeypatch.setattr(pipeline, 'local_references', lambda *args: None)
+    monkeypatch.setattr(pipeline, 'read_number', read)
+    result = pipeline.identify(sharp_image(), cardcorpus=Gallery(), check_rotation=True, encode_images=False)
+
+    assert calls == {'search': searches, 'ocr': ocr_calls}
+    assert result['status'] == ('unknown' if number == '006' else 'needs_confirmation')
+    assert result['candidates'][0]['card_id'] == 'local:007:ja'
+    assert result['before_ocr'][0]['card_id'] == 'local:007:ja'
+
+
+def test_rotation_still_recovers_a_readable_inverted_card(monkeypatch):
+    calls = []
+
+    class Gallery(PairedGallery):
+        def candidates(self, vector, top_k):
+            calls.append('search')
+            return super().candidates(vector, top_k)
+
+    numbers = iter(['006', '007'])
+    monkeypatch.setattr(pipeline, 'local_references', lambda *args: None)
+    monkeypatch.setattr(pipeline, 'read_number', lambda _: {
+        'number': next(numbers), 'number_confidence': .99, 'roi_mode': 'fixture'})
+    result = pipeline.identify(sharp_image(), cardcorpus=Gallery(), check_rotation=True, encode_images=False)
+
+    assert calls == ['search', 'search']
+    assert result['orientation_deg'] == 180
+    assert result['status'] == 'needs_confirmation'
+    assert result['ocr']['number'] == '007'

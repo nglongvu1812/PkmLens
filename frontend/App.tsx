@@ -17,13 +17,14 @@ export default function App() {
   const { me, saved, cart, error } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
+  const scanning = location.pathname === '/scan';
   const [params] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') || '');
   useEffect(() => { setQuery(params.get('q') || ''); }, [params]);
   useEffect(() => { window.scrollTo({ top: 0 }); document.querySelector('.app-scroll')?.scrollTo({ top: 0 }); }, [location.pathname]);
   function search(event: FormEvent) { event.preventDefault(); navigate('/?q=' + encodeURIComponent(query)); }
   return <>
-    <div className="app-scroll">
+    <div className={'app-scroll' + (scanning ? ' scanner-shell' : '')}>
     <a href="#main" className="skip-link">Đến nội dung chính</a>
     <header className="site-header">
       <div className="header-main wrap"><Brand /><form className="global-search" onSubmit={search} role="search"><MagnifyingGlass size={22} aria-hidden="true" /><input aria-label="Tìm thẻ, bộ thẻ hoặc Pokémon" placeholder="Tìm thẻ, bộ thẻ hoặc Pokémon..." value={query} onChange={e => setQuery(e.target.value)} /><button aria-label="Tìm kiếm"><ArrowRight size={20} /></button></form>

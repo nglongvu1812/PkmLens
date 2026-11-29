@@ -1,0 +1,38 @@
+{
+  "source": "Built React 18 UI, intercepted HTTP catalog fixtures and real local reference art; no production database calls or physical-device evaluation",
+  "visibleWidths": [
+    1760,
+    1920,
+    2560
+  ],
+  "hiddenWidths": [
+    1440,
+    390,
+    320
+  ],
+  "oppositeContinuousMotion": true,
+  "matchingDuplicateGroups": true,
+  "loopSeamErrorsPx": [
+    0.0453948974609375,
+    0.0406036376953125
+  ],
+  "tallLoopSeamErrorsPx": [
+    0.07244873046875,
+    0.064910888671875
+  ],
+  "keyboardPauseResume": true,
+  "hiddenPagePause": true,
+  "visibilityListenerCleanup": true,
+  "reducedMotionStatic": true,
+  "gutterContainment": true,
+  "mainWidthPreserved": true,
+  "oneCardAndTallCoverage": true,
+  "imageFailureUsable": true,
+  "imageFailureThenNewPageRecovery": true,
+  "emptyCatalogHidden": true,
+  "catalogPaginationAndHeroPreserved": true,
+  "noAdditionalCatalogRequests": true,
+  "otherRoutesWithoutRibbons": true,
+  "decorativeImagesHiddenFromAssistiveTechnology": true,
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "source": "HTTP/WS UI fixtures, not recognition or market-price evidence",
+  "fixedPrice": true,
+  "delayedQuoteUpdatesPopupAndSession": true,
+  "noExtraAutoPriceRequest": true,
+  "priceAndAdditionFade": true,
+  "frameRepeatsDoNotReopen": true,
+  "reviewDoesNotReplay": true,
+  "compactDuplicateBadge": true,
+  "staleQuoteFenced": true,
+  "zeroPrice": true,
+  "offlineState": true,
+  "readOnlyWithoutAutoAdd": true,
+  "stopFence": true,
+  "errors": []
+}

@@ -1,0 +1,23 @@
+{
+  "source": "live local API/catalog and current browser UI; real cached reference art",
+  "physicalFoil": false,
+  "checks": [
+    {
+      "id": "cc-international-chaos-rising:120:en",
+      "preset": "trainer",
+      "shineClip": "none",
+      "loaded": true
+    },
+    {
+      "id": "cc-international-scarlet-violet-151:166:en",
+      "preset": "gallery-holo",
+      "shineClip": "inset(2.8% 4% round 2.55% / 1.5%)",
+      "loaded": true
+    }
+  ],
+  "widths": [
+    1440,
+    390
+  ],
+  "errors": []
+}

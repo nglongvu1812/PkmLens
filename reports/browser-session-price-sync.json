@@ -1,0 +1,10 @@
+{
+  "source": "Built UI with intercepted prices; not market-price evidence",
+  "savedBeforeQuote": true,
+  "rowAndTotalMatchPanel": true,
+  "quoteArrivalNeedsNoSecondSave": true,
+  "variantClearRemovesPrice": true,
+  "zeroCountsAsPriced": true,
+  "variantSelectionPreserved": true,
+  "errors": []
+}

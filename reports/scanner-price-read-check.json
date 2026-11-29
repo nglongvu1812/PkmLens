@@ -1,0 +1,104 @@
+{
+  "source": "Actual local catalog and read-only batch-price API",
+  "cards": [
+    {
+      "card_id": "cc-international-delta-reign:017:en",
+      "name": "Arboliva",
+      "number": "017",
+      "quote": {
+        "card_id": "cc-international-delta-reign:017:en",
+        "variant": "non-holo",
+        "condition": "NM",
+        "amount_vnd": 2584,
+        "reason": null,
+        "condition_multiplier": "1",
+        "condition_policy": "experimental_not_market_validated",
+        "rounding": "VND_integer_HALF_UP",
+        "disclaimer": "Reference price, not guaranteed",
+        "source": "TCGdex/tcgplayer",
+        "source_at": "2026-11-27T03:13:04.295Z",
+        "fx_source": "https://open.er-api.com/v6/latest/USD",
+        "fx_at": "1795824151",
+        "fetched_at": "2026-11-27T16:32:19.072542+00:00",
+        "original_amount": "0.1",
+        "currency": "USD",
+        "price_snapshot_id": "89a70402d122c1930b5aac6c25c21f14265577fd3b62f632d3fae5cdf90c77cc",
+        "upstream": "tcgplayer",
+        "independent_source_count": 1,
+        "price_stale": false,
+        "fx_stale": false,
+        "fx_rate": "25839.816504",
+        "range_vnd": [
+          258,
+          154781
+        ]
+      }
+    },
+    {
+      "card_id": "cc-international-obsidian-flames:021:en",
+      "name": "Arboliva",
+      "number": "021",
+      "quote": {
+        "card_id": "cc-international-obsidian-flames:021:en",
+        "variant": "non-holo",
+        "condition": "NM",
+        "amount_vnd": 4651,
+        "reason": null,
+        "condition_multiplier": "1",
+        "condition_policy": "experimental_not_market_validated",
+        "rounding": "VND_integer_HALF_UP",
+        "disclaimer": "Reference price, not guaranteed",
+        "source": "TCGdex/tcgplayer",
+        "source_at": "2026-11-28T03:13:01.817Z",
+        "fx_source": "https://open.er-api.com/v6/latest/USD",
+        "fx_at": "1795824151",
+        "fetched_at": "2026-11-28T05:30:33.781326+00:00",
+        "original_amount": "0.18",
+        "currency": "USD",
+        "price_snapshot_id": "6b6d45c755d395cef9b6c4c8a996e76d2270990cafc72ae0ab52f736b24c2de6",
+        "upstream": "tcgplayer",
+        "independent_source_count": 1,
+        "price_stale": false,
+        "fx_stale": false,
+        "fx_rate": "25839.816504",
+        "range_vnd": [
+          258,
+          516796
+        ]
+      }
+    },
+    {
+      "card_id": "cc-international-paldean-fates:104:en",
+      "name": "Arboliva",
+      "number": "104",
+      "quote": {
+        "card_id": "cc-international-paldean-fates:104:en",
+        "variant": "holo",
+        "condition": "NM",
+        "amount_vnd": 66925,
+        "reason": null,
+        "condition_multiplier": "1",
+        "condition_policy": "experimental_not_market_validated",
+        "rounding": "VND_integer_HALF_UP",
+        "disclaimer": "Reference price, not guaranteed",
+        "source": "TCGdex/tcgplayer",
+        "source_at": "2026-11-28T03:13:02.283Z",
+        "fx_source": "https://open.er-api.com/v6/latest/USD",
+        "fx_at": "1795824151",
+        "fetched_at": "2026-11-28T05:30:34.397751+00:00",
+        "original_amount": "2.59",
+        "currency": "USD",
+        "price_snapshot_id": "2c17c3fbcce9648ffed9218dc836b65ac8b43e6c1706b41a67712406e590710d",
+        "upstream": "tcgplayer",
+        "independent_source_count": 1,
+        "price_stale": false,
+        "fx_stale": false,
+        "fx_rate": "25839.816504",
+        "range_vnd": [
+          48579,
+          781913
+        ]
+      }
+    }
+  ]
+}

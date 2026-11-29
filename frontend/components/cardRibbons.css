@@ -1,0 +1,20 @@
+.card-ribbons{display:none}
+@media(min-width:1760px){
+  .card-ribbons{display:block;position:fixed;inset:190px 0 24px;z-index:1;pointer-events:none;--ribbon-inset:max(12px,calc((100vw - 1456px)/4 - 64px))}
+  .card-ribbon{position:absolute;top:0;bottom:64px;width:128px;overflow:hidden;mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
+  .card-ribbon-left{left:var(--ribbon-inset)}
+  .card-ribbon-right{right:var(--ribbon-inset)}
+  .card-ribbon-track{animation:card-ribbon-scroll 52s linear infinite}
+  .card-ribbon-right .card-ribbon-track{animation-direction:reverse;animation-duration:58s}
+  .card-ribbon-group{display:flex;flex-direction:column;justify-content:space-around;gap:18px;min-height:calc(100dvh - 278px);padding-bottom:18px}
+  .card-ribbon-card{flex:none;aspect-ratio:660/921;width:100%}
+  .card-ribbon-card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;box-shadow:var(--shadow)}
+  .card-ribbon-toggle{position:absolute;bottom:0;left:var(--ribbon-inset);width:128px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;pointer-events:auto;background:var(--surface,#fff);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+  .card-ribbon-toggle:hover{color:var(--accent);border-color:var(--accent)}
+  .card-ribbons.is-paused .card-ribbon-track,.card-ribbons.is-hidden .card-ribbon-track{animation-play-state:paused}
+}
+@keyframes card-ribbon-scroll{to{transform:translate3d(0,-50%,0)}}
+@media(prefers-reduced-motion:reduce){
+  .card-ribbon-track{animation:none}
+  .card-ribbon-toggle{display:none}
+}

@@ -14,7 +14,7 @@ from threading import Lock
 import faiss
 import numpy as np
 
-from .identity import contained_path, json_fingerprint, sha256
+from .identity import number_candidates, number_index, contained_path, json_fingerprint, sha256
 
 MODEL_REVISION = "6ff14bfa83dc29fd444fcd7c043622f0d6fcbe49"
 SCANNER_REVISION = "2a2db34fe0615b5f757e7a75621a6cd9cbf49d07"
@@ -209,38 +209,51 @@ def _load_embedder(path, device):
         T.CenterCrop((size, size)), T.ToTensor(), T.Normalize(spec["mean"], spec["std"]),
     ])
 
-    from .detection import model_lock, run_on_gpu
+    from .detection import run_on_gpu
 
-    def _forward(image):
-        # FP32 avoids the upstream 16-bit overflow workaround that replaces global SDPA.
-        with model_lock, torch.inference_mode(), torch.autocast(device_type=device.type, enabled=False):
-            batch = preprocess(image.convert("RGB")).unsqueeze(0).to(device)
-            return tower["proj"](tower["backbone"](batch)).cpu().numpy()
-
-    def embed(image):
-        return run_on_gpu(_forward, image) if device.type != "cpu" else _forward(image)
+    def embed(images):
+        args = tower, preprocess, images, device
+        return run_on_gpu(_forward_batch, *args) if device.type != "cpu" else _forward_batch(*args)
 
     return embed
+
+
+def _forward_batch(tower, preprocess, images, device):
+    import torch
+    # FP32 avoids the upstream half-precision overflow workaround.
+    with torch.inference_mode(), torch.autocast(device_type=device.type, enabled=False):
+        batch = torch.stack([preprocess(image.convert("RGB")) for image in images]).to(device)
+        return tower["proj"](tower["backbone"](batch)).cpu().numpy()
 
 
 class LargeGallery:
     def __init__(self, index, rows, index_rows, embed, model_versions, coverage):
         self.index, self.rows, self.index_rows = index, rows, index_rows
         self.embed, self.model_versions, self.coverage = embed, model_versions, coverage
+        self.cached_images = ()
+        self.numbers = number_index(rows[i] for i in index_rows)
 
     def search(self, image, top_k=50):
         """Search one upright, already rectified crop. Similarities are not identities."""
         if type(top_k) is not int or not 1 <= top_k <= 50:
             raise ValueError("invalid_large_gallery_top_k")
         started = time.perf_counter()
-        query = _normalise_embeddings(self.embed(image))
+        query = _normalise_embeddings(self.embed([image]))
         if len(query) != 1:
             raise ValueError("large_gallery_invalid_query_count")
         embedded = time.perf_counter()
+        return {
+            "candidates": self.candidates(query[0], top_k),
+            "timing_ms": {"embedding": (embedded - started) * 1000,
+                          "retrieval": (time.perf_counter() - embedded) * 1000},
+            "model_versions": dict(self.model_versions),
+        }
+
+    def candidates(self, query, top_k):
         wanted = min(top_k, self.coverage["indexed_printings"])
         count = min(wanted * 4, self.index.ntotal)
         while True:
-            scores, indices = self.index.search(query, count)
+            scores, indices = self.index.search(query.reshape(1,-1), count)
             candidates = {}
             for score, i in zip(scores[0], indices[0]):
                 row = self.rows[self.index_rows[i]] if i >= 0 else None
@@ -251,12 +264,11 @@ class LargeGallery:
             if len(candidates) == wanted or count == self.index.ntotal:
                 break
             count = min(count * 2, self.index.ntotal)
-        return {
-            "candidates": list(candidates.values()),
-            "timing_ms": {"embedding": (embedded - started) * 1000,
-                          "retrieval": (time.perf_counter() - embedded) * 1000},
-            "model_versions": dict(self.model_versions),
-        }
+        return list(candidates.values())
+
+    def ocr_candidates(self, query, ocr):
+        return number_candidates(self.index, self.rows, self.index_rows, self.numbers, query, ocr)
+
 
 
 def load_gallery(root, *, device="cpu") -> LargeGallery:
@@ -271,6 +283,9 @@ def load_gallery(root, *, device="cpu") -> LargeGallery:
     mapping = _json(files["mapping.json"])
     handles, cards, groups = _read_rows(files)
     rows = _mapped_rows(handles, cards, groups, mapping)
+    cache = root.parents[1] / 'card-image-cache'
+    cached = {p.stem: p for p in cache.glob('*.webp')}
+    cached_images = tuple((row['card_id'], cached[h]) for h,row in zip(handles,rows) if h in cached and row)
     del handles, cards, groups
     printings = {row["card_id"] for row in rows if row}
     indexed_variants = {(row["card_id"], _variant_id(option)) for row in rows if row
@@ -293,7 +308,9 @@ def load_gallery(root, *, device="cpu") -> LargeGallery:
     }
     index, index_rows = _index(files["index/embeddings.npy"], rows)
     embed = _load_embedder(files["models/matcher.safetensors"], device)
-    return LargeGallery(index, rows, index_rows, embed, versions, coverage)
+    result = LargeGallery(index, rows, index_rows, embed, versions, coverage)
+    result.cached_images = cached_images
+    return result
 
 
 @lru_cache(maxsize=2)

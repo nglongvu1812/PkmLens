@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import cv2
 import numpy as np
 from PIL import Image
-from .recognition_config import DEFAULT_POLICY
+from .recognition_config import DEFAULT_POLICY, RecognitionPolicy
 
 log = logging.getLogger(__name__)
 DATA = Path(os.getenv("DATA_DIR", "data")).resolve()
@@ -154,32 +154,28 @@ def detect_pose(image, model_id=None, confidence=.45, size=480):
                 _pose_model, _pose_loaded = model, signature
                 log.info("pose_detector_loaded id=%s device=%s", info["id"], device)
             return _pose_model.predict(image, conf=max(.1, confidence * .5), imgsz=size,
-                                       device=device, half=device != "cpu", max_det=24, verbose=False)[0]
+                                       device=device, quantize=16 if device != "cpu" else None, max_det=24, verbose=False)[0]
     result = run_on_gpu(_run) if device != "cpu" else _run()
     boxes = result.boxes
     xyxy = _numpy(boxes.xyxy).reshape(-1, 4)
     rows = np.concatenate((xyxy, _numpy(boxes.conf).reshape(-1, 1),
                            _numpy(boxes.cls).reshape(-1, 1)), axis=1)
     # Keep original row indices: ByteTrack's final column indexes this full set.
-    corners = np.full((len(rows), 4, 2), np.nan, dtype=np.float32)
+    corners = np.full((len(rows), 4, 3), np.nan, dtype=np.float32)
     keypoints = getattr(result, "keypoints", None)
     if keypoints is not None:
         points = _numpy(keypoints.xy)
         confidence_values = getattr(keypoints, "conf", None)
-        if points.shape == corners.shape and confidence_values is not None:
+        if points.shape == corners[..., :2].shape and confidence_values is not None:
             scores = _numpy(confidence_values)
             if scores.shape == (len(rows), 4):
-                valid = (np.isfinite(scores).all(axis=1) & (scores <= 1).all(axis=1)
-                         & (scores >= DEFAULT_POLICY.pose_min_keypoint_confidence).all(axis=1))
-                w, h = float(image.width), float(image.height)
-                in_bounds = (np.isfinite(points).all(axis=(1, 2))
-                             & (points[..., 0] >= -w * .02).all(axis=1) & (points[..., 0] <= w * 1.02).all(axis=1)
-                             & (points[..., 1] >= -h * .02).all(axis=1) & (points[..., 1] <= h * 1.02).all(axis=1))
-                clamped = points.copy()
-                if w > 1 and h > 1:
-                    clamped[..., 0] = np.clip(clamped[..., 0], 0.0, w - 1e-3)
-                    clamped[..., 1] = np.clip(clamped[..., 1], 0.0, h - 1e-3)
-                corners[valid] = np.where(in_bounds[valid, None, None], clamped[valid], points[valid])
+                w, h = image.size
+                valid = (np.isfinite(scores) & (scores >= DEFAULT_POLICY.pose_min_keypoint_confidence)
+                         & (scores <= 1) & np.isfinite(points).all(axis=2)
+                         & (points[..., 0] >= -w*.02) & (points[..., 0] <= w*1.02)
+                         & (points[..., 1] >= -h*.02) & (points[..., 1] <= h*1.02))
+                corners[..., :2][valid] = np.clip(points[valid], 0, [w-.001, h-.001])
+                corners[..., 2][valid] = scores[valid]
     invalid = (~np.isfinite(rows).all(axis=1) | (rows[:, 2] <= rows[:, 0])
                | (rows[:, 3] <= rows[:, 1]) | (rows[:, 4] < 0) | (rows[:, 4] > 1) | (rows[:, 5] != 0))
     rows[invalid] = 0
@@ -188,15 +184,23 @@ def detect_pose(image, model_id=None, confidence=.45, size=480):
 
 
 def validate_pose_corners(corners, width, height, policy=DEFAULT_POLICY):
-    points = np.asarray(corners, dtype=np.float32)
+    points = np.ascontiguousarray(corners, dtype=np.float32)
     if points.shape != (4, 2) or not np.isfinite(points).all():
         raise ValueError("invalid_pose_corners_or_confidence")
     if (points < 0).any() or (points[:, 0] >= width).any() or (points[:, 1] >= height).any():
         raise ValueError("corners_outside_image")
+    # Keep the pose model's semantic first corner and repair winding/crossed edges.
+    centered = points - points.mean(axis=0)
+    order = np.argsort(np.arctan2(centered[:, 1], centered[:, 0]))
+    start = int(np.argmin(order))
+    if not cv2.isContourConvex(points) or cv2.contourArea(points, oriented=True) <= 0:
+        ring = points[order]
+        edge = np.linalg.norm(np.roll(ring, -1, axis=0)-ring, axis=1)
+        short = 0 if edge[0]+edge[2] <= edge[1]+edge[3] else 1
+        start = min((short, short+2), key=lambda i: (ring[i,1]+ring[(i+1)%4,1], ring[i,0]))
+    points = points[np.roll(order, -start)]
     if not cv2.isContourConvex(points) or abs(cv2.contourArea(points)) < width * height * policy.pose_min_area_ratio:
         raise ValueError("corners_not_convex_or_too_small")
-    if cv2.contourArea(points, oriented=True) <= 0:
-        raise ValueError("corner_order_must_be_TL_TR_BR_BL")
     if np.min(np.linalg.norm(np.roll(points, -1, axis=0) - points, axis=1)) < policy.pose_min_edge_pixels:
         raise ValueError("pose_edge_too_small")
     return points
@@ -240,7 +244,7 @@ def detect(image, model_id=None, confidence=.45, size=480):
                 _model, _loaded = model, signature
                 log.info("detector_loaded id=%s device=%s", info["id"], device)
             result = _model.predict(image, conf=max(.1, confidence * .5), imgsz=size, device=device,
-                                    half=device != "cpu", max_det=24, verbose=False)[0]
+                                    quantize=16 if device != "cpu" else None, max_det=24, verbose=False)[0]
             return result.boxes.cpu().numpy(), info
     return run_on_gpu(_run) if device != "cpu" else _run()
 
@@ -275,7 +279,7 @@ def unload():
 _last_pose_frame = None
 
 
-def _pose_rectify_crop(image, box):
+def bbox_pose_corners(image, box):
     global _last_pose_frame
     try:
         cached = _last_pose_frame
@@ -291,16 +295,17 @@ def _pose_rectify_crop(image, box):
         diag = max(32.0, float(np.hypot(x2 - x1, y2 - y1)))
         best_idx, best_dist = None, (diag * .65) ** 2
         for idx, row in enumerate(rows):
-            if not np.isfinite(corners[idx]).all():
+            if not np.isfinite(corners[idx, :, :2]).all(axis=1).any():
                 continue
             rcx, rcy = (row[0] + row[2]) * .5, (row[1] + row[3]) * .5
             dist = (rcx - cx) ** 2 + (rcy - cy) ** 2
-            if dist < best_dist:
+            overlap = max(0,min(x2,row[2])-max(x1,row[0]))*max(0,min(y2,row[3])-max(y1,row[1]))
+            union = (x2-x1)*(y2-y1)+(row[2]-row[0])*(row[3]-row[1])-overlap
+            if overlap > .45*union and dist < best_dist:
                 best_idx, best_dist = idx, dist
         if best_idx is None:
             return None
-        flat, _ = rectify_corners(image, corners[best_idx])
-        return flat
+        return corners[best_idx]
     except Exception:
         return None
 
@@ -314,18 +319,25 @@ def rectify(image, box):
         raise ValueError("card_too_small")
     crop = image.crop((x1,y1,x2,y2))
     gray = cv2.cvtColor(np.array(crop), cv2.COLOR_RGB2GRAY)
-    tilted = min(crop.width, crop.height) / max(crop.width, crop.height) > .74
-    has_texture = float(gray.std()) >= 5.0
-    if tilted and has_texture:
-        pose_flat = _pose_rectify_crop(image, (x1, y1, x2, y2))
-        if pose_flat is not None:
-            return pose_flat, "contour"
     edges = cv2.Canny(cv2.GaussianBlur(gray,(5,5),0),40,120)
     contours,_ = cv2.findContours(edges,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    boundary = None
+    correction = 'contour'
     for contour in sorted(contours,key=cv2.contourArea,reverse=True)[:5]:
-        quad = cv2.approxPolyDP(contour,.025*cv2.arcLength(contour,True),True).reshape(-1,2)
-        if len(quad)!=4 or not cv2.isContourConvex(quad) or cv2.contourArea(quad)<gray.size*.4:
+        if cv2.contourArea(contour) < gray.size*.4:
             continue
+        polygon = cv2.approxPolyDP(contour,.025*cv2.arcLength(contour,True),True).reshape(-1,2)
+        if len(polygon)==4 and cv2.isContourConvex(polygon):
+            correction = 'contour'
+            boundary = polygon
+            break
+        if boundary is None:
+            rectangle = cv2.boxPoints(cv2.minAreaRect(contour))
+            if (rectangle >= 0).all() and (rectangle < [crop.width,crop.height]).all():
+                boundary = rectangle
+                correction = 'min_area_rect'
+    if boundary is not None:
+        quad = boundary
         center=quad.mean(0)
         quad=quad[np.argsort(np.arctan2(quad[:,1]-center[1],quad[:,0]-center[0]))].astype(np.float32)
         quad=np.roll(quad,-int(np.argmin(quad.sum(1))),axis=0)
@@ -333,10 +345,112 @@ def rectify(image, box):
             quad=np.roll(quad,-1,axis=0)
         target=np.float32([[0,0],[503,0],[503,703],[0,703]])
         flat=cv2.warpPerspective(np.array(crop),cv2.getPerspectiveTransform(quad,target),(504,704))
-        return Image.fromarray(flat), "contour"
+        return Image.fromarray(flat), (quad + [x1, y1]).tolist(), correction
+    quad = [[x1, y1], [x2-1, y1], [x2-1, y2-1], [x1, y2-1]]
     if crop.width > crop.height:
+        quad = quad[1:] + quad[:1]
         crop=crop.rotate(90,expand=True)
-    return crop.resize((504,704)), "bbox_fallback"
+    return crop.resize((504,704)), quad, "bbox_fallback"
+
+
+def rectify_pose(image: Image.Image, box: list[float] | np.ndarray,
+                 corners: list[list[float]] | np.ndarray, policy: RecognitionPolicy = DEFAULT_POLICY, *, image_tracked: bool = False
+                 ) -> tuple[Image.Image, list[list[float]], str]:
+    """Prefer a closed, visible card border over unsupported pose keypoints."""
+    points = validate_pose_corners(corners, image.width, image.height, policy)
+    lo = np.maximum(0, np.floor(np.asarray(box[:2])-4)).astype(int)
+    hi = np.minimum(image.size, np.ceil(np.asarray(box[2:])+4)).astype(int)
+    if (hi-lo < 32).any():
+        flat, ordered = rectify_corners(image, points, policy)
+        return flat, ordered, 'yolo26_pose'
+    gray = cv2.cvtColor(np.asarray(image)[lo[1]:hi[1],lo[0]:hi[0]], cv2.COLOR_RGB2GRAY)
+    edges = cv2.Canny(cv2.GaussianBlur(gray,(5,5),0),40,120)
+    radius = max(1,min(6,round(float(np.linalg.norm(hi-lo))*.01)))
+    nearby = cv2.dilate(edges,np.ones((2*radius+1,2*radius+1),dtype=np.uint8))
+
+    def support(quad: np.ndarray) -> float:
+        sides = []
+        for a,b in zip(quad,np.roll(quad,-1,axis=0)):
+            pixels = np.rint(np.linspace(a,b,48)[2:-2]-lo).astype(int)
+            valid = ((pixels >= 0) & (pixels < hi-lo)).all(axis=1)
+            sides.append(float(np.count_nonzero(nearby[pixels[valid,1],pixels[valid,0]])/len(pixels)))
+        return min(sides)
+
+    closed = cv2.morphologyEx(edges,cv2.MORPH_CLOSE,np.ones((3,3),dtype=np.uint8))
+    contours,_ = cv2.findContours(closed,cv2.RETR_LIST,cv2.CHAIN_APPROX_SIMPLE)
+    boundary = None
+    for contour in sorted(contours,key=cv2.contourArea,reverse=True)[:20]:
+        if cv2.contourArea(contour)<gray.size*.4:
+            continue
+        for epsilon in (.01,.02,.03):
+            quad = cv2.approxPolyDP(contour,epsilon*cv2.arcLength(contour,True),True).reshape(-1,2)
+            if len(quad)!=4 or not cv2.isContourConvex(quad):
+                continue
+            try:
+                quad = validate_pose_corners(np.float32(quad+lo),image.width,image.height,policy)
+            except ValueError:
+                continue
+            if support(quad)<.9:
+                continue
+            if boundary is None or cv2.contourArea(quad)>cv2.contourArea(boundary):
+                boundary=quad
+    if boundary is not None:
+        disagreement = min(np.linalg.norm(np.roll(boundary,i,axis=0)-points,axis=1).max() for i in range(4))
+        if disagreement > 2:
+            lengths=np.linalg.norm(np.roll(boundary,-1,axis=0)-boundary,axis=1)
+            short=0 if lengths[0]+lengths[2]<=lengths[1]+lengths[3] else 1
+            start=min((short,short+2),key=lambda i:boundary[i,1]+boundary[(i+1)%4,1])
+            flat,ordered=rectify_corners(image,np.roll(boundary,-start,axis=0),policy)
+            kind='pose_edge_refined' if not image_tracked and disagreement<=.05*np.linalg.norm(hi-lo) else 'contour'
+            return flat,ordered,kind
+    if not image_tracked and np.count_nonzero(edges) and support(points)<.7:
+        return rectify(image,box)
+    flat, ordered = rectify_corners(image, points, policy)
+    return flat, ordered, 'image_flow' if image_tracked else 'yolo26_pose'
+
+
+def follow_corners(previous: Image.Image, current: Image.Image,
+                   corners: list[list[float]] | np.ndarray) -> np.ndarray | None:
+    """Follow a known card plane only with consistent forward/backward image matches."""
+    if previous.size != current.size:
+        return None
+    scale = min(1.,640/max(current.size))
+    size = tuple(max(1,round(value*scale)) for value in current.size)
+    before = cv2.cvtColor(np.asarray(previous.resize(size)),cv2.COLOR_RGB2GRAY)
+    after = cv2.cvtColor(np.asarray(current.resize(size)),cv2.COLOR_RGB2GRAY)
+    quad = np.float32(corners)*scale
+    mask = np.zeros(before.shape,dtype=np.uint8)
+    cv2.fillConvexPoly(mask,np.rint(quad).astype(int),255)
+    mask = cv2.erode(mask,np.ones((7,7),dtype=np.uint8))
+    points = cv2.goodFeaturesToTrack(before,40,.02,6,mask=mask)
+    if points is None or len(points)<8:
+        return None
+    moved,valid,_ = cv2.calcOpticalFlowPyrLK(before,after,points,None,winSize=(21,21),maxLevel=3)
+    if moved is None:
+        return None
+    returned,back_valid,_ = cv2.calcOpticalFlowPyrLK(after,before,moved,None,winSize=(21,21),maxLevel=3)
+    if returned is None:
+        return None
+    keep = (valid.ravel()>0)&(back_valid.ravel()>0)&(np.linalg.norm(returned-points,axis=2).ravel()<=1.5)
+    keep &= np.isfinite(moved).all(axis=(1,2))
+    if keep.sum()<max(8,len(points)*.6):
+        return None
+    transform,inliers = cv2.findHomography(points[keep],moved[keep],cv2.RANSAC,2.5)
+    if transform is None or inliers is None or np.count_nonzero(inliers)<max(8,keep.sum()*.75):
+        return None
+    predicted = cv2.perspectiveTransform(quad[None],transform)[0]/scale
+    dimensions = np.float32(current.size)
+    if (predicted < -dimensions*.02).any() or (predicted > dimensions*1.02).any():
+        return None
+    predicted = np.clip(predicted,0,dimensions-.001)
+    try:
+        predicted = validate_pose_corners(predicted,current.width,current.height)
+    except ValueError:
+        return None
+    ratio = cv2.contourArea(predicted)/max(cv2.contourArea(np.float32(corners)),1)
+    if not .7<=ratio<=1.4 or np.linalg.norm(predicted-np.float32(corners),axis=1).max() > .3*np.hypot(*current.size):
+        return None
+    return predicted
 
 
 def quality(image, policy=DEFAULT_POLICY):
@@ -348,5 +462,14 @@ def quality(image, policy=DEFAULT_POLICY):
     if sharp<policy.min_sharpness: reasons.append("blurred")
     if brightness<policy.min_brightness: reasons.append("too_dark")
     if glare>policy.max_glare: reasons.append("glare")
-    return {"sharpness":round(sharp,2),"brightness":round(brightness,2),"glare":round(glare,3),
+    highlights = []
+    for cell in range(9):
+        row, col = divmod(cell,3)
+        tile = gray[row*gray.shape[0]//3:(row+1)*gray.shape[0]//3,
+                    col*gray.shape[1]//3:(col+1)*gray.shape[1]//3]
+        clipped = float(np.mean(tile>250))
+        if clipped >= .35 and float(tile.mean()) >= 240 and float(tile.std()) < 18:
+            highlights.append((clipped,cell))
+    highlights = [cell for _,cell in sorted(highlights,reverse=True)[:2]]
+    return {"highlight_regions":highlights,"sharpness":round(sharp,2),"brightness":round(brightness,2),"glare":round(glare,3),
             "usable":not reasons,"reasons":reasons}

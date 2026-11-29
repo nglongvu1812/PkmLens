@@ -1,0 +1,131 @@
+{
+  "source": "Local reference on procedural background via fake camera and real YOLO Pose",
+  "physicalCamera": false,
+  "identity": "base1:1:en",
+  "measurement": {
+    "status": "measured",
+    "confidence": 0.934,
+    "unit": "relative_ratio",
+    "coordinate_space": "normalized_pixels",
+    "physical_calibration": false,
+    "roll_deg": 0,
+    "perspective_skew_ratio": 0.0032,
+    "corner_confidence": 0.979,
+    "localization": "pose_guided_visible_edges",
+    "outer_edge_support": 1,
+    "left_px": 19.48,
+    "right_px": 15.87,
+    "top_px": 19.01,
+    "bottom_px": 16.69,
+    "left_pct": 55.1,
+    "right_pct": 44.9,
+    "top_pct": 53.2,
+    "bottom_pct": 46.8,
+    "score_100": 89.8,
+    "reference_grade": 9,
+    "inner_skew_deg": -0.03,
+    "inner_template": [
+      [
+        0.031376063918460914,
+        0.022055676908351998
+      ],
+      [
+        0.974930755663752,
+        0.021183719135931055
+      ],
+      [
+        0.9746084046477543,
+        0.9805560323565486
+      ],
+      [
+        0.03055748386110145,
+        0.981453714381577
+      ]
+    ],
+    "outer_template": [
+      [
+        -6.432376281254695e-17,
+        -1.4822627524215988e-17
+      ],
+      [
+        1,
+        -1.4822627524215988e-17
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        -6.432376281254695e-17,
+        1
+      ]
+    ],
+    "inner_quadrilateral": [
+      [
+        0.3535223325093587,
+        0.22116851806640625
+      ],
+      [
+        0.6474002838134766,
+        0.22066107855902778
+      ],
+      [
+        0.6472998936971028,
+        0.7789624532063802
+      ],
+      [
+        0.35326738357543946,
+        0.7794848971896702
+      ]
+    ],
+    "guides": [
+      [
+        [
+          0.49947916666666664,
+          0.20833333333333334
+        ],
+        [
+          0.5004613240559895,
+          0.22091479831271701
+        ]
+      ],
+      [
+        [
+          0.6552083333333333,
+          0.49930555555555556
+        ],
+        [
+          0.6473501205444336,
+          0.499811765882704
+        ]
+      ],
+      [
+        [
+          0.49947916666666664,
+          0.7902777777777777
+        ],
+        [
+          0.5002836545308431,
+          0.7792236328125
+        ]
+      ],
+      [
+        [
+          0.34375,
+          0.49930555555555556
+        ],
+        [
+          0.35339485804239906,
+          0.5003267076280382
+        ]
+      ]
+    ]
+  },
+  "fourGuides": true,
+  "sessionSaved": true,
+  "captureReviewed": true,
+  "captureCleared": true,
+  "mobile": true,
+  "cleanup": true,
+  "errors": []
+}

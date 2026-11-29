@@ -1,0 +1,365 @@
+{
+  "physical_camera": false,
+  "source": "Diagnostic fixture sweep; no held-out camera accuracy claim",
+  "cases": [
+    {
+      "width": 300,
+      "height": 420,
+      "roll": 0,
+      "measurement": {
+        "status": "measured",
+        "confidence": 0.973,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": -0.62,
+        "perspective_skew_ratio": 0.0468,
+        "corner_confidence": 0.979,
+        "localization": "pose_guided_visible_edges",
+        "outer_edge_support": 1.0,
+        "left_px": 18.97,
+        "right_px": 16.17,
+        "top_px": 19.53,
+        "bottom_px": 17.07,
+        "left_pct": 54.0,
+        "right_pct": 46.0,
+        "top_pct": 53.4,
+        "bottom_pct": 46.6,
+        "score_100": 92.0,
+        "reference_grade": 10,
+        "inner_skew_deg": -0.02,
+        "inner_template": [
+          [
+            0.055719372578000796,
+            0.02212213900308967
+          ],
+          [
+            0.9555727135395966,
+            0.02806045957528419
+          ],
+          [
+            0.9329204225767588,
+            1.0152135161138367
+          ],
+          [
+            0.0048651467825157274,
+            0.988858271784343
+          ]
+        ],
+        "outer_template": [
+          [
+            0.028125253504524172,
+            -0.000648248995801559
+          ],
+          [
+            0.980354442505465,
+            0.006976601749285632
+          ],
+          [
+            0.9589250864777922,
+            1.03692786658312
+          ],
+          [
+            -0.024627931167287176,
+            1.0079974802687712
+          ]
+        ],
+        "inner_quadrilateral": [
+          [
+            0.353338082631429,
+            0.22175350189208984
+          ],
+          [
+            0.6474064509073894,
+            0.2207632064819336
+          ],
+          [
+            0.6469966888427734,
+            0.7788236829969618
+          ],
+          [
+            0.3529469172159831,
+            0.7791241115993923
+          ]
+        ],
+        "guides": [
+          [
+            [
+              0.49947916666666664,
+              0.20833333333333334
+            ],
+            [
+              0.5003722508748373,
+              0.22125835418701173
+            ]
+          ],
+          [
+            [
+              0.6552083333333333,
+              0.49930555555555556
+            ],
+            [
+              0.6472015380859375,
+              0.499793455335829
+            ]
+          ],
+          [
+            [
+              0.49947916666666664,
+              0.7902777777777777
+            ],
+            [
+              0.49997183481852214,
+              0.7789738972981771
+            ]
+          ],
+          [
+            [
+              0.34375,
+              0.49930555555555556
+            ],
+            [
+              0.353142515818278,
+              0.5004388173421224
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "width": 300,
+      "height": 420,
+      "roll": 7,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": -3.24,
+        "perspective_skew_ratio": 0.0384,
+        "corner_confidence": 0.98,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 300,
+      "height": 420,
+      "roll": -12,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": 13.3,
+        "perspective_skew_ratio": 0.0438,
+        "corner_confidence": 0.981,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 360,
+      "height": 500,
+      "roll": 0,
+      "measurement": {
+        "status": "measured",
+        "confidence": 0.973,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": 2.62,
+        "perspective_skew_ratio": 0.059,
+        "corner_confidence": 0.989,
+        "localization": "pose_guided_visible_edges",
+        "outer_edge_support": 1.0,
+        "left_px": 19.12,
+        "right_px": 16.47,
+        "top_px": 19.46,
+        "bottom_px": 17.01,
+        "left_pct": 53.7,
+        "right_pct": 46.3,
+        "top_pct": 53.4,
+        "bottom_pct": 46.6,
+        "score_100": 92.6,
+        "reference_grade": 10,
+        "inner_skew_deg": -0.0,
+        "inner_template": [
+          [
+            0.06700711636929899,
+            0.01000505150110377
+          ],
+          [
+            0.9597246567281896,
+            -0.02201010017264825
+          ],
+          [
+            0.9854573308947735,
+            0.9744851521393274
+          ],
+          [
+            0.054149191027036345,
+            0.9696176852246872
+          ]
+        ],
+        "outer_template": [
+          [
+            0.03933248838294291,
+            -0.01094948526671044
+          ],
+          [
+            0.9836187074597575,
+            -0.044083513904350204
+          ],
+          [
+            1.0142007169738672,
+            0.9957221924105873
+          ],
+          [
+            0.02527752741342129,
+            0.9896722821787898
+          ]
+        ],
+        "inner_quadrilateral": [
+          [
+            0.32398786544799807,
+            0.16863617367214626
+          ],
+          [
+            0.6771121342976888,
+            0.1675936804877387
+          ],
+          [
+            0.676218859354655,
+            0.8324071248372396
+          ],
+          [
+            0.32374750773111977,
+            0.8324419657389323
+          ]
+        ],
+        "guides": [
+          [
+            [
+              0.49947916666666664,
+              0.1527777777777778
+            ],
+            [
+              0.5005499839782714,
+              0.1681149270799425
+            ]
+          ],
+          [
+            [
+              0.6864583333333333,
+              0.49930555555555556
+            ],
+            [
+              0.6766654968261718,
+              0.5000003814697266
+            ]
+          ],
+          [
+            [
+              0.49947916666666664,
+              0.8458333333333333
+            ],
+            [
+              0.49998318354288734,
+              0.8324245029025608
+            ]
+          ],
+          [
+            [
+              0.3125,
+              0.49930555555555556
+            ],
+            [
+              0.32386767069498695,
+              0.5005391014946832
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "height": 500,
+      "roll": 7,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": -1.81,
+        "perspective_skew_ratio": 0.0629,
+        "corner_confidence": 0.988,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 360,
+      "height": 500,
+      "roll": -12,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": 14.72,
+        "perspective_skew_ratio": 0.0906,
+        "corner_confidence": 0.991,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 430,
+      "height": 600,
+      "roll": 0,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": 0.76,
+        "perspective_skew_ratio": 0.09,
+        "corner_confidence": 0.998,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 430,
+      "height": 600,
+      "roll": 7,
+      "measurement": {
+        "status": "borderless_or_uncertain",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": -2.76,
+        "perspective_skew_ratio": 0.0831,
+        "corner_confidence": 0.992,
+        "localization": "pose_corners"
+      }
+    },
+    {
+      "width": 430,
+      "height": 600,
+      "roll": -12,
+      "measurement": {
+        "status": "too_tilted",
+        "confidence": 0.0,
+        "unit": "relative_ratio",
+        "coordinate_space": "normalized_pixels",
+        "physical_calibration": false,
+        "roll_deg": 13.16,
+        "perspective_skew_ratio": 0.1327,
+        "corner_confidence": 0.999
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "physicalCamera": false,
+  "source": "Built UI with mocked API/WS and fake camera; not AI accuracy evidence",
+  "singleOptional": true,
+  "pauseResume": [
+    "configure",
+    "pause",
+    "resume",
+    "pause",
+    "resume",
+    "pause",
+    "resume",
+    "pause",
+    "resume",
+    "pause",
+    "resume",
+    "pause",
+    "resume",
+    "pause"
+  ],
+  "focusTrap": true,
+  "responsiveWidths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "explicitSave": true,
+  "noRepeatOnTrackChurn": true,
+  "sameTrackSecondCopy": true,
+  "correctionDraft": true,
+  "noPriceFallback": true,
+  "continuousDuplicates": true,
+  "socketCleanup": true,
+  "errors": []
+}

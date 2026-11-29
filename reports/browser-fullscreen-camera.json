@@ -1,0 +1,34 @@
+{
+  "source": "Procedural Alakazam camera fixture with actual YOLO/matcher/OCR; scan recording intercepted",
+  "physicalCamera": false,
+  "mobileFirst": true,
+  "media": {
+    "width": 720,
+    "height": 720
+  },
+  "stage": {
+    "x": 0,
+    "y": 0,
+    "width": 390,
+    "height": 769
+  },
+  "sourcePlane": {
+    "x": -189.5,
+    "y": 0,
+    "width": 769,
+    "height": 769
+  },
+  "identities": [
+    {
+      "status": "stabilizing",
+      "card": "base1:1:en"
+    },
+    {
+      "status": "confirmed",
+      "card": "base1:1:en"
+    }
+  ],
+  "reviewResume": true,
+  "cleanup": true,
+  "errors": []
+}

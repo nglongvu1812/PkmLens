@@ -13,7 +13,7 @@ def test_track_identity_requires_evidence_and_resets_on_card_change():
     result={'candidates':[{'card_id':'set:7:en','similarity':.9,'evidence':{'number_match':True,'total_match':True}},
                           {'card_id':'other:7:en','similarity':.7,'evidence':{}}],'ocr':{'number':'7'}}
     for _ in range(3):state.accept(result)
-    assert state.status=='needs_confirmation' and state.votes==3
+    assert state.status=='confirmed' and state.votes==3
     generation=state.generation
     state.observe(np.ones(63,dtype=np.uint8),1.2)
     assert state.generation!=generation and not state.candidates and state.votes==0
@@ -26,6 +26,22 @@ def test_latest_queue_stays_bounded():
     queue=asyncio.Queue(maxsize=1)
     for i in range(100):put_latest(queue,i)
     assert queue.qsize()==1 and queue.get_nowait()==99
+
+
+def test_live_consensus_ignores_weak_number_but_preserves_reliable_conflict():
+    from cardlens_ai.identity import rank_candidates, decision
+    from cardlens_ai.recognition_config import DEFAULT_POLICY
+
+    rows=[{'card_id':'base1:1:en','name':'Alakazam','number':'1','similarity':.97},
+          {'card_id':'other:2:en','name':'Other','number':'2','similarity':.7}]
+    state=TrackState()
+    for confidence,expected in ((.6,'confirmed'),(.99,'unknown')):
+        ocr={'name':'Alakazam','name_confidence':.99,'number':'999','number_confidence':confidence}
+        ranked=rank_candidates(rows,ocr)
+        result={**decision(ranked,ocr,DEFAULT_POLICY),'candidates':ranked,'ocr':ocr}
+        for _ in range(DEFAULT_POLICY.consensus_frames):
+            state.accept(result)
+        assert state.status==expected
 
 
 def test_replacing_a_card_discards_old_ocr_and_unknown_resets_identity_vote():
@@ -101,7 +117,7 @@ def test_pose_toggle_is_opt_in_and_only_accepts_active_registry_id():
 
 
 def test_multicard_tilted_visual_consensus_and_180_rotation_ranking():
-    from cardlens_ai.live import _recognition_rank
+    from cardlens_ai.identity import recognition_rank
     state = TrackState()
     state.observe(np.zeros(63, dtype=np.uint8), 1)
     visual_reprint = {
@@ -117,7 +133,7 @@ def test_multicard_tilted_visual_consensus_and_180_rotation_ranking():
     }
     for _ in range(3):
         state.accept(visual_reprint)
-    assert state.status == "needs_confirmation" and state.votes == 3
+    assert state.status == "confirmed" and state.votes == 3
     upside_down = {"status": "unknown", "candidates": [{"card_id": "a", "similarity": .77, "fusion_score": .77, "evidence": {}}], "ocr": {"number": None}}
     rotated_180 = {"status": "needs_confirmation", "candidates": [{"card_id": "b", "similarity": .98, "fusion_score": .98, "evidence": {}}], "ocr": {"number": None}}
-    assert _recognition_rank(rotated_180) > _recognition_rank(upside_down)
+    assert recognition_rank(rotated_180) > recognition_rank(upside_down)

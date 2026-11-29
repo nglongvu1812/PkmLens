@@ -1,0 +1,134 @@
+{
+  "method": "Real CardCorpus matcher, GTX 1660 Ti CUDA FP32, one warm-up plus six measured calls per direction, base1-1 resized 504x704",
+  "physical_camera": false,
+  "baseline": "HEAD AI source before this change",
+  "before": {
+    "upright": {
+      "median_ms": 303.0,
+      "samples_ms": [
+        335.0,
+        338.0,
+        301.5,
+        304.5,
+        296.5,
+        291.3
+      ],
+      "forward_inputs": [
+        [
+          1,
+          3,
+          224,
+          224
+        ]
+      ],
+      "card_id": "base1:1:en",
+      "timing_ms": {
+        "gallery": 1.525,
+        "embedding": 11.719,
+        "retrieval": 18.721,
+        "ocr": 252.929,
+        "fusion": 0.86,
+        "encoding": 0.008,
+        "warp": 1.729,
+        "quality": 3.674,
+        "total": 291.184
+      }
+    },
+    "inverted": {
+      "median_ms": 295.70000000000005,
+      "samples_ms": [
+        296.2,
+        295.8,
+        295.6,
+        283.4,
+        307.1,
+        286.6
+      ],
+      "forward_inputs": [
+        [
+          1,
+          3,
+          224,
+          224
+        ]
+      ],
+      "card_id": "base1:1:en",
+      "timing_ms": {
+        "gallery": 1.622,
+        "embedding": 14.083,
+        "retrieval": 19.947,
+        "ocr": 245.039,
+        "fusion": 0.26,
+        "encoding": 0.013,
+        "warp": 1.892,
+        "quality": 3.612,
+        "total": 286.487
+      }
+    }
+  },
+  "after": {
+    "upright": {
+      "median_ms": 310.25,
+      "samples_ms": [
+        311.4,
+        285.9,
+        307.4,
+        326.4,
+        315.5,
+        309.1
+      ],
+      "forward_inputs": [
+        [
+          2,
+          3,
+          224,
+          224
+        ]
+      ],
+      "card_id": "base1:1:en",
+      "timing_ms": {
+        "gallery": 1.41,
+        "embedding": 26.678,
+        "retrieval": 144.676,
+        "ocr": 296.462,
+        "fusion": 0.711,
+        "encoding": 0.017,
+        "warp": 1.686,
+        "quality": 4.191,
+        "total": 308.863
+      }
+    },
+    "inverted": {
+      "median_ms": 296.45,
+      "samples_ms": [
+        297.4,
+        304.2,
+        295.5,
+        308.7,
+        292.6,
+        290.2
+      ],
+      "forward_inputs": [
+        [
+          2,
+          3,
+          224,
+          224
+        ]
+      ],
+      "card_id": "base1:1:en",
+      "timing_ms": {
+        "gallery": 1.392,
+        "embedding": 49.75,
+        "retrieval": 118.526,
+        "ocr": 277.967,
+        "fusion": 0.715,
+        "encoding": 0.016,
+        "warp": 1.606,
+        "quality": 3.31,
+        "total": 290.035
+      }
+    }
+  },
+  "interpretation": "Comparable warm one-shot latency. Baseline returns from its first identify call for this sample. True batch shape and identity parity established."
+}

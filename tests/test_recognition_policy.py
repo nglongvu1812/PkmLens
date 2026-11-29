@@ -55,7 +55,7 @@ def test_track_requires_calibrated_policy_thresholds_and_consensus():
     state.accept(result, policy)
     assert state.status == "stabilizing" and state.votes == 1
     state.accept(result, policy)
-    assert state.status == "needs_confirmation" and state.votes == 2
+    assert state.status == "confirmed" and state.votes == 2
 
     result["candidates"][0]["similarity"] = 0.89
     state.accept(result, policy)
@@ -83,3 +83,42 @@ def test_confirmed_track_reuses_identity_until_card_signature_changes():
     assert state.should_recognize(now=11, sharpness=100, policy=policy) is False
     state.observe(np.zeros(63, dtype=np.uint8), 12, policy)
     assert state.should_recognize(now=13, sharpness=50, policy=policy) is True
+
+
+def test_default_consensus_is_two_and_single_shot_requires_strong_independent_evidence():
+    from cardlens_ai.recognition_config import DEFAULT_POLICY
+    assert RecognitionPolicy.from_env({}).consensus_frames == 2
+    result = {
+        'status':'needs_confirmation','margin':.2,'margin_score':'fusion_score',
+        'ocr':{'number':'7','total':'100','number_confidence':.99},
+        'candidates':[
+            {'card_id':'set:7:en','similarity':.96,'evidence':{'number_match':True,'total_match':True}},
+            {'card_id':'other:8:en','similarity':.70,'evidence':{}}
+        ]}
+    state = TrackState()
+    state.accept(result,DEFAULT_POLICY)
+    assert state.status == 'confirmed' and state.votes == 1
+    assert not state.should_recognize(100,1000,DEFAULT_POLICY)
+    for changes in ({'margin':.01}, {'ocr':{'number':'7','number_confidence':.6}}):
+        state = TrackState()
+        state.accept(dict(result,**changes),DEFAULT_POLICY)
+        assert state.status != 'confirmed'
+    conflict = dict(result, candidates=[dict(result['candidates'][0],evidence={'number_match':False}), result['candidates'][1]])
+    state = TrackState()
+    state.accept(conflict,DEFAULT_POLICY)
+    assert state.status == 'unknown'
+    assert not state.votes
+
+
+def test_two_frames_must_agree_on_exact_printing():
+    result = {'status':'needs_confirmation','margin':.1,'margin_score':'fusion_score',
+              'ocr':{'number':None},'candidates':[
+                  {'card_id':'first','name':'Same name','similarity':.90,'evidence':{}},
+                  {'card_id':'other','similarity':.70,'evidence':{}}]}
+    state = TrackState()
+    state.accept(result)
+    result['candidates'][0]['card_id'] = 'reprint'
+    state.accept(result)
+    assert state.votes == 1 and state.status == 'stabilizing'
+    state.accept(result)
+    assert state.status == 'confirmed' and state.last_card == 'reprint'

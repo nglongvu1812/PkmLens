@@ -1,0 +1,123 @@
+{
+  "source": "Built React 18 UI, intercepted HTTP catalog/price fixtures, real local reference image, Chromium synthetic pointer/touch; no physical foil/device evaluation",
+  "previewControlsRemoved": true,
+  "referenceCaptionRetained": true,
+  "screenReaderHelpRetained": true,
+  "automaticGeometryCases": [
+    {
+      "rarity": "Rare Holo",
+      "category": "pokemon",
+      "preset": "holo",
+      "clipPath": "inset(9.85% 8% 52.85%)"
+    },
+    {
+      "rarity": "Holo Rare",
+      "category": "pokemon",
+      "preset": "holo",
+      "clipPath": "inset(9.85% 8% 52.85%)"
+    },
+    {
+      "rarity": "Illustration Rare",
+      "category": "pokemon",
+      "preset": "gallery-holo",
+      "clipPath": "inset(2.8% 4% round 2.55% / 1.5%)"
+    },
+    {
+      "rarity": "Art Rare (AR)",
+      "category": "pokemon",
+      "preset": "gallery-holo",
+      "clipPath": "inset(2.8% 4% round 2.55% / 1.5%)"
+    },
+    {
+      "rarity": "Character Rare (CHR)",
+      "category": "pokemon",
+      "preset": "gallery-holo",
+      "clipPath": "inset(2.8% 4% round 2.55% / 1.5%)"
+    },
+    {
+      "rarity": "Special Illustration Rare",
+      "category": "pokemon",
+      "preset": "full-art",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Special Illustration Rare",
+      "category": "trainer",
+      "preset": "trainer",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Special Art Rare (SAR)",
+      "category": "pokemon",
+      "preset": "full-art",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Rare Holo V Full Art",
+      "category": "pokemon",
+      "preset": "full-art",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Rare Holo V Full Art",
+      "category": "trainer",
+      "preset": "trainer",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Ultra Rare",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Rare Ultra",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Secret Rare",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Hyper Rare",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "Promo",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    },
+    {
+      "rarity": "",
+      "category": "pokemon",
+      "preset": "neutral",
+      "clipPath": "none"
+    }
+  ],
+  "fullArtArtwork": "AZ's Tranquility · Chaos Rising #120 · cached CardCorpus reference",
+  "previewDoesNotChangePrintingOrPrice": true,
+  "variantUpdatesAutomaticPreset": true,
+  "pointerAndKeyboard": true,
+  "reducedMotion": true,
+  "synthesizedTouchHorizontalAndVertical": true,
+  "pointerCancelRecovery": true,
+  "hiddenAndUnmountCleanup": true,
+  "listingImageUnchanged": true,
+  "otherRoutesWithoutEffect": true,
+  "imageFailureFallback": true,
+  "responsiveWidths": [
+    1440,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "errors": []
+}

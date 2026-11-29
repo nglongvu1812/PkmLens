@@ -18,11 +18,12 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
   const configurationRequests = [];
   let wire, configuration, routedSockets = 0, frameCount = 0, revision = 0, suspended = false, autoFrames = true, rejectNext = false;
   let fixtureCard;
+  let trackGeneration = 'ui-only';
   const candidate = () => ({ card_id: fixtureCard.id, card: { ...fixtureCard, name: 'UI contract fixture' }, similarity: .812 });
   const track = (overrides = {}) => ({
-    track_id: 'fixture-1', generation: 'ui-only', box: [.15, .15, .7, .8],
+    track_id: 'fixture-1', generation: trackGeneration, box: [.15, .15, .7, .8],
     quadrilateral: [[.17, .15], [.7, .2], [.67, .8], [.15, .74]],
-    confidence: .91, status: 'needs_confirmation', candidates: [candidate()],
+    confidence: .91, status: 'confirmed', candidates: [candidate()],
     quality: { usable: true, reasons: [] }, votes: 5, consensus_required: 5, ...overrides,
   });
   const send = (payload, config = configuration) => wire.send(JSON.stringify({
@@ -107,6 +108,7 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
     });
     if (!offline) await page.route('**/api/v1/live/status', route => route.fulfill({ json: { active: 'ui-fixture-bbox', models: [{ id: 'ui-fixture-bbox', model: 'UI fixture bbox', real_photo_validated: false }], pose_active: null, pose_models: [] } }));
     await page.goto('http://127.0.0.1:5173/scan');
+    await page.locator('#scan-mode').selectOption('continuous');
     // Install after Playwright's routing shim and Vite's initial HMR connection.
     await page.evaluate(() => {
       const OriginalSocket = window.WebSocket;
@@ -143,22 +145,23 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
     await page.locator('.tracking-box').first().waitFor();
     assert.equal(await page.evaluate(() => window.__mediaCleanup.permissions), 0, 'local image must not request camera');
     assert.match(await page.locator('.camera-topline').innerText(), /STILL IMAGE.*REPEATED/);
-    assert.match(await page.locator('.camera-topline').innerText(), /Preview n\/a FPS.*AI .*updates\/s/);
+    assert.equal(await page.locator('.camera-topline').getByText(/Preview/).count(), 0);
     assert.match(await page.locator('.recognition-evidence').innerText(), /5\/5/);
     assert.match(await page.locator('.recognition-evidence').innerText(), /0\.812/);
     assert.doesNotMatch(await page.locator('.recognition-evidence').innerText(), /81%/);
     const quad = await page.locator('.tracking-quadrilaterals polygon').evaluate(element => ({ width: getComputedStyle(element).strokeWidth, effect: getComputedStyle(element).vectorEffect }));
-    assert.deepEqual(quad, { width: '2px', effect: 'non-scaling-stroke' });
+    assert.deepEqual(quad, { width: '1px', effect: 'non-scaling-stroke' });
+    assert.equal(await page.locator('.tracking-corner').count(), 4);
     assert.equal(await page.locator('.tracking-box>i').first().evaluate(element => getComputedStyle(element).display), 'none');
     await page.locator('.tracking-box').click({ position: { x: 10, y: 10 } });
     assert.equal(await page.locator('.session-cards>div').count(), 0, 'repeated frames never save automatically');
-    await page.getByRole('button', { name: 'X\u00e1c nh\u1eadn v\u00e0 l\u01b0u v\u00e0o phi\u00ean', exact: true }).click();
+    await page.getByRole('button', { name: /Xác nhận và lưu vào phiên|Cập nhật thẻ trong phiên/ }).click();
     assert.equal(await page.locator('.session-cards>div').count(), 1);
     await page.waitForFunction(() => document.querySelectorAll('.session-cards>div').length === 1);
     await page.getByRole('button', { name: 'Ho\u00e0n t\u00e1c thao t\u00e1c cu\u1ed1i', exact: true }).click();
     assert.equal(await page.locator('.session-cards>div').count(), 0);
-    await page.getByRole('button', { name: 'X\u00e1c nh\u1eadn v\u00e0 l\u01b0u v\u00e0o phi\u00ean', exact: true }).click();
-    await page.locator('.session-cards button').click();
+    await page.getByRole('button', { name: /Xác nhận và lưu vào phiên|Cập nhật thẻ trong phiên/ }).click();
+    await page.locator('.session-cards .icon-button').click();
     assert.equal(await page.locator('.session-cards>div').count(), 0);
     await page.getByRole('button', { name: 'Ho\u00e0n t\u00e1c thao t\u00e1c cu\u1ed1i', exact: true }).click();
     assert.equal(await page.locator('.session-cards>div').count(), 1);
@@ -171,15 +174,60 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
     });
     assert.ok(Math.abs(ratio.media - ratio.view) < .01, 'normalized quad aligns with undistorted image');
     autoFrames = false;
+    sendFrame({ status: 'confirmed', candidates: [{ ...candidate(), card: { ...fixtureCard, name: 'Old AI printing' } }] });
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator('.recognition-status').innerText(), 'Bản in do bạn chọn');
+    assert.equal(await page.locator('.session-cards>div').count(), 1);
+    trackGeneration = 'quality-check';
     sendFrame({ status: 'uncertain', votes: 1 });
-    await page.locator('.recognition-status.uncertain').waitFor();
-    assert.equal(await page.getByRole('button', { name: 'X\u00e1c nh\u1eadn v\u00e0 l\u01b0u v\u00e0o phi\u00ean', exact: true }).isDisabled(), true);
-    sendFrame({ status: 'reject', quality: { usable: false, reasons: ['fixture'] } });
-    await page.locator('.recognition-status.reject').waitFor();
-    assert.equal(await page.getByRole('button', { name: 'X\u00e1c nh\u1eadn v\u00e0 l\u01b0u v\u00e0o phi\u00ean', exact: true }).count(), 0);
+    await page.locator('.recognition-measure-note[role=status]').waitFor();
+    assert.equal(await page.locator('.recognition-status').innerText(), 'Bản in do bạn chọn');
+    assert.equal(await page.getByRole('button', { name: /Xác nhận và lưu vào phiên|Cập nhật thẻ trong phiên/ }).isDisabled(), false);
+    sendFrame({ status: 'reject', confidence: .12, quality: { usable: false, reasons: ['fixture'] } });
+    await page.waitForFunction(() => document.querySelector('.tracking-box>span')?.textContent.includes('YOLO 0.12'));
+    assert.equal(await page.locator('.recognition-status').innerText(), 'Bản in do bạn chọn');
+    assert.equal(await page.getByRole('button', { name: /Xác nhận và lưu vào phiên|Cập nhật thẻ trong phiên/ }).isDisabled(), false);
     sendFrame({ consensus_required: undefined, votes: 2 });
-    await page.waitForFunction(() => /2\/3/.test(document.querySelector('.recognition-evidence')?.textContent));
+    await page.waitForFunction(() => /2\/2/.test(document.querySelector('.recognition-evidence')?.textContent));
+    sendFrame({centering:{status:'measured',unit:'relative_ratio',physical_calibration:false,coordinate_space:'normalized_pixels',
+      confidence:.94,score_100:96,reference_grade:10,left_pct:48,right_pct:52,top_pct:49,bottom_pct:51}});
+    await page.locator('.recognition-panel .centering-score').waitFor();
+    for (const status of ['too_tilted','uncertain_corners','borderless_or_uncertain']) {
+      sendFrame({centering:{status,confidence:0}});
+      await page.locator('.recognition-panel .centering-status').waitFor();
+      assert.equal(await page.locator('.recognition-panel .centering-score').count(),0);
+    }
+    trackGeneration = 'ui-only';
+    sendFrame({guidance:{code:'bright_region',region:2,regions:[[[.5,.15],[.7,.2],[.68,.4],[.5,.4]]]}});
+    await page.locator('.camera-guidance.bright_region').waitFor();
+    assert.match(await page.locator('.camera-guidance').innerText(), /góc trên phải/);
+    assert.equal(await page.locator('.camera-highlight-regions polygon').count(),1);
+    await page.locator('.tracking-box').click({ position: { x: 10, y: 10 } });
+    for (const code of ['too_small','blurred','too_dark','too_tilted','corners_uncertain']) {
+      sendFrame({guidance:{code,regions:[]}});
+      await page.locator('.camera-guidance.'+code).waitFor();
+      assert.equal(await page.locator('.camera-highlight-regions polygon').count(),0);
+    }
+    const captured = {image:'data:image/jpeg;base64,'+still.buffer.toString('base64'),
+      sequence:8,width:960,height:720,quadrilateral:track().quadrilateral,
+      corner_sources:['detected','predicted','detected','detected'],corner_confidences:[.9,.4,.9,.9],
+      sharpness:100,card_id:fixtureCard.id,measurement_scope:'single_frame',
+      centering:{status:'uncertain_corners',confidence:.4}};
+    send({type:'identity',track_id:'fixture-1',generation:trackGeneration,status:'confirmed',
+      candidates:[candidate()],votes:5,evidence:captured});
+    await page.locator('.recognition-panel .capture-review').waitFor();
+    assert.equal(await page.locator('.recognition-panel .capture-image img').isVisible(),true);
+    assert.equal(await page.locator('.recognition-panel .capture-image circle').count(),4);
+    sendFrame({evidence_sequence:8});
+    await page.getByRole('button',{name:'Xóa ảnh phiên',exact:true}).click();
+    assert.equal(await page.locator('.capture-review').count(),0);
+    send({type:'identity',track_id:'fixture-1',generation:trackGeneration,status:'confirmed',
+      candidates:[candidate()],votes:5,evidence:captured});
+    sendFrame({evidence_sequence:8});
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator('.capture-review').count(),0,'cleared capture cannot return from a late result');
     autoFrames = true;
+    sendFrame(); // Resume the pending browser frame after the manual replay sequence.
     // An encode callback held across a configure must not send old pixels into the new revision.
     await page.evaluate(() => { window.__mediaCleanup.delayEncode = true; });
     await page.waitForFunction(() => typeof window.__releaseEncode === 'function');
@@ -192,7 +240,7 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
     sendFrame({ candidates: [{ ...candidate(), card: { ...fixtureCard, name: 'STALE RESULT' } }] }, oldConfiguration);
     assert.equal(await page.getByText('STALE RESULT', { exact: true }).count(), 0);
     sendFrame({ candidates: [{ ...candidate(), card: { ...fixtureCard, name: 'STALE REVISION' } }] }, { ...configuration, revision: configuration.revision + 30 });
-    send({ type: 'identity', track_id: 'fixture-1', generation: 'ui-only', status: 'needs_confirmation', candidates: [{ ...candidate(), card: { ...fixtureCard, name: 'STALE IDENTITY' } }], votes: 99 }, oldConfiguration);
+    send({ type: 'identity', track_id: 'fixture-1', generation: 'ui-only', status: 'confirmed', candidates: [{ ...candidate(), card: { ...fixtureCard, name: 'STALE IDENTITY' } }], votes: 99 }, oldConfiguration);
     assert.equal(await page.getByText('STALE REVISION', { exact: true }).count(), 0);
     assert.equal(await page.getByText('STALE IDENTITY', { exact: true }).count(), 0);
     autoFrames = true;
@@ -271,7 +319,8 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
         element.addEventListener('ended', () => { window.__mediaCleanup.videoEnded = true; }, { once: true });
       });
       await page.getByRole('button', { name: 'Qu\u00e9t video \u0111\u00e3 ch\u1ecdn', exact: true }).click();
-      await page.locator('.tracking-box').first().waitFor();
+      // Solid-color lifecycle clips have no image features for preview motion tracking.
+      await page.locator('.tracking-box').first().waitFor({ state: 'attached' });
       const videoUrl = await page.locator('video').getAttribute('src');
       await page.waitForFunction(() => /Preview \d/.test(document.querySelector('.camera-topline')?.textContent));
       const frames = await page.locator('video').evaluate(element => element.getVideoPlaybackQuality().totalVideoFrames);
@@ -299,7 +348,7 @@ catch { playwright = require(process.env.PLAYWRIGHT_MODULE || 'D:/Project/CardLe
     await page.locator('#scan-source').selectOption('camera');
     await page.locator('video').evaluate(element => { element.requestVideoFrameCallback = undefined; element.getVideoPlaybackQuality = undefined; });
     await page.getByRole('button', { name: 'B\u1eadt camera \u0111\u1ec3 b\u1eaft \u0111\u1ea7u', exact: true }).click();
-    await page.locator('.tracking-box').first().waitFor();
+    await page.locator('.tracking-box').first().waitFor({ state: 'attached' });
     assert.match(await page.locator('.camera-topline').innerText(), /Preview \u2014 FPS/);
     await page.getByRole('button', { name: 'D\u1eebng camera', exact: true }).click();
     await page.waitForFunction(() => window.__mediaCleanup.streams.every(stream => stream.getTracks().every(track => track.readyState === 'ended')));

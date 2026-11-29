@@ -1,0 +1,5988 @@
+{
+  "physical_camera_live": false,
+  "source": "Owner-supplied phone screen recording of camera aimed at a monitor; viewport crop x96:624,y220:1030, frames90:166, last frame repeated at end; pre-existing UI lines remain. Evaluation only, no training.",
+  "expected_card_id": "cc-international-twilight-masquerade:095:en",
+  "results": [
+    {
+      "mode": "before",
+      "events": [
+        {
+          "ms": 4997.9,
+          "status": "unknown",
+          "votes": 0,
+          "card_id": "cc-international-ascended-heroes:099:en",
+          "ocr": {
+            "text": [],
+            "number": null,
+            "total": null,
+            "status": "missing_or_ambiguous",
+            "number_confidence": null,
+            "name": null,
+            "name_confidence": null,
+            "set_code": null,
+            "set_code_confidence": null,
+            "language": null,
+            "language_confidence": null,
+            "name_text": [],
+            "roi_mode": "fixed_bottom_header_v3",
+            "timing_ms": {
+              "ocr": 376.9543999999314,
+              "encoding": 0.014599999985875911
+            }
+          },
+          "timing_ms": {
+            "gallery": 11.445,
+            "embedding": 98.99,
+            "retrieval": 128.849,
+            "ocr": 841.712,
+            "fusion": 1.067,
+            "encoding": 0.025,
+            "warp": 10.909,
+            "quality": 17.27,
+            "total": 1340.702
+          }
+        },
+        {
+          "ms": 5969.2,
+          "status": "unknown",
+          "votes": 0,
+          "card_id": "cc-international-ascended-heroes:099:en",
+          "ocr": {
+            "text": [],
+            "number": null,
+            "total": null,
+            "status": "missing_or_ambiguous",
+            "number_confidence": null,
+            "name": null,
+            "name_confidence": null,
+            "set_code": null,
+            "set_code_confidence": null,
+            "language": null,
+            "language_confidence": null,
+            "name_text": [],
+            "roi_mode": "fixed_bottom_header_v3",
+            "timing_ms": {
+              "ocr": 520.3146000000061,
+              "encoding": 0.013599999988400668
+            }
+          },
+          "timing_ms": {
+            "gallery": 2.824,
+            "embedding": 68.877,
+            "retrieval": 123.279,
+            "ocr": 907.886,
+            "fusion": 0.73,
+            "encoding": 0.036,
+            "warp": 7.039,
+            "quality": 9.382,
+            "total": 970.347
+          }
+        }
+      ],
+      "frames": [
+        {
+          "ms": 68.1,
+          "source_frame": 90,
+          "timing_ms": {
+            "detect_track": 22.17,
+            "crop_rectify": 17.82,
+            "total": 52.9,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "143135702031",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.20859375596046448
+                ],
+                [
+                  0.3652156591415405,
+                  0.0
+                ],
+                [
+                  0.999998152256012,
+                  0.3098958432674408
+                ],
+                [
+                  0.5726837515830994,
+                  0.6177083253860474
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 75.23,
+                "brightness": 137.92,
+                "glare": 0.004,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 249.1,
+          "source_frame": 92,
+          "timing_ms": {
+            "detect_track": 37.4,
+            "crop_rectify": 134.91,
+            "total": 176.59,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "8444955fcbbe",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.005681818351149559,
+                  0.051851850003004074
+                ],
+                [
+                  0.7386363744735718,
+                  0.028395062312483788
+                ],
+                [
+                  0.7405303120613098,
+                  0.63456791639328
+                ],
+                [
+                  0.1306818127632141,
+                  0.6592592597007751
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 106.05,
+                "brightness": 149.79,
+                "glare": 0.002,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 405.3,
+          "source_frame": 97,
+          "timing_ms": {
+            "detect_track": 77.65,
+            "crop_rectify": 64.22,
+            "total": 150.11,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "f1988efef3e9",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.9962121248245239,
+                  0.0
+                ],
+                [
+                  0.9962121248245239,
+                  0.7320987582206726
+                ],
+                [
+                  0.0,
+                  0.7320987582206726
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 360.7,
+                "brightness": 119.3,
+                "glare": 0.001,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 595.7,
+          "source_frame": 102,
+          "timing_ms": {
+            "detect_track": 91.09,
+            "crop_rectify": 85.2,
+            "total": 186.77,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "f1988efef3e9",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.013580246828496456
+                ],
+                [
+                  0.998106062412262,
+                  0.013580246828496456
+                ],
+                [
+                  0.998106062412262,
+                  0.750617265701294
+                ],
+                [
+                  0.0,
+                  0.750617265701294
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 390.03,
+                "brightness": 117.01,
+                "glare": 0.001,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 711.2,
+          "source_frame": 107,
+          "timing_ms": {
+            "detect_track": 44.02,
+            "crop_rectify": 58.24,
+            "total": 113.39,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "b5b0f6b16126",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.07765151560306549,
+                  0.08024691045284271
+                ],
+                [
+                  0.7897727489471436,
+                  0.07407407462596893
+                ],
+                [
+                  0.7803030014038086,
+                  0.6629629731178284
+                ],
+                [
+                  0.17424242198467255,
+                  0.680246889591217
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 104.99,
+                "brightness": 155.28,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 834.0,
+          "source_frame": 111,
+          "timing_ms": {
+            "detect_track": 67.35,
+            "crop_rectify": 44.09,
+            "total": 119.28,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "b5b0f6b16126",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.0833333358168602,
+                  0.08765432238578796
+                ],
+                [
+                  0.7935606241226196,
+                  0.06790123134851456
+                ],
+                [
+                  0.7821969985961914,
+                  0.6604938507080078
+                ],
+                [
+                  0.17803029716014862,
+                  0.6777777671813965
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 121.39,
+                "brightness": 149.26,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 959.0,
+          "source_frame": 115,
+          "timing_ms": {
+            "detect_track": 55.74,
+            "crop_rectify": 58.8,
+            "total": 122.43,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "0783aa9eee35",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.03787878900766373,
+                  0.03950617462396622
+                ],
+                [
+                  0.998106062412262,
+                  0.03950617462396622
+                ],
+                [
+                  0.998106062412262,
+                  0.7432098984718323
+                ],
+                [
+                  0.03787878900766373,
+                  0.7432098984718323
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 378.22,
+                "brightness": 122.36,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1067.3,
+          "source_frame": 118,
+          "timing_ms": {
+            "detect_track": 50.89,
+            "crop_rectify": 45.1,
+            "total": 104.17,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "c2be637a1cb3",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.09848485141992569,
+                  0.0962962955236435
+                ],
+                [
+                  0.8068181872367859,
+                  0.08148147910833359
+                ],
+                [
+                  0.7897727489471436,
+                  0.6666666865348816
+                ],
+                [
+                  0.18560606241226196,
+                  0.6827160716056824
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.56,
+                "brightness": 149.36,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1285.1,
+          "source_frame": 122,
+          "timing_ms": {
+            "detect_track": 104.11,
+            "crop_rectify": 95.1,
+            "total": 211.96,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "d91875ad4c69",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.05520327389240265,
+                  0.14492279291152954
+                ],
+                [
+                  0.6643888354301453,
+                  0.025169391185045242
+                ],
+                [
+                  0.9748574495315552,
+                  0.515430748462677
+                ],
+                [
+                  0.39850831031799316,
+                  0.6944248676300049
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 145.68,
+                "brightness": 143.65,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1419.6,
+          "source_frame": 128,
+          "timing_ms": {
+            "detect_track": 61.03,
+            "crop_rectify": 60.55,
+            "total": 131.37,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "d7354d01bf58",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.05245335027575493,
+                  0.17685550451278687
+                ],
+                [
+                  0.6128081679344177,
+                  0.03463771939277649
+                ],
+                [
+                  0.9636762142181396,
+                  0.5072288513183594
+                ],
+                [
+                  0.4225180745124817,
+                  0.6962186694145203
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 136.66,
+                "brightness": 137.53,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1574.7,
+          "source_frame": 132,
+          "timing_ms": {
+            "detect_track": 44.62,
+            "crop_rectify": 99.56,
+            "total": 151.77,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "fa5263b04c89",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.03204834461212158,
+                  0.1700928807258606
+                ],
+                [
+                  0.567406177520752,
+                  0.005546923261135817
+                ],
+                [
+                  0.9741039872169495,
+                  0.46650150418281555
+                ],
+                [
+                  0.44322508573532104,
+                  0.6790099143981934
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 140.44,
+                "brightness": 143.55,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1735.8,
+          "source_frame": 137,
+          "timing_ms": {
+            "detect_track": 80.33,
+            "crop_rectify": 70.49,
+            "total": 158.3,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "fa5263b04c89",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.006774699781090021,
+                  0.1413595974445343
+                ],
+                [
+                  0.5797357559204102,
+                  0.0008301158086396754
+                ],
+                [
+                  0.9278523921966553,
+                  0.4793717861175537
+                ],
+                [
+                  0.3742572069168091,
+                  0.6696904897689819
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 142.03,
+                "brightness": 143.64,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1898.9,
+          "source_frame": 142,
+          "timing_ms": {
+            "detect_track": 72.77,
+            "crop_rectify": 80.14,
+            "total": 159.98,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "bb91072131a1",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02241840399801731,
+                  0.10390141606330872
+                ],
+                [
+                  0.6702280044555664,
+                  0.02897549793124199
+                ],
+                [
+                  0.8600435853004456,
+                  0.5622875690460205
+                ],
+                [
+                  0.25983089208602905,
+                  0.6759165525436401
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 156.98,
+                "brightness": 147.15,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2136.7,
+          "source_frame": 146,
+          "timing_ms": {
+            "detect_track": 61.78,
+            "crop_rectify": 163.4,
+            "total": 232.14,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "fb5941eab2e1",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.011111111380159855
+                ],
+                [
+                  0.9337121248245239,
+                  0.011111111380159855
+                ],
+                [
+                  0.9337121248245239,
+                  0.7148148417472839
+                ],
+                [
+                  0.0,
+                  0.7148148417472839
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 462.12,
+                "brightness": 127.12,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2364.1,
+          "source_frame": 154,
+          "timing_ms": {
+            "detect_track": 132.53,
+            "crop_rectify": 77.28,
+            "total": 224.34,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "fb5941eab2e1",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.9280303120613098,
+                  0.0
+                ],
+                [
+                  0.9280303120613098,
+                  0.7012345790863037
+                ],
+                [
+                  0.0,
+                  0.7012345790863037
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 376.17,
+                "brightness": 124.63,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2528.4,
+          "source_frame": 160,
+          "timing_ms": {
+            "detect_track": 69.98,
+            "crop_rectify": 85.76,
+            "total": 161.9,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.03329366445541382,
+                  0.2560062110424042
+                ],
+                [
+                  0.45288917422294617,
+                  0.026898955926299095
+                ],
+                [
+                  0.9734145402908325,
+                  0.40371590852737427
+                ],
+                [
+                  0.5487750768661499,
+                  0.6574730277061462
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 110.04,
+                "brightness": 136.8,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2711.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 68.5,
+            "crop_rectify": 107.28,
+            "total": 180.55,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.03531872481107712,
+                  0.27631115913391113
+                ],
+                [
+                  0.4498318135738373,
+                  0.0423380546271801
+                ],
+                [
+                  0.9736320972442627,
+                  0.41272076964378357
+                ],
+                [
+                  0.559531569480896,
+                  0.6687065362930298
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 111.49,
+                "brightness": 137.39,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2903.4,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 98.65,
+            "crop_rectify": 82.34,
+            "total": 188.44,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.031204205006361008,
+                  0.28104808926582336
+                ],
+                [
+                  0.44544148445129395,
+                  0.043415289372205734
+                ],
+                [
+                  0.973666787147522,
+                  0.4126422703266144
+                ],
+                [
+                  0.5625302791595459,
+                  0.6711106300354004
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 112.59,
+                "brightness": 137.39,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3051.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 56.04,
+            "crop_rectify": 80.14,
+            "total": 145.42,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02723676897585392,
+                  0.28143295645713806
+                ],
+                [
+                  0.4421590268611908,
+                  0.04149759188294411
+                ],
+                [
+                  0.9736348986625671,
+                  0.4109019339084625
+                ],
+                [
+                  0.5631571412086487,
+                  0.6711302995681763
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 113.74,
+                "brightness": 137.27,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3205.5,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 49.28,
+            "crop_rectify": 93.56,
+            "total": 150.91,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02455059252679348,
+                  0.28089001774787903
+                ],
+                [
+                  0.44010722637176514,
+                  0.039624739438295364
+                ],
+                [
+                  0.9735813736915588,
+                  0.40939611196517944
+                ],
+                [
+                  0.5631437301635742,
+                  0.670698881149292
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 114.36,
+                "brightness": 137.17,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3371.8,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 73.66,
+            "crop_rectify": 80.46,
+            "total": 161.48,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02296229638159275,
+                  0.2803483009338379
+                ],
+                [
+                  0.4389288127422333,
+                  0.038353271782398224
+                ],
+                [
+                  0.97352135181427,
+                  0.4084077775478363
+                ],
+                [
+                  0.563012421131134,
+                  0.670318067073822
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 114.89,
+                "brightness": 137.1,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3526.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 63.81,
+            "crop_rectify": 80.73,
+            "total": 151.94,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.022096244618296623,
+                  0.2799827754497528
+                ],
+                [
+                  0.43828582763671875,
+                  0.03760179132223129
+                ],
+                [
+                  0.9734611511230469,
+                  0.4078301191329956
+                ],
+                [
+                  0.5628989338874817,
+                  0.6700670123100281
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.54,
+                "brightness": 137.07,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3650.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 52.06,
+            "crop_rectify": 61.49,
+            "total": 121.78,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021655643358826637,
+                  0.27977123856544495
+                ],
+                [
+                  0.43794792890548706,
+                  0.037192583084106445
+                ],
+                [
+                  0.9734034538269043,
+                  0.40751492977142334
+                ],
+                [
+                  0.5628234148025513,
+                  0.6699202060699463
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.21,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3839.5,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 81.14,
+            "crop_rectify": 88.95,
+            "total": 181.03,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021450327709317207,
+                  0.2796609103679657
+                ],
+                [
+                  0.43777647614479065,
+                  0.036984484642744064
+                ],
+                [
+                  0.9733498096466064,
+                  0.40735217928886414
+                ],
+                [
+                  0.5627780556678772,
+                  0.6698405146598816
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.31,
+                "brightness": 137.04,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3989.4,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 56.73,
+            "crop_rectify": 80.16,
+            "total": 144.7,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02136938087642193,
+                  0.2796095311641693
+                ],
+                [
+                  0.43769314885139465,
+                  0.036887120455503464
+                ],
+                [
+                  0.973300576210022,
+                  0.40727296471595764
+                ],
+                [
+                  0.5627520084381104,
+                  0.6697996258735657
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.4,
+                "brightness": 137.04,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4117.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 60.11,
+            "crop_rectify": 57.17,
+            "total": 124.83,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02135150320827961,
+                  0.27959004044532776
+                ],
+                [
+                  0.4376552999019623,
+                  0.036847908049821854
+                ],
+                [
+                  0.9732556343078613,
+                  0.4072379469871521
+                ],
+                [
+                  0.562737226486206,
+                  0.6697801947593689
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.39,
+                "brightness": 137.04,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4255.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 55.56,
+            "crop_rectify": 69.55,
+            "total": 134.85,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021363984793424606,
+                  0.2795867621898651
+                ],
+                [
+                  0.437640517950058,
+                  0.036837927997112274
+                ],
+                [
+                  0.9732149243354797,
+                  0.40722525119781494
+                ],
+                [
+                  0.562728762626648,
+                  0.6697719097137451
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.36,
+                "brightness": 137.04,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4393.8,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 60.13,
+            "crop_rectify": 65.04,
+            "total": 135.35,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021389853209257126,
+                  0.27959123253822327
+                ],
+                [
+                  0.43763697147369385,
+                  0.03684183582663536
+                ],
+                [
+                  0.9731782674789429,
+                  0.40722352266311646
+                ],
+                [
+                  0.562723696231842,
+                  0.6697693467140198
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.35,
+                "brightness": 137.04,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4523.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 47.09,
+            "crop_rectify": 71.23,
+            "total": 127.43,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021420544013381004,
+                  0.2795989215373993
+                ],
+                [
+                  0.4376387298107147,
+                  0.03685174882411957
+                ],
+                [
+                  0.9731451272964478,
+                  0.4072268009185791
+                ],
+                [
+                  0.5627203583717346,
+                  0.6697695255279541
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.33,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4659.4,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 37.02,
+            "crop_rectify": 90.31,
+            "total": 130.52,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021451862528920174,
+                  0.2796075940132141
+                ],
+                [
+                  0.43764275312423706,
+                  0.03686374053359032
+                ],
+                [
+                  0.9731151461601257,
+                  0.4072320759296417
+                ],
+                [
+                  0.5627180337905884,
+                  0.6697708964347839
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.31,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4800.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 60.81,
+            "crop_rectify": 71.44,
+            "total": 137.69,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021481867879629135,
+                  0.27961617708206177
+                ],
+                [
+                  0.43764761090278625,
+                  0.03687591478228569
+                ],
+                [
+                  0.9730883240699768,
+                  0.4072379767894745
+                ],
+                [
+                  0.5627162456512451,
+                  0.6697726845741272
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.35,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4945.8,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 77.89,
+            "crop_rectify": 57.71,
+            "total": 141.59,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "reading",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021509744226932526,
+                  0.27962425351142883
+                ],
+                [
+                  0.437652587890625,
+                  0.036887433379888535
+                ],
+                [
+                  0.9730640649795532,
+                  0.4072438180446625
+                ],
+                [
+                  0.5627147555351257,
+                  0.6697746515274048
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.24,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 5059.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 43.82,
+            "crop_rectify": 60.26,
+            "total": 111.37,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02153523452579975,
+                  0.27963152527809143
+                ],
+                [
+                  0.43765732645988464,
+                  0.03689797222614288
+                ],
+                [
+                  0.9730422496795654,
+                  0.40724918246269226
+                ],
+                [
+                  0.5627135038375854,
+                  0.669776439666748
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.22,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5274.4,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 116.6,
+            "crop_rectify": 86.25,
+            "total": 210.83,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021558349952101707,
+                  0.2796380817890167
+                ],
+                [
+                  0.43766167759895325,
+                  0.036907441914081573
+                ],
+                [
+                  0.9730224609375,
+                  0.40725409984588623
+                ],
+                [
+                  0.5627123713493347,
+                  0.6697782278060913
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.21,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5415.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 52.62,
+            "crop_rectify": 74.91,
+            "total": 135.16,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021579211577773094,
+                  0.2796439230442047
+                ],
+                [
+                  0.4376657009124756,
+                  0.036915864795446396
+                ],
+                [
+                  0.9730048775672913,
+                  0.4072584807872772
+                ],
+                [
+                  0.5627112984657288,
+                  0.6697797775268555
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.15,
+                "brightness": 137.05,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5541.1,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 53.18,
+            "crop_rectify": 61.04,
+            "total": 122.64,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.02159799449145794,
+                  0.2796490490436554
+                ],
+                [
+                  0.4376692771911621,
+                  0.03692333400249481
+                ],
+                [
+                  0.9729889631271362,
+                  0.40726238489151
+                ],
+                [
+                  0.5627104043960571,
+                  0.6697812080383301
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.2,
+                "brightness": 137.06,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5672.4,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 53.58,
+            "crop_rectify": 69.22,
+            "total": 129.16,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021614888682961464,
+                  0.2796535789966583
+                ],
+                [
+                  0.4376724660396576,
+                  0.03692992776632309
+                ],
+                [
+                  0.9729745984077454,
+                  0.40726587176322937
+                ],
+                [
+                  0.5627094507217407,
+                  0.6697824597358704
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.2,
+                "brightness": 137.06,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5816.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 62.53,
+            "crop_rectify": 71.19,
+            "total": 140.86,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021630071103572845,
+                  0.2796575725078583
+                ],
+                [
+                  0.4376753568649292,
+                  0.036935750395059586
+                ],
+                [
+                  0.9729616641998291,
+                  0.4072689116001129
+                ],
+                [
+                  0.5627086758613586,
+                  0.6697835326194763
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.2,
+                "brightness": 137.06,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5939.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 54.84,
+            "crop_rectify": 60.19,
+            "total": 120.24,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021643711254000664,
+                  0.2796611189842224
+                ],
+                [
+                  0.43767791986465454,
+                  0.036940883845090866
+                ],
+                [
+                  0.9729498624801636,
+                  0.4072716236114502
+                ],
+                [
+                  0.5627079010009766,
+                  0.6697844862937927
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.19,
+                "brightness": 137.06,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8576422929763794,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8576422929763794
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8560640811920166,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8560640811920166
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8536804914474487,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8536804914474487
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 6063.3,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 41.12,
+            "crop_rectify": 76.31,
+            "total": 121.57,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "30634489a43b",
+              "status": "unknown",
+              "correction": "yolo26_pose",
+              "quadrilateral": [
+                [
+                  0.021655963733792305,
+                  0.2796642482280731
+                ],
+                [
+                  0.4376802444458008,
+                  0.0369454100728035
+                ],
+                [
+                  0.9729394912719727,
+                  0.40727394819259644
+                ],
+                [
+                  0.5627071857452393,
+                  0.6697853207588196
+                ]
+              ],
+              "corner_sources": [
+                "detected",
+                "detected",
+                "detected",
+                "detected"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 115.2,
+                "brightness": 137.06,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-ascended-heroes:099:en",
+                  "name": "Munkidori",
+                  "set": "Ascended Heroes",
+                  "set_id": "cc-international-ascended-heroes",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "dusk-ball",
+                    "energy-symbol"
+                  ],
+                  "source_variant_options": [],
+                  "number": "099",
+                  "number_is_printed": true,
+                  "official_total": "217",
+                  "set_codes": [
+                    "ASC"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8652236461639404,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "099",
+                    "catalog_total": "217",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "ASC"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8652236461639404
+                },
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-pult-bomb:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Pult Bomb",
+                  "set_id": "cc-international-2025-world-championships-deck-pult-bomb",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8624588251113892,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8624588251113892
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.8608248829841614,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": null,
+                    "catalog_name": "Munkidori",
+                    "name_match": null,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 0.8608248829841614
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "first_track_ms": 68.1,
+      "confirmed_ms": null,
+      "resets": [
+        {
+          "ms": 244.8,
+          "delta": 49.432291666666664
+        },
+        {
+          "ms": 398.2,
+          "delta": 61.19341856060606
+        },
+        {
+          "ms": 709.5,
+          "delta": 57.50923295454545
+        },
+        {
+          "ms": 950.3,
+          "delta": 53.12594696969697
+        },
+        {
+          "ms": 1065.7,
+          "delta": 53.214962121212125
+        },
+        {
+          "ms": 1276.9,
+          "delta": 37.437026515151516
+        },
+        {
+          "ms": 1411.7,
+          "delta": 18.45217803030303
+        },
+        {
+          "ms": 1566.1,
+          "delta": 28.602982954545453
+        },
+        {
+          "ms": 1895.7,
+          "delta": 30.354166666666668
+        },
+        {
+          "ms": 2124.6,
+          "delta": 43.80539772727273
+        },
+        {
+          "ms": 2524.6,
+          "delta": 50.786458333333336
+        }
+      ]
+    },
+    {
+      "mode": "after",
+      "events": [
+        {
+          "ms": 5181.0,
+          "status": "unknown",
+          "votes": 0,
+          "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+          "ocr": {
+            "text": [],
+            "number": null,
+            "total": null,
+            "status": "missing_or_ambiguous",
+            "number_confidence": null,
+            "name": "Munkidori",
+            "name_confidence": 0.9920373095406426,
+            "set_code": null,
+            "set_code_confidence": null,
+            "language": null,
+            "language_confidence": null,
+            "name_text": [
+              "Munkidori"
+            ],
+            "roi_mode": "fixed_bottom_header_v3",
+            "timing_ms": {
+              "ocr": 399.2606000000478,
+              "encoding": 0.008200000024771725
+            }
+          },
+          "timing_ms": {
+            "gallery": 9.748,
+            "embedding": 67.7,
+            "retrieval": 121.081,
+            "ocr": 777.379,
+            "fusion": 1.42,
+            "encoding": 0.021,
+            "warp": 4.754,
+            "quality": 14.538,
+            "total": 1268.623
+          }
+        }
+      ],
+      "frames": [
+        {
+          "ms": 52.1,
+          "source_frame": 90,
+          "timing_ms": {
+            "detect_track": 26.2,
+            "crop_rectify": 22.26,
+            "total": 50.98,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "e3f6097c0956",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.0037878789007663727,
+                  0.034567900002002716
+                ],
+                [
+                  0.7424242496490479,
+                  0.014814814552664757
+                ],
+                [
+                  0.7348484992980957,
+                  0.624691367149353
+                ],
+                [
+                  0.11931817978620529,
+                  0.6456789970397949
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 97.66,
+                "brightness": 151.4,
+                "glare": 0.002,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 197.9,
+          "source_frame": 91,
+          "timing_ms": {
+            "detect_track": 43.35,
+            "crop_rectify": 94.12,
+            "total": 143.07,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "e3f6097c0956",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.04316581413149834
+                ],
+                [
+                  0.7336301803588867,
+                  0.02026083506643772
+                ],
+                [
+                  0.7321842908859253,
+                  0.6295672059059143
+                ],
+                [
+                  0.11802829056978226,
+                  0.6522331237792969
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 107.34,
+                "brightness": 149.68,
+                "glare": 0.002,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 390.5,
+          "source_frame": 95,
+          "timing_ms": {
+            "detect_track": 80.4,
+            "crop_rectify": 97.58,
+            "total": 187.61,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "e3f6097c0956",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.00658008037135005,
+                  0.07274293899536133
+                ],
+                [
+                  0.7267323732376099,
+                  0.040257878601551056
+                ],
+                [
+                  0.7419672012329102,
+                  0.6421319842338562
+                ],
+                [
+                  0.13462373614311218,
+                  0.668164074420929
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 103.25,
+                "brightness": 151.81,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 543.4,
+          "source_frame": 101,
+          "timing_ms": {
+            "detect_track": 73.56,
+            "crop_rectify": 68.8,
+            "total": 149.8,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "e3f6097c0956",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.08971507102251053,
+                  0.1049608588218689
+                ],
+                [
+                  0.787557065486908,
+                  0.08376123756170273
+                ],
+                [
+                  0.7780024409294128,
+                  0.6678781509399414
+                ],
+                [
+                  0.18249066174030304,
+                  0.6841925978660583
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 90.48,
+                "brightness": 153.86,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 693.4,
+          "source_frame": 106,
+          "timing_ms": {
+            "detect_track": 47.77,
+            "crop_rectify": 94.64,
+            "total": 146.92,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "88d4d9d15309",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.09090909361839294,
+                  0.08518518507480621
+                ],
+                [
+                  0.7935606241226196,
+                  0.07901234924793243
+                ],
+                [
+                  0.7821969985961914,
+                  0.6641975045204163
+                ],
+                [
+                  0.17803029716014862,
+                  0.6827160716056824
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 114.58,
+                "brightness": 155.1,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 870.3,
+          "source_frame": 110,
+          "timing_ms": {
+            "detect_track": 64.36,
+            "crop_rectify": 101.73,
+            "total": 174.02,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "88d4d9d15309",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.07954545319080353,
+                  0.08765432238578796
+                ],
+                [
+                  0.7954545617103577,
+                  0.06913580000400543
+                ],
+                [
+                  0.7821969985961914,
+                  0.6592592597007751
+                ],
+                [
+                  0.17613635957241058,
+                  0.6777777671813965
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.56,
+                "brightness": 149.24,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1021.0,
+          "source_frame": 116,
+          "timing_ms": {
+            "detect_track": 62.09,
+            "crop_rectify": 73.9,
+            "total": 143.24,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "88d4d9d15309",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.094774030148983,
+                  0.09692547470331192
+                ],
+                [
+                  0.8053959012031555,
+                  0.07893268018960953
+                ],
+                [
+                  0.7905322313308716,
+                  0.6647021174430847
+                ],
+                [
+                  0.18755105137825012,
+                  0.6824217438697815
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 139.67,
+                "brightness": 152.52,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1167.9,
+          "source_frame": 120,
+          "timing_ms": {
+            "detect_track": 48.86,
+            "crop_rectify": 89.01,
+            "total": 143.78,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "88d4d9d15309",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.09280303120613098,
+                  0.0962962955236435
+                ],
+                [
+                  0.7992424368858337,
+                  0.07777778059244156
+                ],
+                [
+                  0.7878788113594055,
+                  0.6666666865348816
+                ],
+                [
+                  0.18560606241226196,
+                  0.6839506030082703
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 130.91,
+                "brightness": 149.57,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1312.0,
+          "source_frame": 125,
+          "timing_ms": {
+            "detect_track": 53.1,
+            "crop_rectify": 80.92,
+            "total": 141.1,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "88d4d9d15309",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0778820663690567,
+                  0.10044988244771957
+                ],
+                [
+                  0.7825895547866821,
+                  0.08031705021858215
+                ],
+                [
+                  0.7771225571632385,
+                  0.6681993007659912
+                ],
+                [
+                  0.1750866323709488,
+                  0.6871000528335571
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 153.1,
+                "brightness": 153.03,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1467.8,
+          "source_frame": 129,
+          "timing_ms": {
+            "detect_track": 51.81,
+            "crop_rectify": 95.62,
+            "total": 152.69,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "15d0c447eeee",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.03086419776082039
+                ],
+                [
+                  0.9791666865348816,
+                  0.03086419776082039
+                ],
+                [
+                  0.9791666865348816,
+                  0.739506185054779
+                ],
+                [
+                  0.0,
+                  0.739506185054779
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 422.77,
+                "brightness": 123.44,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1666.1,
+          "source_frame": 134,
+          "timing_ms": {
+            "detect_track": 52.46,
+            "crop_rectify": 135.31,
+            "total": 196.32,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.05681818351149559,
+                  0.10000000149011612
+                ],
+                [
+                  0.7651515007019043,
+                  0.07654321193695068
+                ],
+                [
+                  0.7670454382896423,
+                  0.6641975045204163
+                ],
+                [
+                  0.16477273404598236,
+                  0.6864197254180908
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 136.84,
+                "brightness": 148.75,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1825.0,
+          "source_frame": 139,
+          "timing_ms": {
+            "detect_track": 62.32,
+            "crop_rectify": 86.48,
+            "total": 155.87,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.03002021834254265,
+                  0.10137412697076797
+                ],
+                [
+                  0.7404792904853821,
+                  0.07595239579677582
+                ],
+                [
+                  0.7505665421485901,
+                  0.6642515063285828
+                ],
+                [
+                  0.14698821306228638,
+                  0.6893693804740906
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 125.06,
+                "brightness": 152.39,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 1959.7,
+          "source_frame": 144,
+          "timing_ms": {
+            "detect_track": 55.21,
+            "crop_rectify": 67.73,
+            "total": 130.21,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.02519284188747406,
+                  0.10399147123098373
+                ],
+                [
+                  0.7345662713050842,
+                  0.07816165685653687
+                ],
+                [
+                  0.746861457824707,
+                  0.6650115847587585
+                ],
+                [
+                  0.14297637343406677,
+                  0.6918036341667175
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 129.33,
+                "brightness": 152.27,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2127.7,
+          "source_frame": 148,
+          "timing_ms": {
+            "detect_track": 63.08,
+            "crop_rectify": 93.92,
+            "total": 165.1,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.029579082503914833,
+                  0.10584194958209991
+                ],
+                [
+                  0.7378851771354675,
+                  0.08015725761651993
+                ],
+                [
+                  0.7497441172599792,
+                  0.6656782627105713
+                ],
+                [
+                  0.1457192301750183,
+                  0.6933348178863525
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 128.04,
+                "brightness": 152.65,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2301.1,
+          "source_frame": 153,
+          "timing_ms": {
+            "detect_track": 71.19,
+            "crop_rectify": 84.15,
+            "total": 169.81,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.05340816080570221,
+                  0.1054501011967659
+                ],
+                [
+                  0.7586947679519653,
+                  0.08114439249038696
+                ],
+                [
+                  0.7645033001899719,
+                  0.6655276417732239
+                ],
+                [
+                  0.16310378909111023,
+                  0.6906862854957581
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 121.45,
+                "brightness": 152.72,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2455.0,
+          "source_frame": 159,
+          "timing_ms": {
+            "detect_track": 49.55,
+            "crop_rectify": 95.0,
+            "total": 149.71,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "a6658544463b",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.06439393758773804,
+                  0.1061728373169899
+                ],
+                [
+                  0.7689393758773804,
+                  0.08024691045284271
+                ],
+                [
+                  0.7708333134651184,
+                  0.6666666865348816
+                ],
+                [
+                  0.17045454680919647,
+                  0.6864197254180908
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 132.21,
+                "brightness": 148.59,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2645.1,
+          "source_frame": 163,
+          "timing_ms": {
+            "detect_track": 63.67,
+            "crop_rectify": 114.91,
+            "total": 186.83,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "e74c27395021",
+              "status": "reading",
+              "correction": "bbox_fallback",
+              "quadrilateral": [
+                [
+                  0.0,
+                  0.028395062312483788
+                ],
+                [
+                  0.9507575631141663,
+                  0.028395062312483788
+                ],
+                [
+                  0.9507575631141663,
+                  0.7358024716377258
+                ],
+                [
+                  0.0,
+                  0.7358024716377258
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 402.94,
+                "brightness": 122.74,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2808.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 61.45,
+            "crop_rectify": 92.32,
+            "total": 160.46,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "contour",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864197462797165
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated",
+                "fallback_estimated"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 2922.3,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 36.32,
+            "crop_rectify": 71.18,
+            "total": 111.99,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3054.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 48.83,
+            "crop_rectify": 76.41,
+            "total": 129.11,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3159.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 31.38,
+            "crop_rectify": 65.52,
+            "total": 101.22,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3270.5,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 38.8,
+            "crop_rectify": 66.94,
+            "total": 109.36,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3509.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 92.57,
+            "crop_rectify": 138.82,
+            "total": 236.95,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3679.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 77.26,
+            "crop_rectify": 83.69,
+            "total": 169.14,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3824.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 56.99,
+            "crop_rectify": 75.84,
+            "total": 141.78,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 3971.1,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 52.67,
+            "crop_rectify": 83.96,
+            "total": 143.11,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4217.3,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 136.92,
+            "crop_rectify": 99.55,
+            "total": 243.98,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4360.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 57.41,
+            "crop_rectify": 73.76,
+            "total": 141.05,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4509.2,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 44.75,
+            "crop_rectify": 96.5,
+            "total": 146.9,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4664.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 53.6,
+            "crop_rectify": 92.26,
+            "total": 153.06,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4794.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 46.3,
+            "crop_rectify": 74.32,
+            "total": 125.14,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 4952.3,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 55.52,
+            "crop_rectify": 95.28,
+            "total": 154.29,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 5112.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 65.29,
+            "crop_rectify": 84.61,
+            "total": 157.13,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "reading",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": []
+            }
+          ]
+        },
+        {
+          "ms": 5211.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 42.04,
+            "crop_rectify": 50.56,
+            "total": 96.98,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5432.0,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 139.01,
+            "crop_rectify": 72.76,
+            "total": 217.82,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5595.8,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 67.39,
+            "crop_rectify": 88.44,
+            "total": 160.78,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5726.9,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 55.23,
+            "crop_rectify": 69.3,
+            "total": 128.75,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 5882.8,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 67.37,
+            "crop_rectify": 83.33,
+            "total": 153.72,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ms": 6028.6,
+          "source_frame": 165,
+          "timing_ms": {
+            "detect_track": 46.55,
+            "crop_rectify": 88.28,
+            "total": 143.37,
+            "queue": 0
+          },
+          "tracks": [
+            {
+              "track_id": "1",
+              "generation": "136803c46107",
+              "status": "unknown",
+              "correction": "image_flow",
+              "quadrilateral": [
+                [
+                  0.0625,
+                  0.10864198207855225
+                ],
+                [
+                  0.7651515007019043,
+                  0.08395061641931534
+                ],
+                [
+                  0.7689393758773804,
+                  0.6679012179374695
+                ],
+                [
+                  0.1723484843969345,
+                  0.690123438835144
+                ]
+              ],
+              "corner_sources": [
+                "predicted",
+                "predicted",
+                "predicted",
+                "predicted"
+              ],
+              "quality": {
+                "highlight_regions": [],
+                "sharpness": 133.41,
+                "brightness": 148.93,
+                "glare": 0.0,
+                "usable": true,
+                "reasons": []
+              },
+              "candidates": [
+                {
+                  "card_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir:munkidori:en",
+                  "name": "Munkidori",
+                  "set": "2025 World Championships Deck: Flutter Devo Gardevoir",
+                  "set_id": "cc-international-2025-world-championships-deck-flutter-devo-gardevoir",
+                  "language": "en",
+                  "variant_options": [
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": null,
+                  "number_is_printed": false,
+                  "official_total": null,
+                  "set_codes": [],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9626505374908447,
+                  "phash_similarity": 0.9365079365079365,
+                  "artwork_similarity": 0.9768619537353516,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": null,
+                    "catalog_total": null,
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9768619537353516,
+                    "phash_similarity": 0.9365079365079365
+                  },
+                  "fusion_score": 1.1124575184261987
+                },
+                {
+                  "card_id": "cc-international-prismatic-evolutions:044:en",
+                  "name": "Munkidori",
+                  "set": "Prismatic Evolutions",
+                  "set_id": "cc-international-prismatic-evolutions",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "master-ball",
+                    "poke-ball",
+                    "reverse-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "044",
+                  "number_is_printed": true,
+                  "official_total": "131",
+                  "set_codes": [
+                    "PRE"
+                  ],
+                  "variant": null,
+                  "reference_variant": "master-ball",
+                  "similarity": 0.9606709480285645,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "044",
+                    "catalog_total": "131",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "PRE"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false
+                  },
+                  "fusion_score": 1.1106709480285644
+                },
+                {
+                  "card_id": "cc-international-twilight-masquerade:095:en",
+                  "name": "Munkidori",
+                  "set": "Twilight Masquerade",
+                  "set_id": "cc-international-twilight-masquerade",
+                  "language": "en",
+                  "variant_options": [
+                    "holo",
+                    "reverse-holo",
+                    "non-holo"
+                  ],
+                  "source_variant_options": [],
+                  "number": "095",
+                  "number_is_printed": true,
+                  "official_total": "167",
+                  "set_codes": [
+                    "TWM"
+                  ],
+                  "variant": null,
+                  "reference_variant": null,
+                  "similarity": 0.9583743810653687,
+                  "phash_similarity": 0.9682539682539683,
+                  "artwork_similarity": 0.9806381464004517,
+                  "evidence": {
+                    "ocr_number": null,
+                    "ocr_total": null,
+                    "catalog_number": "095",
+                    "catalog_total": "167",
+                    "number_match": null,
+                    "total_match": null,
+                    "ocr_name": "Munkidori",
+                    "catalog_name": "Munkidori",
+                    "name_match": true,
+                    "ocr_set_code": null,
+                    "catalog_set_codes": [
+                      "TWM"
+                    ],
+                    "set_code_match": null,
+                    "language_match": null,
+                    "variant_verified": false,
+                    "language_verified": false,
+                    "artwork_similarity": 0.9806381464004517,
+                    "phash_similarity": 0.9682539682539683
+                  },
+                  "fusion_score": 1.1101053904730176
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "first_track_ms": 52.1,
+      "confirmed_ms": null,
+      "resets": [
+        {
+          "ms": 691.9,
+          "delta": 20.448863636363637
+        },
+        {
+          "ms": 1462.8,
+          "delta": 54.14701704545455
+        },
+        {
+          "ms": 1664.1,
+          "delta": 53.59375
+        },
+        {
+          "ms": 2635.3,
+          "delta": 54.46306818181818
+        },
+        {
+          "ms": 2806.2,
+          "delta": 54.41950757575758
+        }
+      ]
+    }
+  ]
+}

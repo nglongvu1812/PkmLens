@@ -12,7 +12,7 @@ from sqlalchemy import select, func, case
 from .accounts import owner
 from .catalog import catalog_variants, now, variants
 from .catalog_images import picture_id
-from .db import DATA, Session, Card, Listing, PersonalCard, Quote, Scan, User
+from .db import DATA, Session, Card, Listing, PersonalCard, Price, Quote, Scan, User
 from .live_price import fetch_live_price_for_card
 from .pricing import quote_payload
 
@@ -21,9 +21,11 @@ router = APIRouter(prefix="/api/v1")
 
 def card_summary(card, db=None):
     options = variants(card.details)
+    original = card.details.get("original")
     result = {"id": card.id, "name": card.name, "number": card.number,
             "set_id": card.set_id, "set_name": card.details.get("set", {}).get("name", card.set_id),
             "language": card.language, "rarity": card.details.get("rarity", ""),
+            "category": card.details.get("category") or card.details.get("supertype") or (original.get("cardType", "") if isinstance(original, dict) else ""),
             "image": "/api/v1/cards/" + card.id + "/image",
             "variants": [{k: v for k, v in option.items() if k != "raw"} for option in catalog_variants(card.details)],
             "source": card.details.get("source", "TCGdex"),
@@ -133,15 +135,21 @@ def browse(q: str = "", set_id: str | None = None, language: str | None = None,
             statement = statement.where(rarity.ilike('%rare%') | rarity.ilike('%illustration%') | rarity.ilike('%ultra%') | rarity.ilike('%hyper%'))
         total = db.scalar(select(func.count()).select_from(statement.subquery()))
         if sort in ('price-up', 'price-down'):
-            # shortcut: sort canonical quotes for the local demo; materialize quotes before catalog results exceed 3000.
-            if total > 3000:
-                raise HTTPException(422, 'Lọc theo bộ thẻ trước khi sắp xếp giá cho hơn 3000 kết quả.')
-            summaries = [card_summary(card, db) for card in db.scalars(statement.order_by(Card.name, Card.id))]
+            # Only stored-price candidates need canonical quote validation before pagination.
+            summaries = [card_summary(card, db) for card in db.scalars(
+                statement.where(Card.id.in_(select(Price.card_id))).order_by(Card.name, Card.id))]
+            priced = [card for card in summaries if (card.get('reference_price') or {}).get('amount_vnd') is not None]
             def price_key(card):
-                amount = (card.get('reference_price') or {}).get('amount_vnd')
-                return (amount is None, -(amount or 0) if sort == 'price-down' else (amount or 0), card['name'], card['id'])
-            summaries.sort(key=price_key)
-            return {'items': summaries[offset:offset + limit], 'total': total, 'offset': offset, 'limit': limit}
+                amount = card['reference_price']['amount_vnd']
+                return (-amount if sort == 'price-down' else amount, card['name'], card['id'])
+            priced.sort(key=price_key)
+            page = priced[offset:offset + limit]
+            if len(page) < limit:
+                unpriced = statement.where(Card.id.notin_([card['id'] for card in priced]))
+                rows = db.scalars(unpriced.order_by(Card.name, Card.id)
+                                  .offset(max(0, offset - len(priced))).limit(limit - len(page)))
+                page.extend(card_summary(card, db) for card in rows)
+            return {'items': page, 'total': total, 'offset': offset, 'limit': limit}
         elif sort == 'name':
             ordering = (Card.name, Card.id)
         elif sort == 'featured':

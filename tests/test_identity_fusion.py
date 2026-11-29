@@ -165,3 +165,49 @@ def test_same_name_reprints_use_distinct_competitor_margin():
     assert result["status"] == "needs_confirmation"
     assert "ambiguous_margin" not in result["reason_codes"]
     assert result["margin"] == pytest.approx(reprints[0]["fusion_score"] - reprints[1]["fusion_score"])
+
+
+def test_same_name_with_different_printed_numbers_does_not_hide_ambiguity():
+    from cardlens_ai.identity import rank_candidates, decision
+    rows=[{'card_id':'set-a:099:en','name':'Munkidori','number':'099','similarity':.97},
+          {'card_id':'set-b:095:en','name':'Munkidori','number':'095','similarity':.96},
+          {'card_id':'other:1:en','name':'Other','number':'1','similarity':.7}]
+    ocr={'name':'Munkidori','name_confidence':.99}
+    assert decision(rank_candidates(rows,ocr),ocr,DEFAULT_POLICY)['status']=='unknown'
+    ocr.update(number='095',number_confidence=.99)
+    ranked=rank_candidates(rows,ocr)
+    assert ranked[0]['card_id']=='set-b:095:en'
+    assert decision(ranked,ocr,DEFAULT_POLICY)['status']=='needs_confirmation'
+    reprints=rank_candidates([rows[0],dict(rows[0],card_id='reprint:099:en',similarity=.96),dict(rows[1],similarity=.9)],{})
+    assert decision(reprints,{},DEFAULT_POLICY)['status']=='needs_confirmation'
+
+
+def test_auxiliary_reference_votes_are_bounded_and_weak_ocr_cannot_choose_identity():
+    from cardlens_ai.identity import rank_candidates, decision
+    rows = [
+        {'card_id':'set:7:en','number':'7','similarity':.95},
+        {'card_id':'set:8:en','number':'8','similarity':.60,
+         'artwork_similarity':1.,'phash_similarity':1.},
+    ]
+    ocr = {'number':'8','total':'100','number_confidence':.6}
+    ranked = rank_candidates(rows,ocr)
+    assert ranked[0]['card_id'] == 'set:7:en'
+    assert ranked[0]['evidence']['number_match'] is None
+    assert ranked[1]['fusion_score']-ranked[1]['similarity'] <= .1
+    assert decision(ranked,ocr,DEFAULT_POLICY)['status'] == 'needs_confirmation'
+
+
+def test_local_artwork_embedding_and_hash_only_score_available_references(tmp_path):
+    from cardlens_ai.visual_signals import VisualReferences
+    rng = np.random.default_rng(100)
+    first = Image.fromarray(rng.integers(0,255,(100,70,3),dtype='uint8'))
+    second = Image.fromarray(rng.integers(0,255,(100,70,3),dtype='uint8'))
+    first.save(tmp_path/'first.png')
+    second.save(tmp_path/'second.png')
+    refs = VisualReferences({'first':tmp_path/'first.png','second':tmp_path/'second.png'})
+    candidates = [{'card_id':'first'},{'card_id':'missing'}]
+    refs.score(refs.query(first),candidates)
+    assert candidates[0]['phash_similarity'] == 1.
+    assert candidates[0]['artwork_similarity'] == pytest.approx(1., abs=1e-5)
+    assert candidates[1] == {'card_id':'missing'}
+    assert refs.orient([refs.query(first.transpose(Image.Transpose.ROTATE_180)), refs.query(first)])

@@ -10,6 +10,56 @@ from cardlens_ai.imaging import warp
 from test_pose_training import dataset as pose_dataset, runtime as pose_training_runtime
 
 
+def test_visible_border_corrects_unsupported_diamond_but_keeps_supported_pose():
+    from PIL import ImageDraw
+    image = Image.new('RGB', (320, 400), '#242e3b')
+    ImageDraw.Draw(image).rectangle((60,45,260,355), fill='#d4a0cc', outline='white', width=4)
+    box = [45,30,275,370]
+    diamond = np.float32([[160,30],[275,200],[160,370],[45,200]])
+    _, corners, kind = detection.rectify_pose(image, box, diamond)
+    assert kind == 'contour'
+    assert np.max(np.linalg.norm(np.float32(corners)-[[60,45],[260,45],[260,355],[60,355]],axis=1)) < 8
+    supported = np.float32([[60,45],[260,45],[260,355],[60,355]])
+    _, corners, kind = detection.rectify_pose(image, box, supported)
+    assert kind == 'yolo26_pose'
+    assert np.allclose(corners, supported)
+
+
+def test_pose_refinement_does_not_fabricate_a_border_in_a_blank_image():
+    image = Image.new('RGB', (320,400), 'gray')
+    diamond = np.float32([[160,30],[275,200],[160,370],[45,200]])
+    _, corners, kind = detection.rectify_pose(image, [45,30,275,370], diamond)
+    assert kind == 'yolo26_pose' and np.allclose(corners, diamond)
+
+
+def test_small_pose_jitter_returns_to_the_same_visible_border_after_a_tracking_gap():
+    from PIL import ImageDraw
+    image=Image.new('RGB',(320,400),'#242e3b')
+    ImageDraw.Draw(image).rectangle((60,45,260,355),fill='#d4a0cc',outline='white',width=4)
+    box=[45,30,275,370]
+    boundary=np.float32([[60,45],[260,45],[260,355],[60,355]])
+    _,first,_=detection.rectify_pose(image,box,boundary+[10,0])
+    _,second,_=detection.rectify_pose(image,box,boundary+[3,0])
+    assert np.max(np.linalg.norm(np.float32(first)-second,axis=1))<2
+
+
+def test_image_tracking_follows_the_card_plane_and_rejects_removed_or_unrelated_cards():
+    import cv2
+    pixels=np.full((400,320,3),30,dtype=np.uint8)
+    pixels[40:350,60:260]=np.random.default_rng(47).integers(40,240,(310,200,3),dtype=np.uint8)
+    image=Image.fromarray(pixels)
+    corners=np.float32([[60,40],[260,40],[260,350],[60,350]])
+    transform=np.float32([[1.01,.01,8],[-.01,1.01,4],[0,0,1]])
+    moved=Image.fromarray(cv2.warpPerspective(pixels,transform,image.size,borderValue=(30,30,30)))
+    predicted=detection.follow_corners(image,moved,corners)
+    expected=cv2.perspectiveTransform(corners[None],transform)[0]
+    assert predicted is not None and np.linalg.norm(predicted-expected,axis=1).max()<2
+    assert detection.follow_corners(image,Image.new('RGB',image.size,'gray'),corners) is None
+    other=Image.fromarray(np.random.default_rng(13).integers(0,255,pixels.shape,dtype=np.uint8))
+    assert detection.follow_corners(image,other,corners) is None
+    assert detection.follow_corners(image,moved.resize((160,200)),corners) is None
+
+
 def test_pose_registry_requires_checksum_validated_corner_checkpoint(tmp_path, monkeypatch):
     checkpoint = tmp_path / "pose.pt"
     checkpoint.write_bytes(b"pose weights")
@@ -43,7 +93,8 @@ def test_pose_corners_are_ordered_convex_and_warp_to_card_shape():
         detection.rectify_corners(image, [[20, 20], [180, 20], [40, 40], [20, 180]])
 
 
-def test_pose_runtime_uses_real_keypoints_and_returns_boxes(tmp_path, monkeypatch):
+@pytest.mark.parametrize('device', ['cpu', '0'])
+def test_pose_runtime_uses_real_keypoints_and_returns_boxes(tmp_path, monkeypatch, device):
     import sys
     import types
     import torch
@@ -78,18 +129,26 @@ def test_pose_runtime_uses_real_keypoints_and_returns_boxes(tmp_path, monkeypatc
         task = "pose"
         names = {0: "pokemon_card"}
         kpt_shape = (4, 3)
-        def predict(self, *args, **kwargs): return [Result()]
+        def predict(self, *args, **kwargs):
+            assert 'half' not in kwargs
+            assert kwargs['quantize'] == (16 if device != 'cpu' else None)
+            return [Result()]
 
     class YOLO:
         def __new__(cls, path, task=None): return Model()
 
     monkeypatch.setitem(sys.modules, "ultralytics", types.SimpleNamespace(YOLO=YOLO))
-    monkeypatch.setenv("DETECTOR_DEVICE", "cpu")
+    monkeypatch.setenv("DETECTOR_DEVICE", device)
+    monkeypatch.setattr(torch.cuda, 'is_available', lambda: device != 'cpu')
+    monkeypatch.setattr(detection, 'run_on_gpu', lambda call: call())
+    monkeypatch.setattr(detection, '_pose_loaded', None)
+    monkeypatch.setattr(detection, '_pose_model', None)
 
     boxes, corners, model_info = detection.detect_pose(Image.new("RGB", (200, 200)), size=320)
 
     assert boxes.shape == (1, 6) and boxes[0, 4] == pytest.approx(0.9)
-    assert corners.tolist() == [[[20, 20], [180, 20], [180, 180], [20, 180]]]
+    assert np.allclose(corners[..., 2], .95)
+    assert corners[..., :2].tolist() == [[[20, 20], [180, 20], [180, 180], [20, 180]]]
     assert model_info["id"] == "pose"
 
 

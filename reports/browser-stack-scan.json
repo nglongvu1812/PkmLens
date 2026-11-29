@@ -1,0 +1,21 @@
+{
+  "source": "Built UI with intercepted HTTP/WS and fake camera; no AI inference or physical-camera evaluation",
+  "unknownAndQualityAbstention": true,
+  "explicitUndoNotReadded": true,
+  "repeatedFrames": true,
+  "duplicateSkip": true,
+  "duplicateAdd": true,
+  "simultaneousDuplicates": true,
+  "mutedAudio": true,
+  "blockedAudioFallback": true,
+  "pendingCapturesCleared": true,
+  "audioAndCameraCleanup": true,
+  "reviewAfterStop": true,
+  "printingCorrection": true,
+  "variantRestored": true,
+  "undo": true,
+  "csv": true,
+  "staleQuoteFence": true,
+  "desktopMobile": true,
+  "errors": []
+}

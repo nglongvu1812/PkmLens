@@ -1,0 +1,25 @@
+{
+  "source": "synthetic scene through fake camera; real YOLO inference",
+  "physicalCamera": false,
+  "fixture": "data/evaluation/camera-30fps.y4m",
+  "detector": "pose",
+  "identity": "Charizard ex, Obsidian Flames #223",
+  "verifiedConfirmation": true,
+  "confirmationVotes": 1,
+  "confirmationMs": 2887,
+  "firstTrackMs": 486,
+  "firstNameMs": 2380,
+  "nameToConfirmationMs": 0,
+  "frames": 42,
+  "preview": "LIVE CAMERA\nPreview 30.4 FPS · AI 4.9 updates/s",
+  "tiltedFrames": 12,
+  "tiltedCards": 3,
+  "processingMs": {
+    "p50": 37.89,
+    "p95": 147.07,
+    "includesColdStart": true
+  },
+  "pauseResume": true,
+  "stoppedMedia": true,
+  "errors": []
+}

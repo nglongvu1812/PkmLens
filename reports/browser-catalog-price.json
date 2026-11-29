@@ -1,0 +1,16 @@
+{
+  "source": "Built React UI, intercepted catalog/price fixtures and local reference images; no marketplace database writes or physical-device test",
+  "catalogTotal": 3005,
+  "fullPricePages": 24,
+  "descendingPaginationAndSortReset": true,
+  "globalPriceLeaderLinksAndImages": true,
+  "bannerIndependentOfCatalogFilters": true,
+  "onlineErrorsDoNotShowSampleCatalog": true,
+  "heroFailurePreservesCatalog": true,
+  "labeledOfflineFallback": true,
+  "responsiveWidths": [
+    1440,
+    390
+  ],
+  "errors": []
+}

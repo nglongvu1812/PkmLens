@@ -4,16 +4,18 @@ import os
 import re
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 import faiss
 import numpy as np
 import torch
 from PIL import Image
+from .visual_signals import local_references
 from .imaging import warp, encoded, phash
 from .recognition_config import DEFAULT_POLICY
 from .identity import (FUSION_VERSION, PROJECTION_KIND, catalog_metadata, contained_path,
-                       decision, identity_fingerprint, rank_candidates, sha256)
+                       decision, identity_fingerprint, number_index, number_candidates, rank_candidates, recognition_rank, sha256)
 
 DATA = Path(os.getenv("DATA_DIR", "data")).resolve()
 MODEL_NAME = "facebook/dinov2-small"
@@ -21,6 +23,7 @@ PREPROCESS = "rgb-resize224-bicubic-imagenet-v1"
 torch.set_num_threads(int(os.getenv("AI_THREADS", "2")))
 
 _GALLERY_UNSET = object()
+_ocr_worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="pkmlens-ocr")
 
 
 def active_cardcorpus_gallery():
@@ -78,9 +81,11 @@ def embedder():
 
 def backbone_embedding(image):
     """Frozen, offline DINOv2 CLS features; no projection or backbone training."""
-    array = np.array(image.convert("RGB").resize((224, 224), Image.Resampling.BICUBIC), dtype=np.float32) / 255
+    images = [image] if isinstance(image, Image.Image) else image
+    array = np.stack([np.asarray(view.convert("RGB").resize((224, 224), Image.Resampling.BICUBIC),
+                                 dtype=np.float32) for view in images]) / 255
     array = (array - np.array([.485, .456, .406])) / np.array([.229, .224, .225])
-    tensor = torch.from_numpy(array.transpose(2, 0, 1).copy()).float().unsqueeze(0)
+    tensor = torch.from_numpy(array.transpose(0, 3, 1, 2).copy()).float()
     with torch.inference_mode():
         vector = embedder()(pixel_values=tensor).last_hidden_state[:, 0].cpu().numpy().astype("float32")
     faiss.normalize_L2(vector)
@@ -229,8 +234,8 @@ def _read_number(image, encode_crop=True):
                 header.append([box, text, score])
         if bottom_candidates:
             bottom_candidates.sort(key=lambda x: x[0], reverse=True)
-            best_num, best_total = bottom_candidates[0][1], bottom_candidates[0][2]
-            results = [item[3] for item in bottom_candidates if item[1] == best_num and item[2] == best_total]
+            best_score = bottom_candidates[0][0]
+            results = [item[3] for item in bottom_candidates if item[0] >= best_score-.08]
         if not results and saw_bottom_slash:
             det_b, _ = engine(arr[645:702, :])
             results = det_b or []
@@ -266,7 +271,10 @@ def _read_number(image, encode_crop=True):
     ocr_ms = (time.perf_counter() - started) * 1000
     encoding_started = time.perf_counter()
     crop_encoded = encoded(crop) if encode_crop else None
-    return {"text": texts, **parse_numbers(texts), "name": name, "name_confidence": name_confidence,
+    numbers = parse_numbers(texts)
+    number_confidence = max((float(score) for _, text, score in results
+                             if numbers["number"] and parse_numbers([text])["number"] == numbers["number"]), default=None)
+    return {"text": texts, **numbers, "number_confidence": number_confidence, "name": name, "name_confidence": name_confidence,
             "set_code": code[0], "set_code_confidence": code[1], "language": language[0],
             "language_confidence": language[1], "name_text": header_texts,
             "roi_mode": "fixed_bottom_header_v3", "crop": crop_encoded,
@@ -347,13 +355,40 @@ def gallery():
     # Backward-compatible enrichment of existing registries without rewriting active artifacts.
     registry = {**registry, "rows": [catalog_metadata(row, DATA) if row.get("provider_id") else dict(row) for row in rows]}
     registry["identity_fingerprint"] = identity_fingerprint(registry)
+    registry["number_lookup"] = number_index(registry["rows"])
     return index, registry, hashes
 
 def rerank(candidates, number, total=None):
     return rank_candidates(candidates, {"number": number, "total": total})
 
 
-def identify(image, mode="cropped", corners=None, method="full", *, cardcorpus=_GALLERY_UNSET, encode_images=True):
+def _ocr_view(image, encode):
+    started = time.perf_counter()
+    result = _read_number(image, encode_crop=False) if not encode and read_number is _default_read_number else read_number(image)
+    return result, (time.perf_counter()-started)*1000
+
+
+def _legacy_visual(index, registry, hashes, images, method):
+    if method == "phash":
+        distances = np.mean(hashes != phash(images[0]), axis=1)
+        return [[{**registry["rows"][i], "similarity": float(1-distances[i])}
+                 for i in np.argsort(distances)[:20]]], None, 0.
+    start = time.perf_counter()
+    vectors = embedding(images if len(images)>1 else images[0])
+    embed_ms = (time.perf_counter()-start)*1000
+    results = []
+    for vector in vectors:
+        candidates = []
+        if index.ntotal:
+            scores, ids = index.search(vector[None], min(20, index.ntotal))
+            for i, score in zip(ids[0], scores[0]):
+                if i >= 0:
+                    candidates.append({**registry["rows"][i], "similarity": float(score)})
+        results.append(candidates)
+    return results, vectors, embed_ms
+
+
+def identify(image, mode="cropped", corners=None, method="full", *, cardcorpus=_GALLERY_UNSET, encode_images=True, check_rotation=False):
     from .detection import quality
     start = time.perf_counter()
     if method not in ("phash", "embedding", "embedding_ocr", "full"):
@@ -370,46 +405,83 @@ def identify(image, mode="cropped", corners=None, method="full", *, cardcorpus=_
     timing.update(warp=(warped_at-start)*1000, quality=(quality_at-warped_at)*1000)
     ocr = {"number": None, "total": None, "status": "not_run", "roi_mode": "not_run", "text": []}
     registry = {"model": "not_run", "checkpoint_kind": "not_run", "gallery_version": "not_run"}
-    candidates, ranked, versions = [], [], None
+    candidates, ranked, before_ocr, versions = [], [], [], None
     if image_quality["usable"]:
+        views = [flat, flat.transpose(Image.Transpose.ROTATE_180)] if check_rotation else [flat]
+        use_ocr = method in ("full", "embedding_ocr")
         stage = time.perf_counter()
         selected = active_cardcorpus_gallery() if cardcorpus is _GALLERY_UNSET and method != "phash" else cardcorpus
-        if selected is not _GALLERY_UNSET and selected is not None and method != "phash":
-            timing["gallery"] = (time.perf_counter()-stage)*1000
-            search = selected.search(flat, top_k=50)
-            candidates = search["candidates"]
-            timing.update(search["timing_ms"])
-            versions = {**search["model_versions"], "fusion": FUSION_VERSION,
-                        "pose": "external_localization", "roi": "not_run"}
-        else:
+        paired = selected is not None and selected is not _GALLERY_UNSET and method != "phash"
+        if not paired:
             index, registry, hashes = gallery()
-            timing["gallery"] = (time.perf_counter()-stage)*1000
-            stage = time.perf_counter()
-            if method == "phash":
-                distances = np.mean(hashes != phash(flat), axis=1)
-                order = np.argsort(distances)[:20]
-                pairs = [(int(i), float(1-distances[i])) for i in order]
-            else:
-                vector = embedding(flat)
-                timing["embedding"] = (time.perf_counter()-stage)*1000
+        references = local_references(DATA, getattr(selected, "cached_images", ())) if method == "full" else None
+        timing["gallery"] = (time.perf_counter()-stage)*1000
+        before = time.perf_counter()
+        image_signals = [references.query(view) for view in views] if references else []
+        flipped = bool(references and references.orient(image_signals))
+        if flipped:
+            views.reverse()
+            image_signals.reverse()
+        timing["retrieval"] = (time.perf_counter()-before)*1000
+        pending = _ocr_worker.submit(_ocr_view, views[0], encode_images) if use_ocr else None
+        stage = time.perf_counter()
+        if paired:
+            from .large_gallery import _normalise_embeddings
+            vectors = _normalise_embeddings(selected.embed(views))
+            if len(vectors) != len(views):
+                raise ValueError("large_gallery_invalid_query_count")
+            timing["embedding"] = (time.perf_counter()-stage)*1000
+            visual = [None] * len(vectors)
+            versions = {**selected.model_versions, "fusion": FUSION_VERSION, "pose": "external_localization"}
+        else:
+            visual, vectors, timing["embedding"] = _legacy_visual(index, registry, hashes, views, method)
+        timing["retrieval"] += max(0., (time.perf_counter()-stage)*1000-timing["embedding"])
+        chosen = None
+        for i, candidates_for_view in enumerate(visual):
+            top = chosen[1][0] if chosen is not None and chosen[1] else {}
+            if (i and chosen is not None and chosen[0]["status"] == "needs_confirmation"
+                    and top.get("evidence", {}).get("number_match") is True):
+                break
+            if paired:
                 stage = time.perf_counter()
-                scores, ids = index.search(vector, min(20, index.ntotal)) if index.ntotal else ([], [])
-                pairs = [(int(i), float(score)) for i, score in zip(ids[0], scores[0]) if i >= 0] if index.ntotal else []
+                candidates_for_view = visual[i] = selected.candidates(vectors[i], 50)
+                timing["retrieval"] += (time.perf_counter()-stage)*1000
+            if i and chosen is not None:
+                if (chosen[0]["status"] == "needs_confirmation" and
+                        top.get("similarity",0) >= max(.75, candidates_for_view[0]["similarity"] if candidates_for_view else 0)):
+                    break
+                pending = _ocr_worker.submit(_ocr_view, views[i], encode_images) if use_ocr else None
+            current_ocr = ocr
+            if pending is not None:
+                current_ocr, elapsed = pending.result()
+                encoding = current_ocr.get("timing_ms", {}).get("encoding", 0.)
+                timing["ocr"] += elapsed-encoding
+                timing["encoding"] += encoding
             stage = time.perf_counter()
-            for i, score in pairs:
-                row = registry["rows"][i]
-                candidates.append({**{key: row.get(key) for key in ("card_id", "name", "set", "set_id", "number", "official_total", "language", "variant", "set_codes")}, "similarity": score})
-            timing["retrieval"] = (time.perf_counter()-stage)*1000
-        stage = time.perf_counter()
-        if method in ("full", "embedding_ocr"):
-            ocr = _read_number(flat, encode_crop=False) if not encode_images and read_number is _default_read_number else read_number(flat)
-            crop_encoding = ocr.get("timing_ms", {}).get("encoding", 0)
-            timing["encoding"] += crop_encoding
-            timing["ocr"] = max(0.0, (time.perf_counter()-stage)*1000-crop_encoding)
-        stage = time.perf_counter()
-        ranked = rank_candidates(candidates, ocr)
-        result = decision(ranked, ocr, DEFAULT_POLICY)
-        timing["fusion"] = (time.perf_counter()-stage)*1000
+            merged = {c["card_id"]: c for c in candidates_for_view}
+            if use_ocr:
+                extra = (selected.ocr_candidates(vectors[i], current_ocr) if paired else
+                         number_candidates(index, registry["rows"], range(index.ntotal),
+                                           registry.get("number_lookup", {}), vectors[i], current_ocr))
+                for c in extra:
+                    if c["card_id"] not in merged or c["similarity"] > merged[c["card_id"]]["similarity"]:
+                        merged[c["card_id"]] = c
+            raw = sorted(merged.values(), key=lambda c: c["similarity"], reverse=True)
+            if references is not None:
+                references.score(image_signals[i], raw)
+            timing["retrieval"] += (time.perf_counter()-stage)*1000
+            stage = time.perf_counter()
+            ordered = rank_candidates(raw, current_ocr)
+            verdict = decision(ordered, current_ocr, DEFAULT_POLICY)
+            top = ordered[0] if ordered else {}
+            priority = recognition_rank({**verdict, "candidates": ordered, "ocr": current_ocr})
+            if chosen is None or priority > chosen[-1]:
+                chosen = verdict, ordered, raw, current_ocr, i, priority
+            timing["fusion"] += (time.perf_counter()-stage)*1000
+        result, ranked, candidates, ocr, orientation, _ = chosen
+        before_ocr = visual[orientation][:3]
+        flat = views[orientation]
+        result["orientation_deg"] = (orientation ^ int(flipped))*180
     else:
         result = {"status": "unknown", "reason_codes": ["unusable_image", *image_quality["reasons"]],
                   "margin": None, "margin_score": "fusion_score", "score_type": "uncalibrated_similarity"}
@@ -424,7 +496,7 @@ def identify(image, mode="cropped", corners=None, method="full", *, cardcorpus=_
                     "identity_fingerprint": identity_fingerprint(registry),
                     "preprocessing": PREPROCESS, "pose": "not_available"}
     versions["roi"] = ocr["roi_mode"]
-    return {**result, "candidates": ranked[:3], "raw_candidates": candidates, "before_ocr": candidates[:3],
+    return {**result, "candidates": ranked[:3], "raw_candidates": candidates, "before_ocr": before_ocr,
             "quality": image_quality, "ocr": ocr, "warped": warped, "corners": points, "mode": mode,
             "model_versions": versions,
             "timing_ms": {key: round(value, 3) for key, value in timing.items()}}

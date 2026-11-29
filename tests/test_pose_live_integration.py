@@ -51,6 +51,39 @@ def test_torch_backed_boxes_are_converted_before_real_tracker():
     assert detection.new_tracker().update(adapted).shape == (1, 8)
 
 
+def test_track_frame_uses_current_geometry_without_changing_track_identity():
+    tracker = detection.new_tracker(.3)
+    image = Image.new('RGB', (320,240))
+    track_ids = []
+    for x in [50,60,75,90,85,65]:
+        rows = np.float32([[x,30,x+100,200,.95,0]])
+        tracked = live_module.track_frame(tracker,rows,image)
+        assert tracked.shape == (1,8)
+        assert np.allclose(tracked[0,:4],rows[0,:4]), 'Crop and preview must use this frame, not the filtered Kalman box'
+        track_ids.append(tracked[0,4])
+    assert len(set(track_ids)) == 1
+
+
+@pytest.mark.parametrize('index',[-1,.5,1,float('nan')])
+def test_track_frame_rejects_an_invalid_detection_index(index):
+    from types import SimpleNamespace
+    tracker=SimpleNamespace(update=lambda *args:np.float32([[1,1,30,40,1,.9,0,index]]))
+    with pytest.raises(ValueError,match='invalid_tracker_detection_index'):
+        live_module.track_frame(tracker,np.float32([[1,1,30,40,.9,0]]),Image.new('RGB',(100,100)))
+
+
+def test_identity_reset_preserves_only_requested_motion_geometry():
+    state=live_module.TrackState()
+    state.motion_corners=np.float32([[10,10],[90,10],[90,150],[10,150]])
+    state.motion_sequence=12
+    generation=state.generation
+    state.reset(keep_geometry=True)
+    assert state.motion_sequence==12 and state.motion_corners.shape==(4,2)
+    assert state.generation!=generation and not state.candidates and state.votes==0
+    state.reset()
+    assert state.motion_corners is None and state.motion_sequence==0
+
+
 def test_confirmed_signature_anchor_catches_gradual_replacement_and_clears_best_frame():
     policy = RecognitionPolicy(consensus_frames=2)
     state = live_module.TrackState()
@@ -59,7 +92,7 @@ def test_confirmed_signature_anchor_catches_gradual_replacement_and_clears_best_
     state.accept(identity(), policy)
     state.accept(identity(), policy)
     generation = state.generation
-    for changed_bits in (8, 16, 24):
+    for changed_bits in (1, 2, 4):
         signature[:changed_bits] = 1
         assert not state.observe(signature, 1 + changed_bits / 100, policy)
         assert not state.should_recognize(100, 10000, policy)
@@ -90,18 +123,17 @@ def test_best_frame_slot_is_bounded_fresh_and_cleared_at_confirmation():
     assert state.best_frame is None
 
 
-def test_per_track_pose_smoothing_rejects_jumps_and_invalid_geometry():
+def test_per_track_pose_smoothing_follows_jumps_and_reorders_geometry():
     policy = RecognitionPolicy(pose_corner_smoothing_alpha=.5, pose_max_corner_jump_ratio=.2)
     state = live_module.TrackState()
     corners = np.float32([[10, 10], [90, 10], [90, 150], [10, 150]])
     assert np.allclose(state.smooth_corners(corners, 300, 300, 1, policy), corners)
     assert np.allclose(state.smooth_corners(corners + 4, 300, 300, 1.1, policy), corners + 2)
-    with pytest.raises(ValueError, match="pose_corner_jump"):
-        state.smooth_corners(corners + 100, 300, 300, 1.2, policy)
+    assert np.allclose(state.smooth_corners((corners + 100)[[2,0,3,1]], 300, 300, 1.2, policy), corners+100)
     with pytest.raises(ValueError):
         state.smooth_corners([[10, 10], [90, 10], [20, 20], [10, 150]], 300, 300, 1.3, policy)
-    with pytest.raises(ValueError):
-        state.smooth_corners(np.full((4, 2), np.nan), 300, 300, 1.4, policy)
+    state.smooth_corners(np.full((4, 2), np.nan), 300, 300, 1.4, policy)
+    assert state.corner_sources == ["predicted"]*4
     assert live_module.TrackState().smoothed_corners is None
     assert np.allclose(state.smooth_corners(corners + 100, 300, 300, 4, policy), corners + 100)
 
@@ -179,7 +211,8 @@ def test_real_boxes_pose_stub_gates_confidence_per_card_and_reloads_path(tmp_pat
     monkeypatch.setenv("DETECTOR_DEVICE", "cpu")
     boxes, corners, _ = detection.detect_pose(Image.new("RGB", (200, 200)))
     assert boxes.shape == (2, 6) and np.isfinite(corners[0]).all()
-    assert not np.isfinite(corners[1]).all()
+    assert np.isnan(corners[1,1]).all()
+    assert np.isfinite(corners[1,[0,2,3]]).all()
     detection.detect_pose(Image.new("RGB", (200, 200)))
     assert len(loaded) == 1 and checkpoint_reads == [checkpoint]
     replacement = tmp_path / "replacement.pt"
@@ -359,7 +392,7 @@ def test_activation_helper_checks_underlying_model_without_touching_inference_ca
 def test_bbox_crop_preserves_explicit_fallback_label():
     image = Image.new("RGB", (200, 200), (100, 100, 100))
     _, ordered, _, _, correction = live_module.prepare_crop(image, [20, 20, 180, 180], None)
-    assert ordered is None and correction == "bbox_fallback"
+    assert len(ordered) == 4 and correction == "bbox_fallback"
 
 
 @pytest.mark.asyncio
@@ -395,7 +428,7 @@ async def test_disconnect_keeps_recognition_slot_until_actual_thread_finishes(li
 
 
 @pytest.mark.asyncio
-async def test_pose_row_index_not_nearest_box_and_bad_card_is_rejected_individually(live_runtime, monkeypatch):
+async def test_pose_row_index_not_nearest_box_and_bad_card_gets_uncertain_outline(live_runtime, monkeypatch):
     ws = live_runtime
     monkeypatch.setattr(live_module, "verified_pose_metadata", lambda: {
         "pose_ready": True, "pose_active": "pose", "pose_models": [{"id": "pose"}]})
@@ -426,14 +459,45 @@ async def test_pose_row_index_not_nearest_box_and_bad_card_is_rejected_individua
         valid, invalid = frame["tracks"]
         assert np.allclose(valid["quadrilateral"], corners[1] / 200)
         assert valid["correction"] == "yolo26_pose"
-        assert invalid["status"] == "reject" and invalid["correction"] == "pose_rejected"
-        assert invalid["quadrilateral"] is None and invalid["candidates"] == []
+        assert invalid["corners_uncertain"] and invalid["corner_sources"] == ["fallback_estimated"]*4
+        assert len(invalid["quadrilateral"]) == 4 and invalid["quadrilateral_confidence"] < .5
     finally:
         ws.disconnect()
         await asyncio.wait_for(task, 5)
 
 
 original_prepare_crop = live_module.prepare_crop
+
+
+@pytest.mark.asyncio
+async def test_motion_assistance_preserves_observed_corners_and_marks_inferred_geometry(live_runtime,monkeypatch):
+    ws=live_runtime
+    monkeypatch.setattr(live_module,'verified_pose_metadata',lambda:{'pose_ready':True,'pose_active':'pose','pose_models':[{'id':'pose'}]})
+    rows=np.float32([[10,10,90,150,.95,0]])
+    good=np.float32([[10,10],[90,10],[90,150],[10,150]])
+    observation=[np.column_stack((good,np.full(4,.97)))]
+    monkeypatch.setattr(live_module,'detect_pose',lambda *args:(rows,observation[0][None],{'id':'pose'}))
+    monkeypatch.setattr(live_module,'follow_corners',lambda *args:good.copy())
+    def crop(image,box,corners,policy,image_tracked=False):
+        return image,corners.tolist(),{'usable':True,'sharpness':20,'reasons':[]},np.zeros(63,dtype=np.uint8),'image_flow' if image_tracked else 'yolo26_pose'
+    monkeypatch.setattr(live_module,'prepare_crop',crop)
+    task=asyncio.create_task(live_module.live(ws))
+    try:
+        await ws.message('ready')
+        ws.incoming.put_nowait({'type':'websocket.receive','text':json.dumps({'type':'configure','use_pose':True,'pose_model':'pose'})})
+        await ws.message('configured')
+        for _ in range(2):
+            ws.frame(1)
+            frame=await ws.message('frame')
+            assert frame['tracks'][0]['corner_sources']==['detected']*4
+            assert min(frame['tracks'][0]['corner_confidences'])>.9
+        observation[0]=np.float32([[50,10],[90,80],[50,150],[10,80]])
+        ws.frame(1)
+        frame=await ws.message('frame')
+        assert frame['tracks'][0]['corner_sources']==['predicted']*4
+        assert np.allclose(frame['tracks'][0]['quadrilateral'],good/200)
+    finally:
+        ws.disconnect();await asyncio.wait_for(task,5)
 
 @pytest.mark.asyncio
 async def test_configure_invalidates_before_checkpoint_boundary_io(live_runtime, monkeypatch):
@@ -712,7 +776,7 @@ def test_temporal_votes_use_measured_fused_margin_and_reject_missing_margin():
     result["candidates"].append({"card_id": "other", "similarity": .94, "evidence": {}})
     result.update(status="needs_confirmation", margin=.2, margin_score="fusion_score")
     for _ in range(3):state.accept(result)
-    assert state.votes == 3 and state.status == "needs_confirmation"
+    assert state.votes == 3 and state.status == "confirmed"
     result["margin"] = None
     state.accept(result)
     assert state.votes == 0 and state.identity_signature is None
@@ -733,3 +797,216 @@ async def test_queue_latency_uses_same_clock_as_frame_arrival(live_runtime, monk
     finally:
         live_runtime.disconnect()
         await asyncio.wait_for(task, 5)
+
+def test_partial_corner_recovery_moves_with_box_then_expires():
+    state = live_module.TrackState()
+    box = np.float32([10,20,110,180])
+    obs = np.float32([[10,20,.92],[110,20,.81],[110,180,.88],[10,180,.75]])
+    partial = obs.copy()
+    partial[1] = np.nan
+    state.smooth_corners(partial,400,400,1,box=box)
+    assert state.corner_sources == ['detected','interpolated','detected','detected']
+    assert state.corner_confidences[1] < .5
+    state.smooth_corners(obs,400,400,1.1,box=box)
+    assert np.allclose(state.corner_confidences,obs[:,2])
+    partial[:2] = np.nan
+    partial[2:,:2] += 10
+    quad = state.smooth_corners(partial,400,400,1.2,box=box+10)
+    assert np.allclose(quad,obs[:,:2]+10)
+    assert state.corner_sources == ['predicted','predicted','detected','detected']
+    with pytest.raises(ValueError,match='insufficient_pose_corners'):
+        state.smooth_corners(partial,400,400,4,box=box+10)
+    state.smooth_corners(obs,400,400,4.1,box=box)
+    assert state.corner_sources == ['detected']*4
+
+
+def test_track_cache_expires_and_checks_appearance_even_on_hash_collision():
+    policy = RecognitionPolicy(consensus_frames=1, identity_cache_seconds=3)
+    sig = np.zeros(63,dtype='uint8')
+    first, other = Image.new('RGB',(100,150),'red'), Image.new('RGB',(100,150),'blue')
+    state = live_module.TrackState()
+    def confirm(now):
+        state.accept(identity(),policy,signature=sig)
+        state.last_recognized = now
+    state.observe(sig,1,policy,image=first)
+    confirm(1)
+    gen = state.generation
+    for now in [2,3]:
+        assert not state.observe(sig,now,policy,image=first)
+        assert not state.should_recognize(now,80,policy)
+    state.observe(sig,4.01,policy,image=first)
+    assert state.should_recognize(4.01,80,policy) and state.generation == gen
+    confirm(4.01)
+    assert state.observe(sig,4.1,policy,image=other)
+    assert state.generation != gen and not state.candidates
+    confirm(4.1)
+    state.observe(sig,4.2,policy,image=other)
+    assert state.status == 'confirmed' and state.candidates
+
+
+@pytest.mark.asyncio
+async def test_centering_starts_only_after_confirmation_and_is_in_frame(live_runtime, monkeypatch):
+    calls = []
+    monkeypatch.setattr(live_module,'measure_centering',
+                        lambda *args: calls.append(True) or {'status':'uncertain_corners','confidence':.1})
+    task = asyncio.create_task(live_module.live(live_runtime))
+    try:
+        await live_runtime.message('ready')
+        live_runtime.frame(1)
+        first = await live_runtime.message('frame')
+        assert not calls and first['tracks'][0]['centering']['status'] == 'waiting_confirmation'
+        accepted = await live_runtime.message('identity')
+        assert accepted['status'] == 'confirmed' and accepted['centering']['status'] == 'measuring'
+        live_runtime.frame(2)
+        next_frame = await live_runtime.message('frame')
+        assert calls and next_frame['tracks'][0]['centering']['status'] == 'uncertain_corners'
+    finally:
+        live_runtime.disconnect()
+        await asyncio.wait_for(task,5)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('gap', ['blur', 'missing'])
+async def test_brief_quality_or_detection_gap_preserves_consensus_but_hides_candidates(live_runtime, monkeypatch, gap):
+    from types import SimpleNamespace
+    import time
+    clock = [100.]
+    monkeypatch.setattr(live_module,'time',SimpleNamespace(monotonic=lambda:clock[0],perf_counter=time.perf_counter))
+    monkeypatch.setattr(live_module,'DEFAULT_POLICY',RecognitionPolicy(consensus_frames=2))
+    crop = live_module.prepare_crop
+    detect = live_module.detect
+    def frame_crop(image,box,corners,policy):
+        flat,points,q,signature,correction = crop(image,box,corners,policy)
+        if image.getpixel((0,0))[0] == 2 and gap == 'blur':
+            q = {'usable':False,'sharpness':0,'reasons':['blurred']}
+            signature = None
+        return flat,points,q,signature,correction
+    def frame_detect(image,*args):
+        if image.getpixel((0,0))[0] == 2 and gap == 'missing':
+            return np.empty((0,6),dtype=np.float32),{'id':'bbox'}
+        return detect(image,*args)
+    monkeypatch.setattr(live_module,'prepare_crop',frame_crop)
+    monkeypatch.setattr(live_module,'detect',frame_detect)
+    ws=live_runtime
+    task=asyncio.create_task(live_module.live(ws))
+    try:
+        await ws.message('ready')
+        ws.frame(1)
+        first=await ws.message('frame')
+        assert (await ws.message('identity'))['status'] == 'stabilizing'
+        clock[0]+=.1
+        ws.frame(2)
+        rejected=await ws.message('frame')
+        assert not rejected['tracks'] or rejected['tracks'][0]['candidates'] == []
+        clock[0]+=.3
+        ws.frame(3)
+        resumed=await ws.message('frame')
+        assert resumed['tracks'][0]['generation'] == first['tracks'][0]['generation']
+        accepted=await ws.message('identity')
+        assert accepted['status'] == 'confirmed' and accepted['votes'] == 2
+    finally:
+        ws.disconnect()
+        await asyncio.wait_for(task,5)
+
+
+@pytest.mark.asyncio
+async def test_buffered_second_vote_runs_without_waiting_for_another_detection_frame(live_runtime,monkeypatch):
+    from types import SimpleNamespace
+    import time
+    clock=[100.]
+    monkeypatch.setattr(live_module,'time',SimpleNamespace(monotonic=lambda:clock[0],perf_counter=time.perf_counter))
+    monkeypatch.setattr(live_module,'DEFAULT_POLICY',RecognitionPolicy(consensus_frames=2))
+    entered,release=threading.Event(),threading.Event()
+    recognized=[]
+    def recognize(image):
+        recognized.append(image.getpixel((0,0))[0])
+        if len(recognized) == 1:
+            entered.set()
+            assert release.wait(5)
+        return identity()
+    monkeypatch.setattr(live_module,'recognize',recognize)
+    ws=live_runtime
+    task=asyncio.create_task(live_module.live(ws))
+    try:
+        await ws.message('ready')
+        ws.frame(1)
+        await ws.message('frame')
+        assert await asyncio.to_thread(entered.wait,5)
+        clock[0]+=.4
+        ws.frame(2)
+        await ws.message('frame')
+        release.set()
+        assert (await ws.message('identity'))['status'] == 'stabilizing'
+        accepted=await ws.message('identity')
+        assert accepted['status'] == 'confirmed' and accepted['votes'] == 2
+        assert recognized == [1,2]
+    finally:
+        release.set()
+        ws.disconnect()
+        await asyncio.wait_for(task,5)
+
+
+def textured_card():
+    import cv2
+    from PIL import ImageDraw
+    pixels=np.random.default_rng(41).integers(0,256,(352,256,3),dtype=np.uint8)
+    image=Image.fromarray(cv2.GaussianBlur(pixels,(3,3),0))
+    draw=ImageDraw.Draw(image)
+    for index in range(7):
+        draw.rectangle((12+index*31,324,25+index*31,345),fill='white')
+    return image
+
+
+def test_minor_rectification_jitter_keeps_identity_with_original_appearance_and_hash_limits():
+    import cv2
+    from cardlens_ai.imaging import phash
+    image=textured_card()
+    state=live_module.TrackState()
+    state.observe(phash(image),1,image=image)
+    state.accept(identity(),RecognitionPolicy(consensus_frames=1))
+    generation=state.generation
+    for dx in (2,4,8):
+        matrix=np.float32([[1,0,dx],[0,1,2],[0,0,1]])
+        moved=Image.fromarray(cv2.warpPerspective(np.asarray(image),matrix,image.size,borderMode=cv2.BORDER_REPLICATE))
+        assert not state.observe(phash(moved),1.1+dx/100,image=moved)
+        assert state.generation == generation and state.status == 'confirmed'
+    assert state.appearance_reference.shape == (176,128,3)
+    state.reset()
+    assert state.appearance_reference is None
+
+
+@pytest.mark.parametrize('replacement',['different_card','different_footer','excessive_warp','expired'])
+def test_registration_cannot_hide_card_replacement_footer_change_or_timeout(replacement):
+    import cv2
+    from PIL import ImageDraw
+    from cardlens_ai.imaging import phash
+    image=textured_card()
+    state=live_module.TrackState()
+    state.observe(phash(image),1,image=image)
+    state.accept(identity(),RecognitionPolicy(consensus_frames=1))
+    generation=state.generation
+    current=image.copy()
+    if replacement == 'different_card':
+        current=Image.fromarray(np.random.default_rng(43).integers(0,256,(352,256,3),dtype=np.uint8))
+    elif replacement == 'different_footer':
+        ImageDraw.Draw(current).rectangle((0,324,256,352),fill='black')
+    elif replacement == 'excessive_warp':
+        matrix=np.float32([[1,0,64],[0,1,2],[0,0,1]])
+        current=Image.fromarray(cv2.warpPerspective(np.asarray(current),matrix,current.size,borderMode=cv2.BORDER_REPLICATE))
+    assert state.observe(phash(current),4 if replacement == 'expired' else 1.2,image=current)
+    assert state.generation != generation and state.candidates == []
+
+
+def test_registration_failure_keeps_existing_replacement_guard(monkeypatch):
+    import cv2
+    from PIL import ImageDraw
+    from cardlens_ai.imaging import phash
+    image=textured_card()
+    state=live_module.TrackState()
+    state.observe(phash(image),1,image=image)
+    changed=image.copy()
+    ImageDraw.Draw(changed).rectangle((0,324,256,352),fill='black')
+    def fail(*args):
+        raise cv2.error('registration did not converge')
+    monkeypatch.setattr(cv2,'findTransformECC',fail)
+    assert state.observe(phash(changed),1.2,image=changed)

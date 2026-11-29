@@ -1,0 +1,390 @@
+{
+  "physical_camera": false,
+  "method": "Real pinned CardCorpus matcher and OCR; three local reference cards, upright/inverted, four interleaved pairs each after warmup. Exact output parity excluding timings.",
+  "baseline_sha256": "2f97b83991332e0e7ad3ab6fc1cf6616158d077507a41844dc4187d61bbe4a38",
+  "after_sha256": "2f8ebb52a70727a4383f142beafc97c1040942fb6e63f0adac787311382080b7",
+  "model_versions": {
+    "embedding": "cardcorpus/dinov3-small-matcher",
+    "kind": "external_pretrained_matcher",
+    "gallery": "06e47e96142786cd4054e8247bc538c649d9da587d32f199bbbe9488ab47ea16",
+    "identity_fingerprint": "b4e31fcf0a44a573c6b06f1a7ebb4926df1b5bf90cd35e00dab04170e537b4c1",
+    "matcher_revision": "6ff14bfa83dc29fd444fcd7c043622f0d6fcbe49",
+    "scanner_code_revision": "2a2db34fe0615b5f757e7a75621a6cd9cbf49d07",
+    "index_release": "2026-11-11",
+    "device": "cuda:0"
+  },
+  "output_parity": true,
+  "pairs": 24,
+  "summary": {
+    "before": {
+      "median_ms": 572.4865,
+      "index_searches": 48
+    },
+    "after": {
+      "median_ms": 518.5345,
+      "index_searches": 32
+    }
+  },
+  "measurements": [
+    {
+      "card_id": "base1:1:en",
+      "rotation": 0,
+      "repeat": 0,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 578.605,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 553.424,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 0,
+      "repeat": 1,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 562.431,
+        "index_searches": 2
+      },
+      "before": {
+        "total_ms": 671.365,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 0,
+      "repeat": 2,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 556.856,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 614.507,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 0,
+      "repeat": 3,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 641.055,
+        "index_searches": 2
+      },
+      "before": {
+        "total_ms": 833.543,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 180,
+      "repeat": 0,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 724.938,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 607.746,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 180,
+      "repeat": 1,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 555.993,
+        "index_searches": 2
+      },
+      "before": {
+        "total_ms": 556.745,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 180,
+      "repeat": 2,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 743.96,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 989.471,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:1:en",
+      "rotation": 180,
+      "repeat": 3,
+      "result_card_id": "base1:1:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 615.31,
+        "index_searches": 2
+      },
+      "before": {
+        "total_ms": 600.025,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 0,
+      "repeat": 0,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 566.368,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 478.729,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 0,
+      "repeat": 1,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 459.576,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 535.631,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 0,
+      "repeat": 2,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 529.554,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 489.167,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 0,
+      "repeat": 3,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 481.179,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 542.079,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 180,
+      "repeat": 0,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 542.43,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 522.493,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 180,
+      "repeat": 1,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 512.37,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 505.051,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 180,
+      "repeat": 2,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 512.37,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 478.773,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:10:en",
+      "rotation": 180,
+      "repeat": 3,
+      "result_card_id": "base1:10:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 499.711,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 697.837,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 0,
+      "repeat": 0,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 600.171,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 478.089,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 0,
+      "repeat": 1,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 453.403,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 530.553,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 0,
+      "repeat": 2,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 541.115,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 555.06,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 0,
+      "repeat": 3,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 583.92,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 646.516,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 180,
+      "repeat": 0,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 485.238,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 505.911,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 180,
+      "repeat": 1,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 492.915,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 959.728,
+        "index_searches": 2
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 180,
+      "repeat": 2,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "before": {
+        "total_ms": 740.566,
+        "index_searches": 2
+      },
+      "after": {
+        "total_ms": 514.576,
+        "index_searches": 1
+      }
+    },
+    {
+      "card_id": "base1:100:en",
+      "rotation": 180,
+      "repeat": 3,
+      "result_card_id": "base1:100:en",
+      "status": "needs_confirmation",
+      "after": {
+        "total_ms": 553.44,
+        "index_searches": 1
+      },
+      "before": {
+        "total_ms": 582.175,
+        "index_searches": 2
+      }
+    }
+  ]
+}

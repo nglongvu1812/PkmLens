@@ -1,0 +1,229 @@
+.scanner-shell {
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+.scanner-shell .site-footer { display: none; }
+.scanner-shell .main-wrap { max-width: 1320px; padding-top: 22px; padding-bottom: 36px; }
+.scan-workspace {
+  --scan-preview-height: min(74svh, 760px);
+  color: var(--ink);
+  accent-color: var(--accent);
+}
+.scan-workspace ::selection { background: var(--accent); color: #ffffff; }
+.scan-workspace :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.scan-workspace .panel, .scan-workspace .recognition-panel { background: var(--surface); border-color: var(--line); }
+.scan-workspace .button.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.scan-workspace .button.secondary, .scan-workspace .icon-button { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.scan-workspace button:not(:disabled):hover { filter: brightness(.96); }
+.scan-workspace button:disabled { opacity: .5; }
+.scan-workspace select, .scan-workspace input:not([type=checkbox]):not([type=range]) { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.scan-workspace input::placeholder { color: var(--muted); }
+.scan-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.scan-workspace .scanner-heading { margin: 0 0 18px; align-items: center; }
+.scan-workspace .scanner-heading h1 { font-size: 28px; letter-spacing: -.02em; line-height: 1.3; }
+.scan-workspace .scanner-heading p { font-size: 13px; color: var(--muted); margin-top: 5px; }
+.scan-workspace .scanner-heading .connection-state { background: var(--orange-light); color: var(--accent); border: 1px solid var(--line); }
+.scan-workspace .scanner-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.scan-workspace .camera-section { display: flex; flex-direction: column; min-width: 0; }
+@media (min-width: 1001px) {
+  .scan-workspace .scanner-layout { grid-template-rows: min-content 1fr; }
+  .scan-workspace .camera-section { grid-column: 1; grid-row: 1; }
+  .scan-workspace .recognition-column { grid-column: 2; grid-row: 1 / 3; }
+  .scan-workspace .scanner-layout>.scan-session { grid-column: 1; grid-row: 2; margin-top: 0; min-width: 0; }
+}
+.scan-workspace .camera-stage { height: var(--scan-preview-height); min-height: 360px; border-radius: 16px; background: #050a07; }
+.scan-workspace .camera-viewport { max-height: 100%; background: #050a07; }
+.scan-workspace .camera-stage>.camera-viewport { width: min(100%, calc(var(--scan-preview-height) * var(--scan-source-ratio, 1.333333))); }
+.scan-workspace .camera-stage:has(.camera-placeholder), .scan-workspace .camera-viewport:has(.camera-placeholder) { background: var(--paper); }
+.scan-workspace .camera-viewport>video, .scan-workspace .camera-viewport>img { object-fit: fill; }
+.scan-workspace .camera-placeholder { padding-bottom: 110px; background: var(--paper); color: var(--ink); }
+.scan-workspace .camera-placeholder h2 { font-size: 24px; color: var(--ink); }
+.scan-workspace .camera-placeholder p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.scan-workspace .camera-placeholder>small { color: var(--muted); }
+.scan-workspace .camera-guide { border-color: var(--accent); color: var(--accent); background: var(--orange-light); }
+.scan-workspace .camera-start { min-height: 48px; background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.scan-workspace .camera-topline { z-index: 3; top: 14px; left: 14px; right: 14px; }
+.scan-workspace .camera-topline>span { font-size: 10px; background: #0a1711d9; border: 1px solid #395243; color: #d9f3e3; }
+.scan-workspace .camera-wait { top: 20%; bottom: auto; background: #0a1711e8; color: #d9f3e3; font-size: 12px; }
+.scan-workspace .tracking-quadrilaterals polygon { stroke: var(--accent); stroke-width: 1; opacity: .25; fill: none; }
+.scan-workspace .tracking-quadrilaterals .tracking-corner { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.scan-workspace .tracking-quadrilaterals circle { opacity: 0; }
+.scan-workspace .tracking-box { color: var(--ink); }
+.scan-workspace .tracking-box>span { background: #292b2ef2; color: #ffffff; border: 1px solid var(--accent); padding: 5px 9px; font-size: 11px; border-radius: 6px; max-width: min(280px, 70vw); }
+.scan-workspace .tracking-box.recognized>span { background: #292b2ef2; color: #ffffff; }
+.scan-feedback-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.scan-price-pill { position: absolute; left: 50%; top: 35%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 16px; width: max-content; max-width: min(280px, 75vw); background: #292b2ef2; color: #ffffff; border-radius: 16px; text-align: center; }
+.scan-price-pill strong { font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.scan-price-pill small { font-size: 9px; color: #fcf9f4; white-space: normal; line-height: 1.4; }
+.scan-camera-tray { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 8px; z-index: 4; }
+.scan-added-toast { position: absolute; left: 12px; right: 12px; bottom: 90px; display: flex; align-items: center; gap: 10px; background: #fffffff5; border: 1px solid var(--line); border-radius: 11px; padding: 8px; min-width: 0; pointer-events: auto; }
+.scan-price-pill, .scan-added-toast { transition: opacity 500ms ease-out; }
+.scan-feedback-layer .is-fading { opacity: 0; pointer-events: none; }
+.scan-added-toast>img { width: 26px; height: 36px; object-fit: contain; flex-shrink: 0; }
+.scan-added-toast>div { flex: 1; min-width: 0; }
+.scan-added-toast strong { display: flex; align-items: center; gap: 4px; font-size: 12px; overflow-wrap: anywhere; }
+.scan-added-toast small { color: var(--muted); font-size: 10px; }
+.scan-added-toast button { background: none; color: var(--accent); border: 0; font-size: 11px; min-height: 44px; padding: 0 6px; flex-shrink: 0; }
+.scan-session-summary { display: flex; align-items: center; gap: 12px; background: #fffffff5; color: var(--ink); border: 1px solid var(--line); border-radius: 11px; padding: 10px; width: 100%; min-height: 68px; text-align: left; }
+.scan-summary-art { display: flex; align-items: center; padding-left: 4px; min-width: 40px; }
+.scan-summary-art img { width: 30px; height: 42px; object-fit: contain; margin-left: -4px; }
+.scan-session-summary>span:nth-child(2) { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.scan-session-summary strong { font-size: 14px; }
+.scan-session-summary small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.scan-session-summary>b { background: var(--accent); color: #ffffff; border-radius: 8px; padding: 12px 14px; font-size: 12px; white-space: nowrap; }
+.scan-duplicate-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-left: 6px; padding: 0 4px; border-radius: 10px; background: var(--surface); color: var(--accent); font-size: 10px; }
+.scan-workspace .camera-bottom { order: 1; padding: 10px 0; background: transparent; color: var(--muted); }
+.scan-workspace .camera-bottom>div { color: var(--muted); font-size: 11px; }
+.scan-workspace .camera-bottom .icon-button { min-height: 44px; min-width: 44px; }
+.scan-workspace .stop-camera { min-height: 44px; font-size: 11px; background: var(--surface); color: var(--ink); border-color: var(--line); }
+.scan-workspace .camera-source-controls { order: 2; gap: 12px; margin: 0; }
+.scan-workspace .camera-source-controls label { font-size: 11px; min-width: 120px; }
+.scan-workspace .camera-source-controls select { min-height: 44px; font-size: 12px; padding: 9px 12px; border-radius: 22px; }
+.scan-search-button { order: 3; align-self: flex-start; display: flex; gap: 8px; align-items: center; min-height: 44px; background: none; border: none; color: var(--ink); padding: 6px 0; font-size: 12px; }
+.scan-workspace .camera-stack-progress { display: none; }
+.scan-workspace .camera-guidance, .scan-workspace .camera-settings { order: 4; background: var(--paper); color: var(--ink); border-color: var(--line); }
+.scan-workspace .scanner-hints, .scan-workspace .experimental-note, .scan-workspace .camera-source-note, .scan-workspace .camera-diagnostics { order: 5; color: var(--muted); font-size: 11px; }
+.scan-workspace .experimental-note { margin-top: 10px; }
+.scan-workspace .recognition-panel h2, .scan-workspace .recognition-panel h3 { color: var(--ink); }
+.scan-workspace .recognition-panel p, .scan-workspace .recognition-panel small { color: var(--muted); }
+.scan-workspace .recognition-evidence span { color: var(--muted); }
+.scan-workspace .recognition-panel label { color: var(--muted); }
+.scan-workspace .recognized-art { background: var(--paper); }
+.scan-workspace .recognition-price { background: var(--orange-light); border-color: var(--line); }
+.scan-workspace .recognition-price strong { color: var(--accent); }
+.scan-workspace .candidate-options>button, .scan-workspace .manual-matches button { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.scan-workspace .candidate-options>button.selected, .scan-workspace .candidate-options>button[aria-pressed=true] { background: var(--orange-light); border-color: var(--accent); }
+.scan-workspace .scan-session { margin-top: 28px; display: block; padding: 22px; }
+.scan-review-top { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.scan-review-top strong { flex: 1; font-size: 18px; }
+.scan-review-top .text-button { min-height: 44px; color: var(--accent); }
+.scan-workspace .scan-session h2 { font-size: 18px; }
+.scan-workspace .scan-session p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.scan-review-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.scan-review-totals>div { display: grid; gap: 8px; padding: 14px; background: var(--paper); border-radius: 10px; }
+.scan-review-totals small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.scan-review-totals strong { color: var(--accent); font-size: 20px; overflow-wrap: anywhere; }
+.scan-session-explainer { margin: 12px 0; }
+.scan-session-explainer summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: 12px; text-decoration: underline; }
+.scan-workspace .session-feedback { margin: 18px 0; }
+.scan-workspace .session-feedback label { font-size: 12px; }
+.scan-workspace .session-actions { margin: 16px 0; }
+.scan-workspace .session-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scan-workspace .session-cards>div { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; align-items: start; }
+.scan-workspace .session-card-art { grid-column: 1; grid-row: 1 / 3; }
+.session-card-art img { width: 44px; height: 62px; object-fit: contain; }
+.scan-workspace .session-cards>div>span { display: none; }
+.scan-workspace .session-cards>div>strong { grid-column: 2; grid-row: 1; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.scan-workspace .session-cards>div>small { grid-column: 2 / -1; grid-row: 2; max-width: none; font-size: 10px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.session-row-price { grid-column: 3; grid-row: 1; text-align: right; max-width: 112px; }
+.scan-workspace .session-row-price small { display: block; max-width: none; color: var(--muted); font-size: 9px; }
+.session-row-price strong { display: block; color: var(--accent); font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.scan-workspace .session-row-actions { grid-column: 1 / -1; display: flex; align-items: start; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.scan-workspace .session-row-actions .button, .scan-workspace .session-row-actions .icon-button { min-width: 44px; min-height: 44px; padding: 7px 10px; font-size: 11px; margin: 0; }
+.scan-workspace .session-row-actions .icon-button { margin-left: auto; }
+.session-row-details { min-width: 62px; }
+.session-row-details>summary { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--muted); font-size: 11px; cursor: pointer; text-decoration: underline; }
+.session-row-details[open] { flex-basis: 100%; order: 1; border-top: 1px solid var(--line); }
+.session-row-details[open]>summary { justify-content: flex-start; }
+.scan-workspace .session-row-details .centering-result, .scan-workspace .session-row-details .session-capture { margin-top: 8px; }
+.scan-workspace .session-duplicates { background: var(--orange-light); color: var(--ink); border-color: var(--line); padding: 16px; border-radius: 12px; margin: 16px 0; }
+.scan-workspace .session-duplicates>div { flex-wrap: wrap; }
+.scan-workspace.viewing-session .camera-section { display: none; }
+.scan-workspace.viewing-session .scanner-layout { display: block; }
+.scan-workspace.viewing-session .recognition-column { display: none; }
+.scan-workspace.viewing-session.details-open .recognition-column { display: block; max-width: 720px; margin: 0 auto; }
+.scan-workspace.viewing-session .scan-session { margin-top: 0; }
+.scan-workspace.viewing-session .scan-session h2 { display: none; }
+.scan-workspace .scan-review-dialog { --ink: var(--ink); --paper: var(--surface); color-scheme: light; }
+@media (max-width: 1000px) {
+  .scan-workspace .scanner-layout { grid-template-columns: minmax(0, 1fr); }
+  .scan-workspace .recognition-column { max-width: 680px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 700px) {
+  .scanner-shell .site-header { display: none; }
+  .scanner-shell .main-wrap { padding: env(safe-area-inset-top, 0px) 0 20px; }
+  .scan-workspace { --scan-preview-height: calc(100svh - 300px); }
+  .scan-workspace .scanner-heading { flex-direction: row; padding: 12px 14px; margin: 0; gap: 10px; }
+  .scan-workspace .scanner-heading h1 { font-size: 21px; }
+  .scan-workspace .scanner-heading p { display: none; }
+  .scan-workspace .connection-state { align-self: center; font-size: 10px; }
+  .scan-workspace .camera-stage { border-radius: 0; min-height: 350px; }
+  .scan-workspace .camera-bottom { padding: 6px 12px; }
+  .scan-workspace .camera-bottom>div:first-child { display: none; }
+  .scan-workspace .camera-bottom>div:last-child { width: 100%; justify-content: flex-end; }
+  .scan-workspace .camera-bottom .stop-camera { margin-right: auto; order: -1; }
+  .scan-workspace .camera-source-controls { padding: 0 12px; gap: 10px; }
+  .scan-workspace .camera-source-controls label { flex: 1; flex-basis: 0; min-width: 0; font-size: 10px; }
+  .scan-workspace .camera-source-controls label:has(input[type=file]) { flex-basis: 100%; }
+  .scan-workspace .camera-source-controls select { font-size: 11px; min-height: 44px; }
+  .scan-search-button { margin: 2px 12px; }
+  .scan-workspace .scanner-hints, .scan-workspace .experimental-note, .scan-workspace .camera-source-note, .scan-workspace .camera-settings, .scan-workspace .camera-diagnostics { margin-left: 12px; margin-right: 12px; }
+  .scan-workspace .scanner-layout { gap: 18px; }
+  .scan-workspace .recognition-column { padding: 0 12px; }
+  .scan-workspace .scan-session { margin: 20px 12px 0; padding: 16px; }
+  .scan-workspace .session-cards { grid-template-columns: minmax(0, 1fr); }
+  .scan-workspace .session-cards>div { padding: 10px; gap: 4px 8px; }
+  .scan-workspace .camera-placeholder h2 { font-size: 21px; }
+  .scan-workspace .camera-placeholder p { font-size: 12px; }
+  .scan-workspace .camera-placeholder { padding: 12px 20px 95px; }
+  .scan-workspace .camera-guide { margin-bottom: 16px; height: 80px; width: 66px; }
+  .scan-workspace .camera-start { font-size: 12px; padding: 10px 15px; margin-top: 16px; }
+  .scan-workspace .camera-placeholder .camera-experiment-inline { font-size: 10px; }
+  .scan-price-pill strong { font-size: 23px; }
+  .scan-price-pill { padding: 8px 13px; }
+  .scan-added-toast { gap: 6px; padding: 6px; }
+  .scan-added-toast strong { font-size: 11px; }
+  .scan-added-toast button { font-size: 10px; padding: 0 4px; }
+  .scan-session-summary { gap: 8px; }
+  .scan-session-summary small { font-size: 10px; }
+  .scan-session-summary>b { padding: 12px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scan-added-toast { animation: scan-added-in 180ms ease-out; }
+  @keyframes scan-added-in { from { transform: translateY(8px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .scan-price-pill, .scan-added-toast { transition: none; } }
+
+@media (max-width: 700px) {
+  .scanner-shell { height: 100%; }
+  .scanner-shell:has(.source-camera) .main-wrap { height: 100%; padding: 0; }
+  .scanner-shell:has(.scan-workspace.source-camera:not(.viewing-session):not(.details-open)) { overflow: hidden; }
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open),
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .scanner-layout,
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .camera-section { height: 100%; min-height: 0; }
+  .scan-workspace.source-camera .camera-section { position: relative; padding: 0; }
+  .scan-workspace.source-camera .camera-stage { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; container-type: size; overflow: clip; }
+  /* Crop the source plane and all its overlays together, preserving normalized AI coordinates. */
+  .scan-workspace.source-camera .camera-stage>.camera-viewport { width: max(100%, calc(100cqh * var(--scan-source-ratio, 1.333333))); max-height: none; border-radius: 0; overflow: clip; }
+  .scan-workspace.source-camera .camera-stage>.camera-viewport:has(.camera-placeholder) { width: 100%; height: 100%; aspect-ratio: auto; }
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .scanner-heading { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 12px; z-index: 5; padding: 0; }
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .scanner-heading>div { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scan-workspace.source-camera .camera-topline { top: max(62px, calc(env(safe-area-inset-top) + 52px)); }
+  .scan-workspace.source-camera .camera-bottom { position: absolute; right: 12px; top: max(10px, env(safe-area-inset-top)); z-index: 6; padding: 0; }
+  .scan-workspace.source-camera .camera-bottom>div:last-child { gap: 8px; }
+  .scan-workspace.source-camera .camera-bottom .stop-camera { width: 44px; padding: 0; font-size: 0; gap: 0; }
+  .scan-workspace.source-camera .camera-bottom .stop-camera svg { width: 20px; height: 20px; }
+  .scan-workspace.source-camera .camera-source-controls { position: absolute; bottom: 12px; left: 120px; right: 12px; z-index: 6; padding: 0; }
+  .scan-workspace.source-camera .camera-source-controls label { font-size: 0; }
+  .scan-workspace.source-camera .camera-source-controls select { width: 100%; background: var(--paper); }
+  .scan-workspace.source-camera:not(.settings-open) .camera-source-controls label[for=scan-source] { display: none; }
+  .scan-workspace.source-camera .scan-search-button { position: absolute; bottom: 12px; left: 12px; z-index: 6; margin: 0; padding: 0 10px; border-radius: 22px; background: var(--paper); max-width: 100px; font-size: 0; }
+  .scan-workspace.source-camera .scan-search-button::after { content: 'Tìm thẻ'; font-size: 12px; }
+  .scan-workspace.source-camera .scan-camera-tray { bottom: 74px; }
+  .scan-workspace.source-camera .scan-added-toast { bottom: 152px; }
+  .scan-workspace.source-camera .camera-settings { position: absolute; z-index: 7; left: 12px; right: 12px; bottom: 140px; margin: 0; max-height: 55dvh; overflow-y: auto; border: 1px solid var(--line); border-radius: 16px; }
+  .scan-workspace.source-camera.settings-open .camera-source-controls { left: 12px; padding: 12px; border-radius: 16px; background: var(--paper); }
+  .scan-workspace.source-camera.settings-open .camera-source-controls label { font-size: 10px; }
+  .scan-workspace.source-camera.settings-open .scan-search-button { display: none; }
+  .scan-workspace.source-camera.settings-open .scan-camera-tray { visibility: hidden; }
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .recognition-column,
+  .scan-workspace.source-camera:not(.viewing-session):not(.details-open) .scan-session,
+  .scan-workspace.source-camera .scanner-hints, .scan-workspace.source-camera .experimental-note,
+  .scan-workspace.source-camera .camera-source-note, .scan-workspace.source-camera .camera-guidance { display: none; }
+  .scan-workspace.source-camera.viewing-session .scanner-heading, .scan-workspace.source-camera.details-open .scanner-heading { display: none; }
+  .scan-workspace.source-camera.details-open .camera-section { display: none; }
+  .scan-workspace.source-camera.viewing-session .scan-session { margin-top: 0; }
+  .scan-workspace.source-camera .scan-close-details { margin: 12px 0; }
+  .scan-workspace.source-camera>.error-state { position: absolute; top: 68px; left: 12px; right: 12px; z-index: 20; }
+}

@@ -1,0 +1,27 @@
+{
+  "source": "built UI with intercepted HTTP fixtures; no database writes",
+  "physicalDevice": false,
+  "responsiveWidths": [
+    320,
+    390,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "routes": [
+    "/",
+    "/market",
+    "/saved",
+    "/account",
+    "/sell",
+    "/cart"
+  ],
+  "filterKeyboardAndTouchTargets": true,
+  "emptyAndErrorStates": true,
+  "detailErrorStopsLoading": true,
+  "logoutErrorRecovery": true,
+  "cartLoadingAndFailureFence": true,
+  "offlinePreviewLabel": true,
+  "errors": []
+}

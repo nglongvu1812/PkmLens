@@ -1,0 +1,214 @@
+{
+  "repository": "https://github.com/simeydotme/pokemon-cards-css",
+  "commit": "acb1197633e749a1fba4412231db2f6581586d00",
+  "modifications": [
+    "Scope selectors and variables to .poke-holo",
+    "Rebase texture URLs to local vendor directory"
+  ],
+  "generated": {
+    "local": "poke-holo.css",
+    "sha256": "e0266a0a0bc17c2150a46ecff11345e4c8f2a8cf7a8e4cda216bd8c385ee2e77"
+  },
+  "files": [
+    {
+      "upstream": "public/css/cards/base.css",
+      "local": "upstream/css/cards/base.css",
+      "sha256": "2112c052a39ebf6dec7e917fc28c9d4175a1413c0f336cab3462fd22bc77db16"
+    },
+    {
+      "upstream": "public/css/cards.css",
+      "local": "upstream/css/cards.css",
+      "sha256": "4f255ac2ecbafb9d6322b2ace1c4ea2e0cdd00f74f81ed586c8fe17c0fabb39a"
+    },
+    {
+      "upstream": "public/css/cards/basic.css",
+      "local": "upstream/css/cards/basic.css",
+      "sha256": "3e6bcda8310e409704b24764274d1a8bfe31065a1fa4754f06737ad8a436f58f"
+    },
+    {
+      "upstream": "public/css/cards/reverse-holo.css",
+      "local": "upstream/css/cards/reverse-holo.css",
+      "sha256": "b6d8b673cf02ad15f9e41624c6d5f39fbe6ed0874e14d1bc760319e704850d89"
+    },
+    {
+      "upstream": "public/css/cards/regular-holo.css",
+      "local": "upstream/css/cards/regular-holo.css",
+      "sha256": "e9c65581d89cd195cd99517367dcfb635ea8b517d4317f662a072b161e937f51"
+    },
+    {
+      "upstream": "public/css/cards/cosmos-holo.css",
+      "local": "upstream/css/cards/cosmos-holo.css",
+      "sha256": "b27af5648623a06abaafd135f419a37feed8efddb5601de1fcab49f8e2e1d41c"
+    },
+    {
+      "upstream": "public/css/cards/amazing-rare.css",
+      "local": "upstream/css/cards/amazing-rare.css",
+      "sha256": "206702ed4d36cae5cd08778e3692ecd1146bec9378e69ca23924cf105e4af5f3"
+    },
+    {
+      "upstream": "public/css/cards/radiant-holo.css",
+      "local": "upstream/css/cards/radiant-holo.css",
+      "sha256": "e2a4292f217138aebf2bd195f7189b666131eac7c6e40db8effcf151724aca3b"
+    },
+    {
+      "upstream": "public/css/cards/v-regular.css",
+      "local": "upstream/css/cards/v-regular.css",
+      "sha256": "8d62e729e56ac4e63a64b441fdb6827dae2b4327dde1b403ba2d5b3dbedaf64a"
+    },
+    {
+      "upstream": "public/css/cards/v-full-art.css",
+      "local": "upstream/css/cards/v-full-art.css",
+      "sha256": "a053ed71f55e5a894ccbf85a59cc28348232805a4568daf5f1e9cfe734cefe38"
+    },
+    {
+      "upstream": "public/css/cards/v-max.css",
+      "local": "upstream/css/cards/v-max.css",
+      "sha256": "8104b6df770bf7238da000db334a1d81d8c6444d18d8c4e2c6a84b6d39007d80"
+    },
+    {
+      "upstream": "public/css/cards/v-star.css",
+      "local": "upstream/css/cards/v-star.css",
+      "sha256": "33b8465bb4636b139e7e7638c3355c37d5efecbe47d295e61d6ad4896740cc49"
+    },
+    {
+      "upstream": "public/css/cards/trainer-full-art.css",
+      "local": "upstream/css/cards/trainer-full-art.css",
+      "sha256": "adf02d86e532b27e402f116645538c81bd2c3944fb8ffa2f67a6f510deb18a49"
+    },
+    {
+      "upstream": "public/css/cards/rainbow-holo.css",
+      "local": "upstream/css/cards/rainbow-holo.css",
+      "sha256": "4a40a6d78357990dc9c645fc57c3ec107f3051cbdb78949f0de3c6f192237317"
+    },
+    {
+      "upstream": "public/css/cards/rainbow-alt.css",
+      "local": "upstream/css/cards/rainbow-alt.css",
+      "sha256": "fee3216fc43ed1e160839f687aaa9e0a6d587ede478644385ae0d3ed1cad5fc5"
+    },
+    {
+      "upstream": "public/css/cards/secret-rare.css",
+      "local": "upstream/css/cards/secret-rare.css",
+      "sha256": "67eeeb29c20a22f51ff635eef7d27afab55022294dd8ab7c73dea9245bc7676a"
+    },
+    {
+      "upstream": "public/css/cards/trainer-gallery-holo.css",
+      "local": "upstream/css/cards/trainer-gallery-holo.css",
+      "sha256": "f5da33110cd489a140764a3a794b28ff3c787c8b7fe692046c4e4d31bd5ec438"
+    },
+    {
+      "upstream": "public/css/cards/trainer-gallery-v-regular.css",
+      "local": "upstream/css/cards/trainer-gallery-v-regular.css",
+      "sha256": "10e6fcf269c58938156044f58c28d689b2a5ce1c8a430831e30ec7acf1502173"
+    },
+    {
+      "upstream": "public/css/cards/trainer-gallery-v-max.css",
+      "local": "upstream/css/cards/trainer-gallery-v-max.css",
+      "sha256": "02f771a0e079b4945e1eab71e486c8fd295e8c186f92921c13b7e0285bb6454a"
+    },
+    {
+      "upstream": "public/css/cards/trainer-gallery-secret-rare.css",
+      "local": "upstream/css/cards/trainer-gallery-secret-rare.css",
+      "sha256": "fd4e0b5ec925fed5480137c6a750636f78cfd0be4463840aa8be482219008a8a"
+    },
+    {
+      "upstream": "public/css/cards/shiny-rare.css",
+      "local": "upstream/css/cards/shiny-rare.css",
+      "sha256": "64c682bda816d3c02f27ce26504d9f9208abaab53d06f1a396b919379e11d8f3"
+    },
+    {
+      "upstream": "public/css/cards/shiny-v.css",
+      "local": "upstream/css/cards/shiny-v.css",
+      "sha256": "5645dc4f2c4faca81005a93c6873c17dc294585c7ab88466818da1ba2305819b"
+    },
+    {
+      "upstream": "public/css/cards/shiny-vmax.css",
+      "local": "upstream/css/cards/shiny-vmax.css",
+      "sha256": "b5cf9f36c6c92ed3baf384e78b5921e511ae328af07d551084b2cbde3ca86174"
+    },
+    {
+      "upstream": "public/css/cards/swsh-pikachu.css",
+      "local": "upstream/css/cards/swsh-pikachu.css",
+      "sha256": "c7ae8e2c98b108868fd4f7c9e66fe1911481321b30356a50eda397d045510528"
+    },
+    {
+      "upstream": "public/img/grain.webp",
+      "local": "img/grain.webp",
+      "sha256": "a3085cdb018e6b356fe9c8be08ddf489cb14c42423d5c74483ca008d153ee862"
+    },
+    {
+      "upstream": "public/img/glitter.png",
+      "local": "img/glitter.png",
+      "sha256": "57d04837c3f0fd09221a80284b2e5dd8d1881b2dce5c0bfa3c800db27863d40f"
+    },
+    {
+      "upstream": "public/img/cosmos-bottom.png",
+      "local": "img/cosmos-bottom.png",
+      "sha256": "3a6fa183c3d2f6f61b04f031153ba01ad4a483cbabe25088c0856319ed18aa49"
+    },
+    {
+      "upstream": "public/img/cosmos-middle-trans.png",
+      "local": "img/cosmos-middle-trans.png",
+      "sha256": "8bb9d4c6dcff500a141a48a3b851a61137d5f4511c40b95ac9b2586f24f39c5b"
+    },
+    {
+      "upstream": "public/img/cosmos-top-trans.png",
+      "local": "img/cosmos-top-trans.png",
+      "sha256": "013535789bca6d65c3e2da05fc56fbf3b5227913bb4b31a846cdaa450bc5d33f"
+    },
+    {
+      "upstream": "public/img/trainerbg.png",
+      "local": "img/trainerbg.png",
+      "sha256": "2177eac5cd239392050c78ecfb4e5a3917c86e35d7d9a8fcb5543b2cb6b65c8f"
+    },
+    {
+      "upstream": "public/img/illusion.png",
+      "local": "img/illusion.png",
+      "sha256": "e075c65cd569021b6f3aebe457434fcff444d6c4c5d6bdcdbb1b66565321a948"
+    },
+    {
+      "upstream": "public/img/vmaxbg.jpg",
+      "local": "img/vmaxbg.jpg",
+      "sha256": "71ab6bc29e1b45b61b87aec87a6dd2656bf2c101b157633242a3721639f14f45"
+    },
+    {
+      "upstream": "public/img/ancient.png",
+      "local": "img/ancient.png",
+      "sha256": "13e343a113b3fe2b6fbc7ca5c6039af20ed8a7afce919c666e022f467acb4f1d"
+    },
+    {
+      "upstream": "public/img/illusion-mask.png",
+      "local": "img/illusion-mask.png",
+      "sha256": "70b518c37194e59424352fe95f89d99aa68eb8b66a5139402e1e45c798c44861"
+    },
+    {
+      "upstream": "public/img/geometric.png",
+      "local": "img/geometric.png",
+      "sha256": "ea58cab29cdf97abc4b0bcda4ff32658fc8ae71f71a3133a92e79e1670d02dfe"
+    },
+    {
+      "upstream": "src/lib/components/Card.svelte",
+      "local": "upstream/Card.svelte",
+      "sha256": "c88ef4ad1ad3f3cef2ab1dc74193de816ee28d72864a433ff52e0f4cc8d0ce75"
+    },
+    {
+      "upstream": "src/lib/components/CardProxy.svelte",
+      "local": "upstream/CardProxy.svelte",
+      "sha256": "5404b71ebb6d3adad95f18d8752339b3b13fa74dcd99704138dede7026e87508"
+    },
+    {
+      "upstream": "src/lib/helpers/Math.js",
+      "local": "upstream/Math.js",
+      "sha256": "a21e6d119da69422c5bb8a8ce2c1368ce124a03ddc1802a2171918395f96b0dd"
+    },
+    {
+      "upstream": "LICENSE",
+      "local": "LICENSE",
+      "sha256": "3d8ff938b6f26968cbb4d556d257c969e4e2e35caa58138d501fef935bbf5e1d"
+    },
+    {
+      "upstream": "README.md",
+      "local": "upstream/README.md",
+      "sha256": "0b9dc148112e4d80d17d751dddb3431b86784493d283c6afaf6fb91dcca5fb57"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "Built UI with intercepted HTTP/WS and Chrome fake camera; no AI inference or physical-camera evaluation",
+  "initialUnknownPreserved": true,
+  "emptyAndUnrecognizedFramesRetainCard": true,
+  "confirmedReplacement": true,
+  "repeatedOlderTrackDoesNotStealResult": true,
+  "explicitTrackSelection": true,
+  "recycledGeneration": true,
+  "simultaneousConfirmationKeepsManualSelection": true,
+  "simultaneousConfirmationPrefersPriority": true,
+  "autoAddDisabled": true,
+  "retainedCaptureClear": true,
+  "clearedCaptureCannotReturn": true,
+  "staleConfigurationFences": true,
+  "stopAndSourceChangeRetention": true,
+  "expiredTrackSaveAndCorrection": true,
+  "correctedVariantSurvivesTrackSelection": true,
+  "savedVariantCanBeCleared": true,
+  "originalSourceInCsv": true,
+  "desktopMobile": true,
+  "errors": []
+}

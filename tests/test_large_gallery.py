@@ -172,3 +172,36 @@ def test_printless_view_language_must_match_its_single_group_print():
     assert rows[1]["card_id"] == "local:1:en"
     assert rows[2] is None
 
+
+
+def test_orientation_pair_in_one_backbone_forward():
+    import torch
+    from torchvision.transforms import ToTensor
+
+    image = Image.fromarray(np.arange(18, dtype='uint8').reshape(2,3,3))
+    views = [image, image.transpose(Image.Transpose.ROTATE_180)]
+    calls = []
+    class Backbone(torch.nn.Module):
+        def forward(self, batch):
+            calls.append(batch.clone())
+            return batch[:,:,0,0]
+    tower = {'backbone': Backbone(), 'proj': torch.nn.Identity()}
+    result = gallery_module._forward_batch(tower, ToTensor(), views, torch.device('cpu'))
+    assert len(calls) == 1 and calls[0].shape == (2,3,2,3)
+    assert torch.equal(calls[0][0].flip([1,2]), calls[0][1])
+    assert not np.array_equal(result[0],result[1])
+
+
+def test_number_lookup_can_rescue_a_printing_outside_visual_top_k():
+    from cardlens_ai.identity import number_index, number_candidates
+    import faiss
+    vectors = np.asarray([[1,0],[.90,.43589],[.8,.6]],dtype='float32')
+    index = faiss.IndexFlatIP(2)
+    index.add(vectors)
+    rows = [{'card_id': str(i), 'number': str(i), 'official_total': '100'} for i in range(3)]
+    lookup = number_index(rows)
+    ocr = {'number': '2', 'total': '100', 'number_confidence': .92}
+    assert index.search(vectors[:1],1)[1][0].tolist() == [0]
+    hits = number_candidates(index,rows,range(3),lookup,vectors[0],ocr)
+    assert [c['card_id'] for c in hits] == ['2'] and hits[0]['similarity'] == pytest.approx(.8)
+    assert number_candidates(index,rows,range(3),lookup,vectors[0],dict(ocr,number_confidence=.6)) == []

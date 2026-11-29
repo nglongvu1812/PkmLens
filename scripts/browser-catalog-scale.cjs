@@ -24,6 +24,11 @@ const otherLanguage = {
   language: 'xx-rare', rarity: 'Rare', image: '/fixture.png', source: 'UI fixture', variants: [variants[0]], reference_price: null,
 };
 const cards = [english, japanese, otherLanguage];
+const pricedCards = Array.from({ length: 3005 }, (_, index) => ({
+  ...english, id: 'price-fixture-' + index, name: index === 0 ? 'Charizard price fixture' : index === 1 ? 'Blastoise price fixture' : 'Price fixture ' + String(index).padStart(4, '0'),
+  number: String(index + 1), image: '/price-fixture-' + (index === 0 ? 'charizard' : 'blastoise') + '.webp',
+  reference_price: index < 55 ? { amount_vnd: 10000000 - index * 10000, variant: 'normal', condition: 'NM', source: 'UI fixture price', source_at: null, reason: null } : null,
+}));
 
 (async () => {
   assert.ok(fs.existsSync(path.join(root, 'index.html')), 'Run npm run build first');
@@ -32,8 +37,13 @@ const cards = [english, japanese, otherLanguage];
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = [], catalogRequests = [];
+    let priceScenario = false, failCatalog = false, failHero = false, offline = false;
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('console', message => {
+      if (message.type() !== 'error') return;
+      if ((failCatalog || failHero || offline) && /^Failed to load resource:.*status of (422|503)/.test(message.text())) return;
+      errors.push(message.text());
+    });
     const sets = [
       { id: 'fixture-set', name: 'Fixture set', count: 25, language: 'en' },
       { id: 'fixture-ja-set', name: 'Japanese fixture', count: 1, language: 'ja' },
@@ -41,13 +51,25 @@ const cards = [english, japanese, otherLanguage];
     ];
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
-      if (url.origin !== origin) return route.abort();
+      if (url.origin !== origin) return offline && url.hostname === 'assets.tcgdex.net'
+        ? route.fulfill({ path: path.resolve('data/gallery/base1-4.webp') }) : route.abort();
+      if (offline && url.pathname.startsWith('/api/v1/')) return route.fulfill({ status: 503, json: { detail: 'UI fixture offline' } });
       if (url.pathname === '/api/v1/session') return route.fulfill({ json: {} });
       if (url.pathname === '/api/v1/me') return route.fulfill({ json: { registered: true, display_name: 'UI fixture seller', role: 'collector' } });
       if (url.pathname === '/api/v1/shop/sets') return route.fulfill({ json: sets });
       if (url.pathname === '/api/v1/shop/catalog') {
-        const request = { language: url.searchParams.get('language'), offset: url.searchParams.get('offset'), set_id: url.searchParams.get('set_id') };
+        const request = { language: url.searchParams.get('language'), offset: url.searchParams.get('offset'), set_id: url.searchParams.get('set_id'), sort: url.searchParams.get('sort'), limit: url.searchParams.get('limit'), q: url.searchParams.get('q') };
         catalogRequests.push(request);
+        if (request.limit === '2') return route.fulfill(failHero
+          ? { status: 503, json: { detail: 'UI fixture hero unavailable' } }
+          : { json: { items: pricedCards.slice(0, 2), total: pricedCards.length, offset: 0, limit: 2 } });
+        if (priceScenario) {
+          if (failCatalog) return route.fulfill({ status: 422, json: { detail: 'UI fixture catalog rejected' } });
+          const ordered = request.sort === 'price-up'
+            ? [...pricedCards.slice(0, 55)].reverse().concat(pricedCards.slice(55)) : pricedCards;
+          const offset = Number(request.offset || 0), limit = Number(request.limit || 24);
+          return route.fulfill({ json: { items: ordered.slice(offset, offset + limit), total: ordered.length, offset, limit } });
+        }
         const filtered = cards.filter(card => (!request.language || card.language === request.language) && (!request.set_id || card.set_id === request.set_id));
         const offset = Number(request.offset || 0);
         const total = request.language === 'ja' ? 1 : request.language === 'xx-rare' ? 1 : request.language === 'en' ? 25 : 25;
@@ -62,6 +84,7 @@ const cards = [english, japanese, otherLanguage];
       if (url.pathname === '/api/v1/prices/batch') {
         return route.fulfill({ json: requestJson(route.request()).items.map(item => ({ amount_vnd: null, variant: item.variant, condition: item.condition, reason: null, source: null, source_at: null })) });
       }
+      if (url.pathname.startsWith('/price-fixture-')) return route.fulfill({ path: path.resolve('data/gallery/base1-' + (url.pathname.includes('charizard') ? '4' : '2') + '.webp') });
       if (url.pathname.endsWith('/image') || url.pathname === '/fixture.png') return route.fulfill({ body: image, contentType: 'image/svg+xml' });
       const file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
       if (file.startsWith(root + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()) return route.fulfill({ path: file });
@@ -70,7 +93,8 @@ const cards = [english, japanese, otherLanguage];
 
     const waitForCatalog = predicate => page.waitForResponse(response => {
       if (!response.url().startsWith(origin + '/api/v1/shop/catalog')) return false;
-      return predicate(new URL(response.url()).searchParams);
+      const params = new URL(response.url()).searchParams;
+      return params.get('limit') !== '2' && predicate(params);
     });
     await page.goto(origin + '/');
     const languageSelect = page.locator('.filter-sidebar').getByLabel('Ngôn ngữ', { exact: true });
@@ -153,9 +177,78 @@ const cards = [english, japanese, otherLanguage];
         await page.screenshot({ path: path.join(screenshots, `sell-${expected || 'blank'}-${width}.png`), fullPage: true });
       }
     }
+
+    priceScenario = true;
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(origin + '/');
+    await page.waitForFunction(() => document.querySelectorAll('.card-tile').length === 24 && document.querySelectorAll('.hero-card').length === 2);
+    const hero = page.locator('.hero-card');
+    const heroLinks = () => hero.evaluateAll(links => links.map(link => [link.classList.contains('card-front'), link.getAttribute('href'), link.querySelector('img')?.getAttribute('alt'), link.querySelector('img')?.getAttribute('src')]).sort((a, b) => Number(b[0]) - Number(a[0])));
+    const expectedHero = pricedCards.slice(0, 2).map((card, index) => [index === 0, '/cards/' + encodeURIComponent(card.id), card.name, card.image]);
+    assert.deepEqual(await heroLinks(), expectedHero, 'banner uses the global top two reference-price cards with matching links, names and images');
+    assert.ok(catalogRequests.some(request => request.limit === '2' && request.sort === 'price-down' && !request.language && !request.set_id && !request.q), 'banner requests global price leaders');
+    const heroRequests = catalogRequests.filter(request => request.limit === '2').length;
+    const sortSelect = page.getByRole('combobox', { name: 'Sắp xếp thẻ' });
+    const descending = waitForCatalog(params => params.get('sort') === 'price-down' && params.get('offset') === '0');
+    await sortSelect.selectOption('price-down'); await descending;
+    await page.waitForFunction(() => document.querySelector('.card-tile h2 a')?.textContent === 'Charizard price fixture');
+    assert.equal(await page.locator('.card-tile').count(), 24, 'descending prices keep a full first page instead of eight fallback cards');
+    assert.match(await page.locator('.results-toolbar h2').innerText(), /3\.005/);
+    assert.equal(await page.getByRole('button', { name: 'Trang tiếp', exact: true }).isEnabled(), true);
+    const secondPricePage = waitForCatalog(params => params.get('sort') === 'price-down' && params.get('offset') === '24');
+    await page.getByRole('button', { name: 'Trang tiếp', exact: true }).click(); await secondPricePage;
+    await page.waitForFunction(() => document.querySelector('.card-tile h2 a')?.textContent === 'Price fixture 0024');
+    assert.equal(await page.locator('.card-tile').count(), 24);
+    assert.deepEqual(await heroLinks(), expectedHero, 'pagination does not change the global price leaders');
+    const ascending = waitForCatalog(params => params.get('sort') === 'price-up' && params.get('offset') === '0');
+    await sortSelect.selectOption('price-up'); await ascending;
+    await page.waitForFunction(() => document.querySelector('.card-tile h2 a')?.textContent === 'Price fixture 0054');
+    assert.deepEqual(await heroLinks(), expectedHero, 'changing the catalog sort does not change the banner');
+    const filteredPrices = waitForCatalog(params => params.get('sort') === 'price-up' && params.get('language') === 'ja' && params.get('offset') === '0');
+    await languageSelect.selectOption('ja'); await filteredPrices;
+    assert.deepEqual(await heroLinks(), expectedHero, 'catalog filters do not replace the global price leaders');
+    assert.equal(catalogRequests.filter(request => request.limit === '2').length, heroRequests, 'catalog interactions do not refetch independent banner cards');
+    await page.goto(origin + '/');
+    await page.waitForFunction(() => document.querySelectorAll('.card-tile').length === 24 && document.querySelectorAll('.hero-card img').length === 2);
+    await sortSelect.selectOption('price-down');
+    await page.waitForFunction(() => document.querySelector('.card-tile h2 a')?.textContent === 'Charizard price fixture');
+    await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.querySelectorAll('.hero-card img')].map(image => image.decode())); });
+    fs.mkdirSync('.impeccable/review', { recursive: true });
+    for (const [width, label] of [[1440, 'desktop'], [390, 'mobile']]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.evaluate(() => { document.querySelector('.app-scroll')?.scrollTo(0, 0); window.scrollTo(0, 0); });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'price catalog fits ' + width);
+      assert.deepEqual(await heroLinks(), expectedHero);
+      await page.screenshot({ path: '.impeccable/review/catalog-price-' + label + '.png' });
+    }
+    failCatalog = true;
+    await sortSelect.selectOption('price-up');
+    await page.locator('.results-area [role="alert"]').waitFor();
+    assert.match(await page.locator('.results-area [role="alert"]').innerText(), /UI fixture catalog rejected/);
+    assert.equal(await page.locator('.card-tile').count(), 0, 'online API errors cannot silently replace the catalog with eight sample cards');
+    assert.deepEqual(await heroLinks(), expectedHero, 'a catalog request failure preserves separately loaded banner cards');
+    failCatalog = false; failHero = true;
+    await page.goto(origin + '/');
+    await page.waitForFunction(() => document.querySelectorAll('.card-tile').length === 24);
+    assert.equal(await hero.count(), 0, 'a failed banner request does not restore hardcoded Base Set cards');
+    assert.equal(await page.locator('.results-area [role="alert"]').count(), 0, 'a banner request failure does not break catalog browsing');
+    failHero = false; offline = true;
+    await page.goto(origin + '/');
+    await page.locator('.catalog-notice').waitFor();
+    await page.waitForFunction(() => document.querySelectorAll('.card-tile').length === 8);
+    assert.match(await page.locator('.catalog-notice').innerText(), /danh mục mẫu/);
+    assert.equal(await hero.count(), 0, 'offline samples are never claimed to be global price leaders');
+
     assert.ok(catalogRequests.some(request => request.language === 'ja' && request.offset === '0'), 'Japanese catalog filter reached the API and reset offset');
     assert.deepEqual(errors, [], 'browser has no JavaScript or console errors');
-    console.log(`Offline catalog UI checks passed: language labels/filter and reset, Detail locale, Sell variant validation, 390/1440 screenshots (${screenshots}). No database writes or inference.`);
+    fs.writeFileSync('reports/browser-catalog-price.json', JSON.stringify({
+      source: 'Built React UI, intercepted catalog/price fixtures and local reference images; no marketplace database writes or physical-device test',
+      catalogTotal: pricedCards.length, fullPricePages: 24, descendingPaginationAndSortReset: true,
+      globalPriceLeaderLinksAndImages: true, bannerIndependentOfCatalogFilters: true,
+      onlineErrorsDoNotShowSampleCatalog: true, heroFailurePreservesCatalog: true, labeledOfflineFallback: true,
+      responsiveWidths: [1440, 390], errors,
+    }, null, 2) + '\n');
+    console.log(`Offline catalog UI checks passed: language/filter reset, Detail locale, Sell variant validation, global top-price banner, 3005-card price pagination and visible errors, 390/1440 screenshots (${screenshots}). No database writes or inference.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
 

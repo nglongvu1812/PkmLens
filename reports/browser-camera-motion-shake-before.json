@@ -1,0 +1,15 @@
+{
+  "source": "synthetic canvas captureStream(60), delayed fixture detections",
+  "physicalCamera": false,
+  "shake": true,
+  "aiAccuracyMeasured": false,
+  "previewFrames": 188,
+  "detectorFrames": 15,
+  "samples": 320,
+  "visibleSamples": 36,
+  "visibleFraction": 0.1125,
+  "motionStepsBetweenDetections": 16,
+  "p95NormalizedPositionError": 0.028276909722222215,
+  "recoveredWithoutDetection": false,
+  "recoveryMs": 195
+}

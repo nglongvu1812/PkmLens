@@ -4,10 +4,12 @@ import json
 import math
 import re
 import unicodedata
+
+import numpy as np
 from difflib import SequenceMatcher
 from pathlib import Path
 
-FUSION_VERSION = 'ocr-identity-v3'
+FUSION_VERSION = 'visual-ocr-identity-v5'
 PROJECTION_KIND = 'fine_tuned_projection_frozen_backbone'
 CALIBRATION_RULE = 'live_frame_ocr_consistent_fusion_margin_v2'
 NON_TUNED_POLICY_FIELDS = ('open_set_min_similarity', 'min_sharpness', 'min_brightness', 'max_glare')
@@ -66,6 +68,26 @@ def _reliable(ocr, key):
             and math.isfinite(confidence) and .85 <= confidence <= 1)
 
 
+def number_index(rows):
+    index = {}
+    for i, row in enumerate(rows):
+        if row.get('number_is_printed') is not False and row.get('number') and row.get('official_total'):
+            key = str(row['number']).upper(), str(row['official_total'])
+            index.setdefault(key, []).append(i)
+    return index
+
+
+def number_candidates(index, rows, index_rows, lookup, vector, ocr):
+    if not _reliable(ocr, 'number'):
+        return []
+    ids = lookup.get((str(ocr.get('number')).upper(), str(ocr.get('total'))), [])
+    if not ids:
+        return []
+    vectors = index.reconstruct_batch(np.asarray(ids, dtype='int64'))
+    return [{**rows[index_rows[i]], 'similarity': float(score)}
+            for i, score in zip(ids, vectors @ vector)]
+
+
 def rank_candidates(candidates, ocr):
     """Keep legacy number/total evidence and exact collector-number formatting."""
     ranked = []
@@ -76,6 +98,8 @@ def rank_candidates(candidates, ocr):
         expected = candidate.get('number') if candidate.get('number_is_printed') is not False else None
         if expected in (None, '') and candidate.get('number_is_printed') is not False:
             expected = parts[1] if len(parts) > 1 else None
+        if 'number_confidence' in ocr and not _reliable(ocr, 'number'):
+            number = total = None
         catalog_total = candidate.get('official_total')
         number_match = None if number is None or expected is None else str(expected).upper() == str(number).upper()
         total_match = None if total is None or catalog_total is None else str(total) == str(catalog_total)
@@ -106,6 +130,12 @@ def rank_candidates(candidates, ocr):
             candidate['number'] = None
         for match, weight in ((number_match, .2), (total_match, .1), (name_match, .15), (code_match, .15), (language_match, .15)):
             score += weight if match is True else -weight if match is False else 0
+        # Bound the two correlated reference-image signals to one small adjustment.
+        for key, weight in (('artwork_similarity', .06), ('phash_similarity', .04)):
+            value = candidate.get(key)
+            if value is not None:
+                score += weight * (value - candidate['similarity'])
+                evidence[key] = value
         candidate.update(evidence=evidence, fusion_score=score)
         ranked.append(candidate)
     return sorted(ranked, key=lambda candidate: candidate['fusion_score'], reverse=True)
@@ -135,23 +165,59 @@ def identity_vetoes(ranked, ocr, open_set_min_similarity, *, raw_candidates=None
     return reasons
 
 
-def effective_margin(ranked):
+def effective_margin(ranked, min_margin):
     if len(ranked) < 2:
         return None
     score_key = 'fusion_score' if 'fusion_score' in ranked[0] else 'similarity'
     raw = ranked[0][score_key] - ranked[1].get(score_key, ranked[1]['similarity'])
     top_name = _name(ranked[0].get('name'))
     if top_name and ranked[0].get('similarity', 0) >= .85 and _name(ranked[1].get('name')) == top_name:
+        numbers = {str(c.get('number') or c.get('evidence',{}).get('catalog_number')).upper()
+                   for c in ranked if _name(c.get('name')) == top_name
+                   and c.get('similarity',0)>=ranked[0]['similarity']-min_margin
+                   and (c.get('number') or c.get('evidence',{}).get('catalog_number')) is not None}
+        if len(numbers)>1:
+            return raw
         competitor = next((c for c in ranked[1:] if _name(c.get('name')) != top_name), None)
         return (ranked[0][score_key] - competitor.get(score_key, competitor['similarity'])) if competitor else max(raw, .1)
     return raw
+
+
+def recognition_rank(result):
+    candidates = result.get('candidates') or []
+    top = candidates[0] if candidates else {}
+    evidence = top.get('evidence') or {}
+    return (result.get('status') == 'needs_confirmation',
+            evidence.get('number_match') is True,
+            result.get('ocr', {}).get('number') is not None,
+            evidence.get('name_match') is True,
+            float(top.get('fusion_score', top.get('similarity', 0.0))))
+
+
+def can_confirm_immediately(result: dict, policy) -> bool:
+    candidates = result.get('candidates') or []
+    margin = result.get('margin')
+    if (result.get('status') != 'needs_confirmation' or len(candidates) < 2
+            or not isinstance(margin, (float, int)) or not math.isfinite(margin)
+            or margin < max(.08, policy.min_margin)):
+        return False
+    top = candidates[0]
+    evidence = top.get('evidence') or {}
+    if any(evidence.get(key) is False for key in
+           ('number_match', 'total_match', 'name_match', 'set_code_match', 'language_match')):
+        return False
+    reliable_number = (_reliable(result.get('ocr', {}), 'number')
+                       and evidence.get('number_match') is True and evidence.get('total_match') is True)
+    return (top['similarity'] >= max(.92, policy.min_similarity) and reliable_number
+            or top['similarity'] >= max(.97, policy.min_similarity)
+            and margin >= .12 and evidence.get('name_match') is True)
 
 
 def decision(ranked, ocr, policy):
     reasons = ['single_image_requires_human_confirmation', 'variant_not_visually_verified',
                'scores_are_not_probabilities', 'uncalibrated_identity_thresholds']
     margin = ranked[0]['fusion_score'] - ranked[1]['fusion_score'] if len(ranked) > 1 else None
-    distinct_margin = effective_margin(ranked)
+    distinct_margin = effective_margin(ranked,policy.min_margin)
     vetoes = identity_vetoes(ranked, ocr, policy.open_set_min_similarity)
     if ranked:
         if not ranked[0]['evidence'].get('language_verified'):

@@ -1,0 +1,18 @@
+{
+  "physicalCamera": false,
+  "source": "Real local YOLO/matcher/OCR with Chrome synthetic Y4M camera fixture",
+  "identity": "Charizard ex #223",
+  "openedMs": 1470,
+  "priceText": "Giá tham khảo · tình trạng NM giả định\n2.172.870 ₫\nGiá bản holo / Standard · Biến thể thẻ chưa xác minh\nTCGdex/tcgplayer · 19/11/2026 · Giá/tỷ giá bản lưu",
+  "commands": [
+    "configure",
+    "pause",
+    "resume"
+  ],
+  "frames": 11,
+  "explicitReviewPause": true,
+  "skipResumesWithoutRepeat": true,
+  "noScanRecord": true,
+  "mediaCleanup": true,
+  "errors": []
+}

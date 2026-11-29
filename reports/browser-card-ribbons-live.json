@@ -1,0 +1,88 @@
+{
+  "source": "Actual local PkmLens UI/catalog, normal anonymous session initialization only; no card/save/sell/cart changes",
+  "results": [
+    {
+      "width": 1920,
+      "mainWidth": 1456,
+      "overflow": false,
+      "ribbonsDisplay": "block",
+      "visibleImages": 10,
+      "paused": [
+        "paused",
+        "paused"
+      ],
+      "railBounds": [
+        {
+          "x": 52,
+          "right": 180,
+          "width": 128
+        },
+        {
+          "x": 1740,
+          "right": 1868,
+          "width": 128
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "mainWidth": 1456,
+      "overflow": false,
+      "ribbonsDisplay": "block",
+      "visibleImages": 12,
+      "paused": [
+        "paused",
+        "paused"
+      ],
+      "railBounds": [
+        {
+          "x": 212,
+          "right": 340,
+          "width": 128
+        },
+        {
+          "x": 2220,
+          "right": 2348,
+          "width": 128
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mainWidth": 390,
+      "overflow": false,
+      "ribbonsDisplay": "none",
+      "visibleImages": 0,
+      "paused": [
+        "running",
+        "running"
+      ],
+      "railBounds": [
+        {
+          "x": 0,
+          "right": 0,
+          "width": 0
+        },
+        {
+          "x": 0,
+          "right": 0,
+          "width": 0
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "physicalDevice": false,
+  "motionSample": {
+    "method": "Waited for both CSS animations to exceed 100 ms, then compared actual transforms 300 ms apart in the live local UI",
+    "leftY": [
+      -4.08748,
+      -11.1333
+    ],
+    "rightY": [
+      -1177.87,
+      -1171.55
+    ],
+    "oppositeDirectionsVerified": true
+  }
+}

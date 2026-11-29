@@ -1,0 +1,42 @@
+{
+  "source": "Actual local PkmLens HTTP API and built/dev UI in Chrome; anonymous session initialization only, no fixtures, no save/sell/cart actions",
+  "catalogTotal": 67243,
+  "leaders": [
+    {
+      "id": "base1:4:en",
+      "name": "Charizard",
+      "amount_vnd": 25484368,
+      "source": "TCGdex/tcgplayer",
+      "source_at": "2026-11-15T02:54:09.823Z"
+    },
+    {
+      "id": "cc-international-ascended-heroes:276:en",
+      "name": "Pikachu ex",
+      "amount_vnd": 13748903,
+      "source": "TCGdex/tcgplayer",
+      "source_at": "2026-11-19T03:12:29.512Z"
+    }
+  ],
+  "firstPageCount": 24,
+  "secondPageCount": 24,
+  "distinctAcrossTwoPages": 48,
+  "priceAscendingResetToFirstPage": true,
+  "firstAscendingIds": [
+    "cc-international-silver-tempest:127:en",
+    "cc-international-shrouded-fable:005:en"
+  ],
+  "heroImagesDecoded": true,
+  "responsiveWidths": [
+    1440,
+    390
+  ],
+  "errors": [],
+  "physicalDevice": false,
+  "runtimeReadiness": {
+    "coreReadyz": 200,
+    "aiReadyz": 200,
+    "httpsApiHealth": 200,
+    "httpsCertificateVerified": false,
+    "httpsScope": "Loopback listener readiness only; LAN certificate trust not retested"
+  }
+}

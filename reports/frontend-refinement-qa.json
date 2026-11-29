@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-27",
+  "method": "Live local catalog; UI-only fixtures for private states. No checkout/listing publish completed.",
+  "checks": [
+    {
+      "check": "Existing local hero art loads",
+      "hero": [
+        {
+          "src": "/api/v1/cards/base1%3A3%3Aen/image",
+          "loaded": true
+        },
+        {
+          "src": "/api/v1/cards/base1%3A4%3Aen/image",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "check": "Responsive route",
+      "route": "/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/market",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/saved",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/account",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/sell",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/cart",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/scan",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/market",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/saved",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/account",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/sell",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/cart",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/scan",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/market",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/saved",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/account",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/sell",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/cart",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/scan",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/market",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/saved",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/account",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/sell",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/cart",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Responsive route",
+      "route": "/scan",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "check": "Native filter dialog naming, focus and Escape recovery",
+      "passed": true
+    },
+    {
+      "check": "No-result recovery clears all filters",
+      "passed": true
+    },
+    {
+      "check": "Reduced-motion dialog",
+      "passed": true
+    },
+    {
+      "check": "Cart skeleton and stale/slow-data checkout gate",
+      "passed": true
+    },
+    {
+      "check": "Checkout failure preserves price and retry",
+      "passed": true
+    },
+    {
+      "check": "Logout failure recovery",
+      "passed": true
+    },
+    {
+      "check": "Authenticated seller form mobile",
+      "passed": true
+    },
+    {
+      "check": "Chosen seller photo receives filename and selected visual state",
+      "passed": true
+    },
+    {
+      "check": "Seller submit remains above mobile bottom navigation",
+      "passed": true
+    },
+    {
+      "check": "Seller small-phone/landscape overflow",
+      "width": 320,
+      "height": 740,
+      "passed": true
+    },
+    {
+      "check": "Seller small-phone/landscape overflow",
+      "width": 844,
+      "height": 390,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "earlierRun": "One initial live-catalog wait timed out; subsequent diagnostics returned 200 for session, me, sets, catalog and both local hero images.",
+  "visualReview": {
+    "inspected": [
+      "home desktop/laptop/tablet/mobile",
+      "account mobile",
+      "cart populated mobile",
+      "seller form and photo controls mobile",
+      "scan idle mobile",
+      "filter dialog mobile"
+    ],
+    "detector": "Manual Impeccable detect completed; advisory literal color/type/radius findings include existing component-specific house values. No global style normalization performed.",
+    "build": "Not run by frontend subagent; root coordinates build."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "UI fixtures with fake camera; not recognition accuracy",
+  "continuousDefault": true,
+  "automaticAdd": true,
+  "noRepeatPerFrame": true,
+  "ambiguousNotAdded": true,
+  "duplicateQueue": true,
+  "explicitCopy": true,
+  "undo": true,
+  "priceOverlay": true,
+  "missingPrice": true,
+  "reviewPauses": true,
+  "reviewResumes": true,
+  "singleOptional": true,
+  "portraitCameraRequest": true,
+  "fullMobileCamera": true,
+  "coverSourceGeometry": true,
+  "offscreenNotAdded": true,
+  "dynamicHeight": true,
+  "desktopReviewBelowCamera": true,
+  "reviewEditorFocus": true,
+  "labelContrast": 5.913846324815743,
+  "sizes": [
+    1440,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "cleanup": true,
+  "errors": []
+}

@@ -123,7 +123,7 @@ function watchRealSocket(targetPage) {
       if (data.type === 'identity') {
         run.identities.push(data);
         const names = JSON.stringify(data.candidates || []);
-        if (data.status === 'needs_confirmation' && Number(data.votes) >= 3 && data.ocr?.number === '223'
+        if (data.status === 'confirmed' && Number(data.votes) >= 1 && data.ocr?.number === '223'
             && names.includes('Charizard ex') && run.identityMs == null)
           run.identityMs = Date.now() - run.startedAt;
       }
@@ -147,13 +147,13 @@ async function captureWidths(name) {
 
 function summarize(run) {
   const poseFrames = run.frames.filter(frame => typeof frame.pose_model === 'string' && frame.pose_model);
-  const identity = run.identities.find(event => event.status === 'needs_confirmation' && Number(event.votes) >= 3
+  const identity = run.identities.find(event => event.status === 'confirmed' && Number(event.votes) >= 1
     && event.ocr?.number === '223' && JSON.stringify(event.candidates || []).includes('Charizard ex'));
   return {
     status: identity ? 'confirmed' : run.status || 'no_result', source: run.source,
     method: 'Local file picker; unmodified authenticated scan WebSocket; trained YOLO pose and real recognition/OCR pipeline',
     identity: identity ? { name: 'Charizard ex', set: 'Obsidian Flames', number: '223', status: identity.status,
-      votes: identity.votes, consensusRequired: identity.consensus_required ?? 3 } : null,
+      votes: identity.votes, consensusRequired: identity.consensus_required ?? 2 } : null,
     identityEndToEndMs: run.identityMs ?? null, frameMessages: run.frames.length,
     framesWithTrack: run.frames.filter(frame => frame.tracks?.length).length,
     clientBinaryFramesSent: run.clientBinaryFrames, clientBinaryBytes: run.binaryBytes ?? 0, poseModelFrames: poseFrames.length, poseModel: poseFrames[0]?.pose_model || null,
@@ -200,6 +200,7 @@ function summarize(run) {
     watchRealSocket(page);
     const recorded = await recordMp4(fs.readFileSync(imagePath), true);
     await page.goto('http://127.0.0.1:5173/scan');
+    await page.locator('#scan-mode').selectOption('continuous');
     await page.waitForFunction(() => !document.querySelector('.camera-start')?.disabled, null, { timeout: 20000 });
     const status = await page.evaluate(async () => {
       const response = await fetch('/api/v1/live/status');
@@ -227,9 +228,9 @@ function summarize(run) {
     await page.locator('#scan-source-file').setInputFiles({ name: 'camera-scene.jpg', mimeType: 'image/jpeg', buffer: fs.readFileSync(imagePath) });
     imageRun.startedAt = Date.now();
     await page.getByRole('button', { name: 'Qu\u00e9t \u1ea3nh \u0111\u00e3 ch\u1ecdn', exact: true }).click();
-    try { await page.locator('.recognition-status.needs_confirmation').waitFor({ timeout: identityWaitMs }); }
+    try { await page.locator('.recognition-status.confirmed').waitFor({ timeout: identityWaitMs }); }
     catch (error) { imageRun.failure = error.message; }
-    const imageConfirmed = await page.locator('.recognition-status.needs_confirmation').count() > 0;
+    const imageConfirmed = await page.locator('.recognition-status.confirmed').count() > 0;
     imageRun.cameraPermissionRequests = await page.evaluate(() => window.__aiMediaCleanup.cameraPermissionRequests);
     assert.equal(imageRun.cameraPermissionRequests, 0, 'Image must not ask for camera permission');
     if (imageConfirmed) {
@@ -301,9 +302,9 @@ function summarize(run) {
     assert.ok(videoRun.frames.some(frame => frame.tracks?.length), 'YOLO must track a card during playback');
     assert.ok(videoRun.frames.some(frame => frame.pose_model), 'Actual video inference must use pose model');
     assert.ok(videoRun.clientBinaryFrames > 0, 'Browser must send real JPEG frames through WebSocket');
-    const videoIdentity = videoRun.identities.some(event => event.status === 'needs_confirmation' && Number(event.votes) >= 3
+    const videoIdentity = videoRun.identities.some(event => event.status === 'confirmed' && Number(event.votes) >= 1
       && event.ocr?.number === '223' && JSON.stringify(event.candidates || []).includes('Charizard ex'));
-    const videoBelowConsensus = videoRun.identities.some(event => ['stabilizing', 'needs_confirmation'].includes(event.status)
+    const videoBelowConsensus = videoRun.identities.some(event => ['stabilizing', 'confirmed'].includes(event.status)
       && Number(event.votes) > 0 && Number(event.votes) < 3
       && (event.ocr?.number === '223' || JSON.stringify(event.candidates || []).includes('Charizard ex')));
     const videoHasModelOutput = videoRun.frames.some(frame => frame.tracks?.length);

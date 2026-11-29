@@ -1,0 +1,20 @@
+{
+  "source": "synthetic canvas captureStream(60), delayed fixture detections",
+  "physicalCamera": false,
+  "shake": true,
+  "reference": "card bounds measured from actual uploaded and presented video pixels",
+  "measuredDurationMs": 3200,
+  "aiAccuracyMeasured": false,
+  "previewFrames": 191,
+  "detectorFrames": 15,
+  "samples": 321,
+  "visibleSamples": 311,
+  "visibleFraction": 0.9688473520249221,
+  "motionStepsBetweenDetections": 161,
+  "p95NormalizedPositionError": 0.010523687214611888,
+  "recoveredWithoutDetection": true,
+  "recoveryMs": 28,
+  "lostFlowHidden": true,
+  "staleAnchorHidden": true,
+  "mediaCleanup": true
+}

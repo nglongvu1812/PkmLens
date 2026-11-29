@@ -1,0 +1,44 @@
+.scan-review-dialog {
+  width: min(540px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--paper, #fffaf4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 70px -24px #32251666;
+}
+.scan-review-dialog[open] { display: flex; flex-direction: column; }
+.scan-review-dialog form { overflow-y: auto; min-height: 0; }
+.scan-review-dialog::backdrop { background: #32251699; }
+.scan-review-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.scan-review-header h2 { font-size: 24px; line-height: 1.4; }
+.scan-review-header p { margin-top: 6px; color: var(--muted); font-size: 12px; }
+.scan-review-dialog .icon-button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.scan-review-dialog .recognition-panel { border: 0; border-radius: 0; padding: 20px 24px; }
+.scan-review-dialog .recognition-title { display: none; }
+.scan-review-dialog .recognized-art { height: 218px; margin-top: 0; }
+.scan-review-dialog .recognized-art img { max-height: 202px; }
+.scan-review-dialog .recognition-price { margin: 14px 0; }
+.scan-review-dialog .recognition-price small { line-height: 1.6; }
+.scan-review-dialog .button { min-height: 44px; }
+.scan-review-dialog .printing-correction { margin-bottom: 0; }
+.scan-review-dialog .printing-correction summary { min-height: 44px; display: flex; align-items: center; }
+.scan-review-footer { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
+.scan-review-footer .primary { flex: 1; }
+@media (max-width: 540px) {
+  .scan-review-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .scan-review-header, .scan-review-dialog .recognition-panel, .scan-review-footer { padding: 16px; }
+  .scan-review-dialog .recognized-art { height: 128px; }
+  .scan-review-dialog .recognized-art img { max-height: 116px; }
+}

@@ -1,0 +1,12 @@
+/* Layout and accessibility only; optical layers remain in the original vendor CSS. */
+.detail-art:has(.poke-holo-preview){height:auto;min-height:0;overflow:visible;align-items:start;padding:clamp(20px,4vw,40px)}
+.poke-holo-preview{width:min(100%,340px);min-width:0;margin:0;display:grid;justify-self:center}
+.poke-holo-preview>.poke-holo{width:min(100%,300px);margin:0 auto}
+.poke-holo .card__rotator{width:100%;touch-action:pan-y}
+.poke-holo .card__rotator img{max-width:none;max-height:none;filter:none}
+.poke-holo .card__rotator:focus-visible{outline:3px solid var(--accent);outline-offset:8px}
+.poke-holo.reduced-motion .card__shine,.poke-holo.reduced-motion .card__glare{display:none}
+@media(prefers-reduced-motion:reduce){
+  .poke-holo .card__shine,.poke-holo .card__glare{display:none!important}
+  .poke-holo .card__rotator,.poke-holo .card__translater{transform:none!important;transition:none!important}
+}

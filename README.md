@@ -62,31 +62,31 @@ flowchart LR
 
 ## 2. Các tính năng cốt lõi
 
-### 📷 2.1. Nhận diện trực tiếp & theo dõi liên tục
+### 2.1. Nhận diện trực tiếp & theo dõi liên tục
 
 YOLO26 phát hiện thẻ và giữ track ID; gallery ảnh kết hợp OCR xác định bản in, đối chiếu qua nhiều khung hình. Kết quả gần nhất được giữ khi thẻ rời khung. Giao diện ưu tiên Pose khi có checkpoint hợp lệ và vẫn hỗ trợ Bbox, ảnh hoặc video local.
 
 Thẻ ngoài catalog hoặc bằng chứng yếu giữ trạng thái **chưa xác định**, cho phép đối chiếu thủ công; hệ thống không tự tạo mã thẻ hay giá.
 
-### 🔄 2.2. Quét nhiều thẻ & quản lý phiên
+### 2.2. Quét nhiều thẻ & quản lý phiên
 
 Mặc định tự thêm thẻ đã xác nhận rồi quét tiếp. Bản in trùng chờ lựa chọn **bỏ qua / thêm bản nữa**, tránh đếm lặp theo từng khung hình. Phiên hỗ trợ hoàn tác, sửa bản in/biến thể, xem bằng chứng và xuất CSV. Chế độ quét từng thẻ cho phép xem trước khi lưu.
 
 Trên điện thoại, camera phủ vùng ứng dụng phía trên thanh điều hướng; thông báo thêm thẻ và giá hiện tạm thời. Màn hình xem lại hiển thị từng thẻ, giá và tổng giá tham khảo đã có.
 
-### 💰 2.3. Giá tham khảo có nguồn
+### 2.3. Giá tham khảo có nguồn
 
 Tra giá theo bản in, biến thể và tình trạng; giữ nguồn, ngày và trạng thái giá lưu. Giá đến sau vẫn cập nhật vào thẻ đã lưu và tổng phiên. Giá tham khảo tách biệt với giá người bán; trạng thái thiếu giá hoặc lỗi tải được hiển thị rõ.
 
-### 🗂️ 2.4. Catalog & marketplace
+### 2.4. Catalog & marketplace
 
 Tìm kiếm, lọc, sắp xếp catalog theo giá; xem ảnh thật, chi tiết bản in và hiệu ứng Holo dựa trên metadata. Tài khoản hỗ trợ đăng bán với ảnh hai mặt và giỏ hàng dùng **số dư mô phỏng**; không thu tiền thật.
 
-### 🔎 2.5. Bằng chứng & hỗ trợ đối chiếu
+### 2.5. Bằng chứng & hỗ trợ đối chiếu
 
 Ảnh chụp từ khung phù hợp, hướng dẫn chất lượng và đo căn lề khi đủ điều kiện giúp người dùng kiểm tra kết quả. Có thể đổi ứng viên, tìm catalog hoặc lưu OCR chưa định danh. Căn lề không phải chấm điểm tình trạng hay xác thực thẻ.
 
-### 🧪 2.6. Studio huấn luyện Bbox & Pose
+### 2.6. Studio huấn luyện Bbox & Pose
 
 Giao diện tkinter riêng để tạo/nhập dataset YOLO, cấu hình CPU/GPU, train, dừng/tiếp tục, xem log/metric, đánh giá và đăng ký checkpoint qua validation. Dữ liệu tổng hợp và kết quả camera vật lý được phân biệt trong báo cáo.
 
